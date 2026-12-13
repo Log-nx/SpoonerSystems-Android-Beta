@@ -44,6 +44,8 @@
 // Build (the C# compiler that ships with Windows, C# 5), from the app folder:
 //   %WINDIR%\Microsoft.NET\Framework64\v4.0.30319\csc.exe /target:winexe /platform:x64 /optimize+
 //     /reference:System.Web.Extensions.dll /reference:bin\Microsoft.Web.WebView2.Core.dll
+//     /reference:System.Runtime.dll /reference:System.Runtime.WindowsRuntime.dll
+//     /reference:%WINDIR%\System32\WinMetadata\Windows.{Foundation,Media,Graphics,Storage,Globalization,Security}.winmd
 //     /out:bin\SpoonerSystems.exe src\SpoonerSystems.cs
 using System;
 using System.Collections.Generic;
@@ -360,6 +362,8 @@ sealed class GameOverlay : Form
         start = DateTime.Now; until = start.AddSeconds(6); testing = true; Forget();
     }
     public void Rescale(float f) { BannerScale = f; Forget(); }
+    // where the banner is on screen while it shows (the mining scan alert goes under it)
+    public Rectangle BannerRect { get { return Visible && face != null && alpha > 0f ? new Rectangle(at, face.Size) : Rectangle.Empty; } }
     public bool On = true;
     string id = "", kind = "", title = "", name = "", what = "", place = "";
     DateTime start, until;
@@ -577,6 +581,389 @@ sealed class GameOverlay : Form
             if (old != IntPtr.Zero) Native.SelectObject(mem, old);
             if (hb != IntPtr.Zero) Native.DeleteObject(hb);
             Native.DeleteDC(mem); Native.ReleaseDC(IntPtr.Zero, screen);
+        }
+    }
+}
+
+// ------------------------------------------------------------ the mining scanner
+// Reads the RS number your mining scan shows off the screen, so the MINING tab and a label over
+// the game say what the rock is (the idea: a tester's add-on, which used Python and Tesseract).
+// Off unless switched on (MINING > AUTO-READ). It only looks while Star Citizen is the window in
+// front and the page says you're scanning (or the game sends no telemetry to say). It reads with
+// Windows' own OCR (Windows.Media.Ocr, part of Windows 10 and 11), so nothing is installed, and
+// the picture is read in memory and dropped: nothing is saved and nothing leaves this PC.
+// Where: the number sits in a small pill by an orange pin, under the scan screen. Your head, your
+// FOV and the ship all move it, so it's searched for on the whole screen, then followed in a small
+// box round where it was. A number counts once it reads the same twice in a row, and only next to
+// the orange pin (a number in chat is white too).
+// Proven 13 Dec on the PTU Golem, moving about and changing FOV: 20 of 22 cockpit frames read, none wrong.
+sealed class MiningScanner
+{
+    public volatile bool Enabled, Wanted;
+    public Action<int, Rectangle> Found;            // a number read twice running, and where it is on screen (every read)
+    public Action Lost;                             // the number hasn't been seen for a moment
+    public int Looks, Fulls; public long Ms;        // for the log: reads, whole-screen searches, time spent
+    public volatile string Why = "starting";       // why it isn't reading, for the log
+    readonly Action<string> log;
+    Windows.Media.Ocr.OcrEngine eng;
+    Thread th;
+    Rectangle box = Rectangle.Empty;                // the number, where it was last read (screen pixels)
+    int misses, candidate, candCount, idle, lastFull = Environment.TickCount - 100000;
+    uint gamePid; int gamePidAt;
+    static readonly System.Text.RegularExpressions.Regex Num =
+        new System.Text.RegularExpressions.Regex(@"(?<![\d.,])(\d{1,3})[.,] ?(\d{3})(?![\d.,])");
+
+    public sealed class Hit { public int value; public Rectangle box; public int pin; }
+
+    public MiningScanner(Action<string> log) { this.log = log; }
+
+    public bool Ready()
+    {
+        if (eng != null) return true;
+        try
+        {
+            eng = Windows.Media.Ocr.OcrEngine.TryCreateFromUserProfileLanguages();
+            if (eng == null)
+                foreach (var l in Windows.Media.Ocr.OcrEngine.AvailableRecognizerLanguages) { eng = Windows.Media.Ocr.OcrEngine.TryCreateFromLanguage(l); if (eng != null) break; }
+        }
+        catch (Exception e) { log("mining scanner: Windows OCR isn't available (" + e.Message + ")"); }
+        if (eng == null) log("mining scanner: Windows has no OCR language installed");
+        return eng != null;
+    }
+
+    public void Start()
+    {
+        if (th != null) return;
+        th = new Thread(Run) { IsBackground = true, Priority = ThreadPriority.BelowNormal, Name = "mining scanner" };
+        th.Start();
+    }
+
+    void Run()
+    {
+        while (!Enabled) Thread.Sleep(500);              // Windows OCR only starts once it's switched on
+        if (!Ready()) { Why = "Windows OCR isn't available"; return; }
+        while (true)
+        {
+            try { Step(); }
+            catch (Exception e) { log("mining scanner: " + e.Message); Thread.Sleep(2000); }
+        }
+    }
+
+    void Step()
+    {
+        Rectangle scr;
+        if (!Enabled || !Wanted || !GameScreen(out scr))
+        {
+            Why = !Enabled ? "off" : !Wanted ? "not scanning" : "the game isn't in front";
+            if (!box.IsEmpty) { box = Rectangle.Empty; candCount = 0; if (Lost != null) Lost(); }
+            Thread.Sleep(400); return;
+        }
+        Why = "reading";
+        int t0 = Environment.TickCount;
+        Hit h = null;
+        if (!box.IsEmpty) { h = Look(Around(box, scr), 3f); Looks++; }
+        // the whole screen: every 1.5 s while it's lost, every 4 s once nothing has been seen for a while
+        if (h == null && Environment.TickCount - lastFull > (idle > 30 ? 4000 : 1500))
+        {
+            lastFull = Environment.TickCount; Fulls++;
+            h = Look(scr, Math.Max(1f, Math.Min(2.5f, 2880f / scr.Height)));   // the digits ~25 px tall, whatever the screen
+        }
+        Ms += Environment.TickCount - t0;
+        if (h != null)
+        {
+            box = h.box; misses = 0; idle = 0;
+            if (h.value == candidate) candCount++; else { candidate = h.value; candCount = 1; }
+            if (candCount >= 2 && Found != null) Found(h.value, h.box);
+            Thread.Sleep(300);
+        }
+        else
+        {
+            if (!box.IsEmpty && ++misses >= 4) { box = Rectangle.Empty; candCount = 0; if (Lost != null) Lost(); }
+            if (box.IsEmpty) idle++;
+            Thread.Sleep(200);
+        }
+    }
+
+    // the screen Star Citizen is on, if it's the window in front
+    bool GameScreen(out Rectangle scr)
+    {
+        scr = Rectangle.Empty;
+        IntPtr fg = Native.GetForegroundWindow();
+        if (fg == IntPtr.Zero) return false;
+        uint pid; Native.GetWindowThreadProcessId(fg, out pid);
+        if (pid != gamePid || Environment.TickCount - gamePidAt > 10000)
+        {
+            bool sc = false;
+            try { using (var p = Process.GetProcessById((int)pid)) sc = string.Equals(p.ProcessName, "StarCitizen", StringComparison.OrdinalIgnoreCase); } catch { }
+            if (!sc) { gamePid = 0; return false; }
+            gamePid = pid; gamePidAt = Environment.TickCount;
+        }
+        scr = Screen.FromHandle(fg).Bounds;
+        return true;
+    }
+
+    static Rectangle Around(Rectangle b, Rectangle scr)
+    {
+        int h = Math.Max(10, b.Height);
+        var r = Rectangle.FromLTRB(b.Left - 8 * h, b.Top - 5 * h, b.Right + 8 * h, b.Bottom + 5 * h);   // head bob and turning, between reads
+        return Rectangle.Intersect(r, scr);
+    }
+
+    Hit Look(Rectangle a, float s)
+    {
+        if (a.Width < 8 || a.Height < 8) return null;
+        using (var bmp = new Bitmap(a.Width, a.Height, System.Drawing.Imaging.PixelFormat.Format32bppArgb))
+        {
+            using (var g = Graphics.FromImage(bmp)) g.CopyFromScreen(a.Left, a.Top, 0, 0, a.Size, CopyPixelOperation.SourceCopy);
+            return Read(bmp, a.Location, s);
+        }
+    }
+
+    // A picture of (part of) the screen -> the scan number in it, if there is one. Public for testing on screenshots.
+    public Hit Read(Bitmap bmp, Point origin, float s)
+    {
+        int w = bmp.Width, h = bmp.Height;
+        var lk = bmp.LockBits(new Rectangle(0, 0, w, h), System.Drawing.Imaging.ImageLockMode.ReadOnly, System.Drawing.Imaging.PixelFormat.Format32bppArgb);
+        var px = new byte[lk.Stride * h];
+        Marshal.Copy(lk.Scan0, px, 0, px.Length);
+        int stride = lk.Stride;
+        bmp.UnlockBits(lk);
+        // white text: the darkest of the three colours is high (orange and blue HUD drop out)
+        var lo = new byte[w * h];
+        for (int y = 0; y < h; y++) { int r = y * stride, o = y * w; for (int x = 0; x < w; x++, r += 4) { byte b0 = px[r], g0 = px[r + 1], r0 = px[r + 2]; lo[o + x] = b0 < g0 ? (b0 < r0 ? b0 : r0) : (g0 < r0 ? g0 : r0); } }
+        // scaled up (smooth), then black text on white
+        int W = Math.Max(1, (int)(w * s)), H = Math.Max(1, (int)(h * s));
+        var o8 = new byte[W * H];
+        for (int Y = 0; Y < H; Y++)
+        {
+            float fy = (Y + 0.5f) / s - 0.5f; int y0 = (int)Math.Floor(fy); float wy = fy - y0;
+            int ya = Math.Max(0, Math.Min(h - 1, y0)), yb = Math.Max(0, Math.Min(h - 1, y0 + 1));
+            int ra = ya * w, rb = yb * w, ro = Y * W;
+            for (int X = 0; X < W; X++)
+            {
+                float fx = (X + 0.5f) / s - 0.5f; int x0 = (int)Math.Floor(fx); float wx = fx - x0;
+                int xa = Math.Max(0, Math.Min(w - 1, x0)), xb = Math.Max(0, Math.Min(w - 1, x0 + 1));
+                float v = (lo[ra + xa] * (1 - wx) + lo[ra + xb] * wx) * (1 - wy) + (lo[rb + xa] * (1 - wx) + lo[rb + xb] * wx) * wy;
+                o8[ro + X] = v > 125 ? (byte)0 : (byte)255;
+            }
+        }
+        Windows.Media.Ocr.OcrResult res;
+        using (var sb = Windows.Graphics.Imaging.SoftwareBitmap.CreateCopyFromBuffer(
+            Windows.Security.Cryptography.CryptographicBuffer.CreateFromByteArray(o8), Windows.Graphics.Imaging.BitmapPixelFormat.Gray8, W, H))
+            res = Wait(eng.RecognizeAsync(sb));
+        Hit best = null;
+        foreach (var line in res.Lines)
+        {
+            // the line's words, and where each starts in its text
+            var words = new List<Windows.Media.Ocr.OcrWord>(line.Words);
+            var at = new List<int>(); var sbT = new System.Text.StringBuilder();
+            foreach (var wd in words) { if (sbT.Length > 0) sbT.Append(' '); at.Add(sbT.Length); sbT.Append(wd.Text); }
+            string text = sbT.ToString();
+            foreach (System.Text.RegularExpressions.Match m in Num.Matches(text))
+            {
+                int v = int.Parse(m.Groups[1].Value + m.Groups[2].Value);
+                if (v < 1000) continue;
+                float l = float.MaxValue, t = float.MaxValue, r = float.MinValue, b = float.MinValue;
+                for (int i = 0; i < words.Count; i++)
+                {
+                    int ws = at[i], we = ws + words[i].Text.Length;
+                    if (we <= m.Index || ws >= m.Index + m.Length) continue;
+                    var br = words[i].BoundingRect;
+                    l = Math.Min(l, (float)br.X); t = Math.Min(t, (float)br.Y); r = Math.Max(r, (float)(br.X + br.Width)); b = Math.Max(b, (float)(br.Y + br.Height));
+                }
+                if (l == float.MaxValue) continue;
+                var local = Rectangle.FromLTRB((int)(l / s), (int)(t / s), (int)Math.Ceiling(r / s), (int)Math.Ceiling(b / s));
+                int pin = Pin(px, stride, w, h, local);
+                if (pin < 6 || (best != null && best.pin >= pin)) continue;
+                best = new Hit { value = v, pin = pin, box = new Rectangle(local.X + origin.X, local.Y + origin.Y, local.Width, local.Height) };
+            }
+        }
+        return best;
+    }
+
+    // orange pixels just left of the number: the scan's pin icon
+    static int Pin(byte[] px, int stride, int w, int h, Rectangle n)
+    {
+        int bh = Math.Max(6, n.Height);
+        int x0 = Math.Max(0, n.Left - 2 * bh), x1 = Math.Max(0, n.Left - 1), y0 = Math.Max(0, n.Top - bh / 2), y1 = Math.Min(h - 1, n.Bottom + bh / 2);
+        int c = 0;
+        for (int y = y0; y <= y1; y++)
+            for (int x = x0; x <= x1 && x < w; x++)
+            {
+                int i = y * stride + x * 4; int B = px[i], G = px[i + 1], R = px[i + 2];
+                if (R > 170 && G > 90 && G < 215 && B < 110 && R - B > 100) c++;
+            }
+        return c;
+    }
+
+    static T Wait<T>(Windows.Foundation.IAsyncOperation<T> op)
+    {
+        using (var done = new ManualResetEvent(false))
+        {
+            op.Completed = delegate { done.Set(); };
+            if (!done.WaitOne(5000)) throw new TimeoutException("OCR took too long");
+            return op.GetResults();
+        }
+    }
+}
+
+// The scan alert over the game: what the scanned rock is, top middle of the game's screen like the
+// other notifications, for
+// as long as the number shows and a moment after. Under an invite or beacon if one is showing.
+// A window of this app's own like the game overlay: see-through, clicks go through, never takes the
+// focus, and hidden from screenshots and OBS - so the scanner never reads it back.
+sealed class ScanLabel : Form
+{
+    string title = "", sub = "", head = ""; Color acc = Color.FromArgb(143, 190, 205);
+    Rectangle screen = Rectangle.Empty, drawnScreen = Rectangle.Empty;
+    DateTime until = DateTime.MinValue;
+    float alpha, drawnAlpha = -1f, drawnScale = -1f;
+    Bitmap face; Point at, drawnAt; bool redraw;
+    int lastTop;
+    public float AlertScale = 1f;                   // Settings > ON-SCREEN NOTIFICATIONS: the same size as the others
+    public Func<Rectangle> Avoid;                    // the game overlay's banner, if it's showing: go under it
+    readonly System.Windows.Forms.Timer tick = new System.Windows.Forms.Timer { Interval = 40 };
+
+    public ScanLabel()
+    {
+        FormBorderStyle = FormBorderStyle.None; ShowInTaskbar = false; StartPosition = FormStartPosition.Manual;
+        Bounds = new Rectangle(-32000, -32000, 10, 10);
+        tick.Tick += delegate { Step(); };
+        tick.Start();
+    }
+    protected override CreateParams CreateParams
+    {
+        get { var cp = base.CreateParams; cp.ExStyle |= 0x80000 | 0x20 | 0x08000000 | 0x80 | 0x8; return cp; }   // layered, click-through, no focus, no taskbar, on top
+    }
+    protected override bool ShowWithoutActivation { get { return true; } }
+    protected override void OnHandleCreated(EventArgs e)
+    {
+        base.OnHandleCreated(e);
+        if (Environment.GetEnvironmentVariable("SPOONER_OVERLAY_CAPTURE") != "1") Native.SetWindowDisplayAffinity(Handle, 0x11);   // not in screenshots: the scanner must never read it
+    }
+    protected override void WndProc(ref Message m)
+    {
+        if (m.Msg == 0x84) { m.Result = (IntPtr)(-1); return; }   // WM_NCHITTEST: HTTRANSPARENT
+        if (m.Msg == 0x21) { m.Result = (IntPtr)3; return; }      // WM_MOUSEACTIVATE: never take focus
+        base.WndProc(ref m);
+    }
+
+    static readonly Dictionary<string, Color> Tier = new Dictionary<string, Color> {
+        { "legendary", Color.FromArgb(255, 216, 77) }, { "epic", Color.FromArgb(199, 146, 255) }, { "rare", Color.FromArgb(111, 184, 255) },
+        { "uncommon", Color.FromArgb(69, 226, 155) }, { "common", Color.FromArgb(169, 188, 199) }, { "signal", Color.FromArgb(255, 182, 63) } };
+
+    // what to say (from the page, which knows the ores)
+    public void Say(int rs, string t, string s, string tier)
+    {
+        t = (t ?? "").Trim(); s = (s ?? "").Trim();
+        if (t.Length > 28) t = t.Substring(0, 28);
+        if (s.Length > 48) s = s.Substring(0, 48);
+        Color c; if (!Tier.TryGetValue(tier ?? "", out c)) c = Color.FromArgb(143, 190, 205);
+        string h = "MINING SCAN · " + rs.ToString("N0", System.Globalization.CultureInfo.InvariantCulture) + " RS";
+        if (t == title && s == sub && c == acc && h == head) return;
+        title = t; sub = s; acc = c; head = h; redraw = true;
+    }
+    // the number was read (on this screen): the alert stays while it keeps being read
+    public void Seen(Rectangle number)
+    {
+        until = DateTime.Now.AddSeconds(2.5);
+        var scr = Screen.FromRectangle(number).Bounds;
+        if (scr != screen) { screen = scr; redraw = true; }
+    }
+    public void Gone() { until = DateTime.Now; }
+    public void Clear() { title = ""; until = DateTime.Now; }
+
+    void Step()
+    {
+        bool show = title != "" && DateTime.Now < until && !screen.IsEmpty;
+        alpha = show ? Math.Min(1f, alpha + 0.2f) : Math.Max(0f, alpha - 0.12f);
+        if (alpha <= 0f) { if (Visible) { Hide(); drawnAlpha = -1f; } return; }
+        float s = Math.Max(0.8f, Math.Min(2.5f, screen.Height / 1080f)) * AlertScale;
+        if (face == null || redraw || s != drawnScale) { Render(s); redraw = false; drawnScale = s; drawnAt = new Point(int.MinValue, 0); }
+        // top middle, like the other notifications; under the game overlay's banner while it shows
+        int y = screen.Top + (int)(36 * s);
+        Rectangle av = Avoid != null ? Avoid() : Rectangle.Empty;
+        if (!av.IsEmpty && av.IntersectsWith(screen)) y = Math.Max(y, av.Bottom + (int)(10 * s));
+        at = new Point(screen.Left + (screen.Width - face.Width) / 2, y);
+        if (at != drawnAt || Math.Abs(alpha - drawnAlpha) > 0.01f) { drawnAt = at; Push(); }
+        if (!Visible) { Native.ShowWindow(Handle, 4); lastTop = Environment.TickCount; Native.SetWindowPos(Handle, new IntPtr(-1), 0, 0, 0, 0, 0x0001 | 0x0002 | 0x0010); }
+        else if (Environment.TickCount - lastTop > 5000)
+        {
+            lastTop = Environment.TickCount;
+            Native.SetWindowPos(Handle, new IntPtr(-1), 0, 0, 0, 0, 0x0001 | 0x0002 | 0x0010 | 0x0200);   // stay on top; don't move, size or activate
+        }
+    }
+
+    // like the game overlay's banner:
+    //   MINING SCAN · 9,555 RS
+    //   Stileron
+    //   3 ROCKS · LEGENDARY
+    void Render(float s)
+    {
+        using (var fHead = new Font(GameOverlay.Cond(), 13f * s, FontStyle.Bold, GraphicsUnit.Pixel))
+        using (var fName = new Font(GameOverlay.Cond(), 28f * s, FontStyle.Bold, GraphicsUnit.Pixel))
+        using (var fSub = new Font(GameOverlay.Cond(), 13f * s, FontStyle.Bold, GraphicsUnit.Pixel))
+        {
+            string hh = GameOverlay.Spaced(head), st = GameOverlay.Spaced(sub);
+            SizeF a, b, c;
+            using (var probe = new Bitmap(1, 1)) using (var pg = Graphics.FromImage(probe))
+            { pg.TextRenderingHint = System.Drawing.Text.TextRenderingHint.AntiAliasGridFit; a = pg.MeasureString(hh, fHead); b = pg.MeasureString(title, fName); c = pg.MeasureString(st, fSub); }
+            float padX = 24 * s, padT = 14 * s;
+            int w = (int)Math.Max(320 * s, Math.Max(a.Width, Math.Max(b.Width, c.Width)) + padX + 20 * s);
+            float yName = padT + 20 * s, ySub = yName + 34 * s;
+            int h = (int)(ySub + (sub != "" ? 20 * s : 0) + 14 * s);
+            if (face != null) face.Dispose();
+            face = new Bitmap(w, h, System.Drawing.Imaging.PixelFormat.Format32bppArgb);
+            using (var g = Graphics.FromImage(face))
+            {
+                g.SmoothingMode = System.Drawing.Drawing2D.SmoothingMode.AntiAlias;
+                g.TextRenderingHint = System.Drawing.Text.TextRenderingHint.AntiAliasGridFit;
+                g.Clear(Color.Transparent);
+                float r = 10 * s, pad = 2 * s;
+                var box = new RectangleF(pad, pad, w - 2 * pad, h - 2 * pad);
+                using (var path = Round(box, r))
+                {
+                    using (var fill = new SolidBrush(Color.FromArgb(238, 9, 20, 27))) g.FillPath(fill, path);
+                    var clip = g.Clip; g.SetClip(path);
+                    using (var stripe = new SolidBrush(acc)) g.FillRectangle(stripe, box.Left, box.Top, 7 * s, box.Height);
+                    g.Clip = clip;
+                    using (var pen = new Pen(Color.FromArgb(230, acc), 1.6f * s)) g.DrawPath(pen, path);
+                }
+                var one = new StringFormat(StringFormatFlags.NoWrap) { Trimming = StringTrimming.EllipsisCharacter };
+                using (var cHead = new SolidBrush(Color.FromArgb(143, 190, 205))) g.DrawString(hh, fHead, cHead, new RectangleF(padX, padT, w - padX, 18 * s), one);
+                using (var cName = new SolidBrush(Color.FromArgb(246, 250, 252))) g.DrawString(title, fName, cName, new RectangleF(padX - 1 * s, yName, w - padX, 34 * s), one);
+                if (sub != "") using (var cSub = new SolidBrush(acc)) g.DrawString(st, fSub, cSub, new RectangleF(padX, ySub, w - padX, 18 * s), one);
+            }
+        }
+    }
+    static System.Drawing.Drawing2D.GraphicsPath Round(RectangleF b, float r)
+    {
+        var p = new System.Drawing.Drawing2D.GraphicsPath(); float d = r * 2;
+        p.AddArc(b.Left, b.Top, d, d, 180, 90); p.AddArc(b.Right - d, b.Top, d, d, 270, 90);
+        p.AddArc(b.Right - d, b.Bottom - d, d, d, 0, 90); p.AddArc(b.Left, b.Bottom - d, d, d, 90, 90);
+        p.CloseFigure(); return p;
+    }
+    // for a test picture of it (scratch harness)
+    public Bitmap Picture(float s) { Render(s); return face; }
+    void Push()
+    {
+        var blend = new Native.BLENDFUNCTION { BlendOp = 0, BlendFlags = 0, SourceConstantAlpha = (byte)(alpha * 255), AlphaFormat = 1 };
+        var dst = new Native.POINT { X = at.X, Y = at.Y };
+        var size = new Native.SIZE { cx = face.Width, cy = face.Height };
+        var src = new Native.POINT { X = 0, Y = 0 };
+        drawnAlpha = alpha;
+        IntPtr scr = Native.GetDC(IntPtr.Zero), mem = Native.CreateCompatibleDC(scr), hb = IntPtr.Zero, old = IntPtr.Zero;
+        try
+        {
+            hb = face.GetHbitmap(Color.FromArgb(0));
+            old = Native.SelectObject(mem, hb);
+            Native.UpdateLayeredWindow(Handle, scr, ref dst, ref size, mem, ref src, 0, ref blend, 2);   // ULW_ALPHA
+        }
+        finally
+        {
+            if (old != IntPtr.Zero) Native.SelectObject(mem, old);
+            if (hb != IntPtr.Zero) Native.DeleteObject(hb);
+            Native.DeleteDC(mem); Native.ReleaseDC(IntPtr.Zero, scr);
         }
     }
 }
@@ -1131,6 +1518,7 @@ class Settings
     public bool pinned = false;            // window mode: kept on top
     public bool overlay = true;            // the game overlay: invites and beacons over the game (1 Dec); asked on first start, tray to change
     public string overlaySize = "m";       // s / m / l (Settings > ON-SCREEN NOTIFICATIONS)
+    public bool scan = false;              // MINING > AUTO-READ: the scan number read off the screen (13 Dec); off until switched on
     public string bind = "";               // the service's address: "127.0.0.1" keeps it to this PC; empty = its own default
 }
 
@@ -1456,7 +1844,7 @@ class DashForm : Form
         // "mirror": this app passes the page's stream-view state on to the service (below);
         // "browser": it opens sign-in pages in the person's own browser (openurl, 1 Dec)
         bool filled = Windowed && WindowState == FormWindowState.Maximized;
-        try { core.PostWebMessageAsString("{\"type\":\"host\",\"mode\":\"" + mode + "\",\"pinned\":" + (cfg.pinned ? "true" : "false") + ",\"filled\":" + (filled ? "true" : "false") + ",\"mirror\":true,\"browser\":true,\"copy\":true,\"overlay\":" + (cfg.overlay ? "true" : "false") + ",\"ovsize\":\"" + cfg.overlaySize + "\",\"inputs\":true" + (Solo ? "" : "," + ScreensJson()) + "}"); } catch { }
+        try { core.PostWebMessageAsString("{\"type\":\"host\",\"mode\":\"" + mode + "\",\"pinned\":" + (cfg.pinned ? "true" : "false") + ",\"filled\":" + (filled ? "true" : "false") + ",\"mirror\":true,\"browser\":true,\"copy\":true,\"overlay\":" + (cfg.overlay ? "true" : "false") + ",\"ovsize\":\"" + cfg.overlaySize + "\",\"inputs\":true,\"scanner\":true,\"scan\":" + (cfg.scan ? "true" : "false") + (Solo ? "" : "," + ScreensJson()) + "}"); } catch { }
     }
 
     // ------------------------------------------------------------ choosing the screen
@@ -2180,6 +2568,7 @@ class DashForm : Form
                     if (sz == "s" || sz == "m" || sz == "l") cfg.overlaySize = sz;
                     SaveSettings();
                     if (overlay != null) { overlay.On = cfg.overlay; overlay.Rescale(SizeOf(cfg.overlaySize)); }
+                    if (scanLabel != null) scanLabel.AlertScale = SizeOf(cfg.overlaySize);
                     Log("game overlay " + (cfg.overlay ? "on" : "off") + ", size " + cfg.overlaySize + " (chosen in the app)");
                     TellHost();
                 });
@@ -2190,6 +2579,30 @@ class DashForm : Form
             else if (msg.Contains("\"type\":\"inputs-seat\"")) { bool seatOn = msg.Contains("\"on\":true"); if (!Solo) BeginInvoke((Action)delegate { if (inputs != null) inputs.Seated = seatOn; }); }
             else if (msg.Contains("\"type\":\"inputs-test\"")) { if (!Solo) BeginInvoke((Action)delegate { if (inputs != null) inputs.Test(); }); }
             else if (msg.Contains("\"type\":\"inputs-cal\"")) { if (!Solo) BeginInvoke((Action)delegate { if (inputs != null) inputs.Calibrate(); }); }
+            // MINING > AUTO-READ (13 Dec): on / off; whether you're scanning (from the telemetry); what a number is (the page knows the ores)
+            else if (msg.Contains("\"type\":\"scan-set\""))
+            {
+                string m9 = msg;
+                if (!Solo) BeginInvoke((Action)delegate
+                {
+                    cfg.scan = GameOverlay.Field(m9, "on") == "True";
+                    SaveSettings();
+                    if (scanner != null) scanner.Enabled = cfg.scan;
+                    if (!cfg.scan && scanLabel != null) scanLabel.Clear();
+                    Log("mining scanner " + (cfg.scan ? "on" : "off") + " (chosen in the app)");
+                    TellHost();
+                });
+            }
+            else if (msg.Contains("\"type\":\"scan-want\"")) { bool want = msg.Contains("\"on\":true"); if (!Solo && scanner != null) scanner.Wanted = want; }
+            else if (msg.Contains("\"type\":\"scan-label\""))
+            {
+                string m9 = msg;
+                if (!Solo) BeginInvoke((Action)delegate
+                {
+                    if (scanLabel != null && GameOverlay.Field(m9, "rs") == scanSent.ToString())
+                        scanLabel.Say(scanSent, GameOverlay.Field(m9, "title"), GameOverlay.Field(m9, "sub"), GameOverlay.Field(m9, "tier"));
+                });
+            }
             else if (msg.Contains("\"type\":\"overlay-test\"")) { if (!Solo) BeginInvoke((Action)delegate { if (overlay != null) overlay.Test(); }); }
             else if (msg.Contains("\"type\":\"overlay-done\"")) { string m4 = msg; if (!Solo) BeginInvoke((Action)delegate { if (overlay != null) overlay.Done(GameOverlay.Field(m4, "id")); }); }
             else if (msg.Contains("\"type\":\"overlay\"")) { string m4 = msg; if (!Solo) BeginInvoke((Action)delegate { if (overlay != null) overlay.ShowNote(m4); }); }
@@ -2427,6 +2840,27 @@ class DashForm : Form
         overlay = new GameOverlay(Log, OverlayBlocked) { On = cfg.overlay, BannerScale = SizeOf(cfg.overlaySize) };
         inputs = new InputStrip(Log, m => { try { if (core != null) core.PostWebMessageAsString(m); } catch { } });   // stick inputs: off until the page sends what to show
         Log("game overlay " + (cfg.overlay ? "on" : "off") + (GameOverlay.AnyWindow ? " (test: over any window)" : ""));
+        // the mining scanner (13 Dec): its own thread; the label over the game, and the page, hear from it here
+        scanLabel = new ScanLabel { AlertScale = SizeOf(cfg.overlaySize), Avoid = () => overlay != null ? overlay.BannerRect : Rectangle.Empty };
+        scanner = new MiningScanner(Log) { Enabled = cfg.scan };
+        scanner.Found = (v, box) => { try { BeginInvoke((Action)delegate { ScanFound(v, box); }); } catch { } };
+        scanner.Lost = () => { try { BeginInvoke((Action)delegate { if (scanLabel != null) scanLabel.Gone(); }); } catch { } };
+        scanner.Start();
+        if (cfg.scan) Log("mining scanner on");
+    }
+    MiningScanner scanner;
+    ScanLabel scanLabel;
+    int scanSent, scanSentAt;
+    // a number read: the label follows it; the page hears each new number (and says what it is: scan-label)
+    void ScanFound(int v, Rectangle box)
+    {
+        if (scanLabel == null || !cfg.scan) return;
+        if (v != scanSent) scanLabel.Clear();
+        scanLabel.Seen(box);
+        if (v == scanSent && Environment.TickCount - scanSentAt < 15000) return;
+        if (v != scanSent) Log("mining scanner read " + v + " (" + scanner.Looks + " follow-up reads, " + scanner.Fulls + " screen searches, " + scanner.Ms + " ms so far)");
+        scanSent = v; scanSentAt = Environment.TickCount;
+        try { if (core != null) core.PostWebMessageAsString("{\"type\":\"scan\",\"rs\":" + v + "}"); } catch { }
     }
     GameOverlay overlay;
     InputStrip inputs;
@@ -2826,6 +3260,7 @@ class DashForm : Form
                 if (d.TryGetValue("pinned", out v) && v is bool) cfg.pinned = (bool)v;
                 if (d.TryGetValue("overlay", out v) && v is bool) cfg.overlay = (bool)v;
                 if (d.TryGetValue("overlaySize", out v) && v != null && "sml".Contains(v.ToString()) && v.ToString().Length == 1) cfg.overlaySize = v.ToString();
+                if (d.TryGetValue("scan", out v) && v is bool) cfg.scan = (bool)v;
                 if (d.TryGetValue("bind", out v) && v != null) cfg.bind = v.ToString();
             }
         }
@@ -2841,7 +3276,7 @@ class DashForm : Form
             var d = new Dictionary<string, object>();
             d["monitor"] = cfg.monitor; d["hideFromCapture"] = cfg.hideFromCapture; d["python"] = cfg.python; d["devTools"] = cfg.devTools;
             d["port"] = cfg.port; d["name"] = cfg.name; d["mode"] = cfg.mode;
-            d["winX"] = cfg.winX; d["winY"] = cfg.winY; d["winW"] = cfg.winW; d["winH"] = cfg.winH; d["pinned"] = cfg.pinned; d["bind"] = cfg.bind; d["overlay"] = cfg.overlay; d["overlaySize"] = cfg.overlaySize;
+            d["winX"] = cfg.winX; d["winY"] = cfg.winY; d["winW"] = cfg.winW; d["winH"] = cfg.winH; d["pinned"] = cfg.pinned; d["bind"] = cfg.bind; d["overlay"] = cfg.overlay; d["overlaySize"] = cfg.overlaySize; d["scan"] = cfg.scan;
             File.WriteAllText(settingsPath, new JavaScriptSerializer().Serialize(d));
         }
         catch { }

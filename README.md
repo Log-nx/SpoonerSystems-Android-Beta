@@ -10,7 +10,7 @@ flight data, contracts and your own vitals on a second screen or in a floating
 window, so you can hide the in-game HUD and still see everything. Tap its
 buttons to press your own keybinds in the game.
 
-**Beta 0.1.55 - for invited testers. Please don't share the files or the link.**
+**Beta 0.1.56 - for invited testers. Please don't share the files or the link.**
 
 Unofficial and fan-made: not affiliated with, endorsed or supported by Cloud
 Imperium or Corsair (please don't ask CIG support about it). Star Citizen(R),
@@ -108,7 +108,7 @@ out of focus.
 
 ## Using it
 
-- **Tabs**: ON FOOT, FLIGHT, GROUND, MFD, SOCIAL, ORG. **AUTO SWITCH** follows what you're doing.
+- **Tabs**: ON FOOT, FLIGHT, GROUND, MFD, SOCIAL, ORG, KEYBINDS, MINING. **AUTO SWITCH** follows what you're doing.
   - **Right-click a tab** and pick **OPEN ... IN ITS OWN WINDOW** to have that tab
     in a window of its own (move it, resize it, pin it on top, close it with its
     X). While it's out it leaves the tab bar; closing the window puts it back.
@@ -129,7 +129,7 @@ out of focus.
   - **ADD KEYS FOR THE REST** gives any action without a keyboard key
     a spare one. It only changes your keybind file with the game closed, and
     backs it up first.
-- **KEYBINDS tab** (new): every action in the game, with your binds beside the
+- **KEYBINDS tab**: every action in the game, with your binds beside the
   game's defaults.
   - Search by name or key, or press **PRESS TO FIND** and press a key, mouse
     button or stick button to see what it does. **CLASHES** shows keys doing
@@ -149,6 +149,17 @@ out of focus.
     closed). Setting up sticks for the first time, or the game is open? Use
     **PUT IN THE GAME'S PROFILES**, then pick it in the game under Options >
     Keybindings > Control Profiles.
+- **MINING tab** (new): what a scanned rock is. Type the RS number your scan
+  shows (or tap one in **SIGNATURES**) and it says the ore, how many rocks,
+  what's in them and how hard they are to crack. The numbers come from the
+  game's own files. A number that fits no single ore shows the likely mixes.
+  - **AUTO-READ** (off until you switch it on, in the RS SCAN title): the app
+    reads the number off your screen while you scan, with Windows' own text
+    reader. Nothing is installed, and the picture is never saved or sent. The
+    tab fills itself in, and an alert at the top of the game screen names the
+    ore. It only looks while Star Citizen is in front (and, when the game sends
+    telemetry, only while you're scanning or mining). The alert needs Borderless
+    or Windowed, like the other notifications.
 - **Layout**: hold a tab, tile or panel title for half a second, then drag it
   onto another to swap them. **PUT MOVED THINGS BACK** (Settings > LOOK AND LAYOUT) undoes it.
 - **MFD tab**: pick the page for each screen from its name at the bottom.
