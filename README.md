@@ -10,7 +10,7 @@ flight data, contracts and your own vitals on a second screen or in a floating
 window, so you can hide the in-game HUD and still see everything. Tap its
 buttons to press your own keybinds in the game.
 
-**Beta 0.1.56 - for invited testers. Please don't share the files or the link.**
+**Beta 0.1.57 - for invited testers. Please don't share the files or the link.**
 
 Unofficial and fan-made: not affiliated with, endorsed or supported by Cloud
 Imperium or Corsair (please don't ask CIG support about it). Star Citizen(R),
@@ -160,6 +160,15 @@ out of focus.
     ore. It only looks while Star Citizen is in front (and, when the game sends
     telemetry, only while you're scanning or mining). The alert needs Borderless
     or Windowed, like the other notifications.
+  - **QUALITY**: the eight values a quality can come out as for that ore, and
+    how its odds of a high one compare (by rarity, in Pyro, at Nyx's
+    rock-cracker sites). The letters F to S are players' shorthand.
+  - **Where it spawns**: tap an ore or mineral's name in **SIGNATURES** for the
+    top five places in each system, with its share of the rocks there. Asteroid
+    fields are named by their Lagrange points (HUR L1, PYR5 L1-L5...).
+  - **SIGNATURES**: **MINERALS** (hand and ROC mining, with quality; every hand
+    deposit shows the same RS, so look at the rock) and **ASTEROIDS**, plus a
+    **search** by name or place (Daymar, Aaron Halo, HUR L1).
 - **Layout**: hold a tab, tile or panel title for half a second, then drag it
   onto another to swap them. **PUT MOVED THINGS BACK** (Settings > LOOK AND LAYOUT) undoes it.
 - **MFD tab**: pick the page for each screen from its name at the bottom.
