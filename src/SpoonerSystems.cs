@@ -1262,6 +1262,7 @@ class DashForm : Form
 
     protected override void WndProc(ref Message m)
     {
+        if (m.Msg == 0x0218 && !Solo) Power((long)m.WParam);                  // WM_POWERBROADCAST: sleep and wake (see EngineDead)
         if (Windowed)
         {
             if (m.Msg == 0x0084 && !locked)                                 // WM_NCHITTEST: the edges resize
@@ -2141,14 +2142,18 @@ class DashForm : Form
             // the engine itself closed (report #37, 8 Dec): this view is dead and a reload can't work. The
             // main window starts a new engine; pop-outs share the engine, so they leave it to the main window.
             bool whole = e.ProcessFailedKind == CoreWebView2ProcessFailedKind.BrowserProcessExited;
-            Log("web engine process failed: " + e.ProcessFailedKind + why + (!whole ? " - reloading" : Solo ? " - the main window starts a new one" : " - starting a new one"));
+            // closed cleanly (exit code 0): the PC going to sleep or shutting down, not a crash (#43, see EngineDead)
+            bool clean = false;
+            try { clean = whole && e.ExitCode == 0; } catch { }
+            Log("web engine process failed: " + e.ProcessFailedKind + why + (!whole ? " - reloading" : Solo ? " - the main window starts a new one"
+                : clean ? " - it closed cleanly (the PC going to sleep?): a new one in " + CLEAN_WAIT / 1000 + " s, or when the PC wakes" : " - starting a new one"));
             if (whole && Solo) return;
-            Program.Crash("the web engine failed: " + e.ProcessFailedKind + why, null);   // so it can be sent as a report
+            if (!clean) Program.Crash("the web engine failed: " + e.ProcessFailedKind + why, null);   // so it can be sent as a report
             BeginInvoke((Action)delegate
             {
-                if (whole) { Rebuild(); return; }
+                if (whole) { EngineDead(clean); return; }
                 try { Go(); }
-                catch (Exception ex) { Log("reload failed (" + ex.Message + ")" + (Solo ? "" : " - starting a new web engine")); if (!Solo) Rebuild(); }
+                catch (Exception ex) { Log("reload failed (" + ex.Message + ")" + (Solo ? "" : " - starting a new web engine")); if (!Solo) EngineDead(false); }
             });
         };
         core.WebMessageReceived += delegate (object s, CoreWebView2WebMessageReceivedEventArgs e)
@@ -2241,6 +2246,8 @@ class DashForm : Form
     {
         if (rebuilding || Solo || IsDisposed || Disposing) return;
         rebuilding = true;
+        engineDead = true;                                           // until the new one is up
+        Log("web engine: starting a new one" + (reviveTries > 0 ? " (try " + (reviveTries + 1) + ")" : ""));
         StopRetry();
         var reopen = new List<string>();
         foreach (var kv in new List<KeyValuePair<string, DashForm>>(pops))
@@ -2248,20 +2255,86 @@ class DashForm : Form
         var old = ctl;
         comp = null; ctl = null; core = null; env = null;           // nothing sends to the dead view meanwhile
         try { if (old != null) old.Close(); } catch { }
+        if (freshComp)
+        {
+            // the composition device made before a sleep may not survive it: let it go, MakeView makes a new one
+            freshComp = false;
+            try { if (dtarget != null) Marshal.ReleaseComObject(dtarget); } catch { }
+            try { if (dcomp != null) Marshal.ReleaseComObject(dcomp); } catch { }
+            dtarget = null; dcomp = null; dvisual = null;
+            Log("web engine: a fresh composition device (the PC has slept)");
+        }
         try
         {
             await MakeView();
             if (ctl != null) ctl.Bounds = ClientRectangle;
             Go();
             foreach (var t in reopen) PopOut(t);
+            engineDead = false; reviveTries = 0;
             Log("web engine started again" + (reopen.Count > 0 ? " (" + reopen.Count + " pop-out window(s) opened again)" : ""));
         }
         catch (Exception e)
         {
-            Log("could not start the web engine again: " + e.Message);
-            Program.Crash("the web engine could not start again: " + e.Message, null);
+            reviveTries++;
+            if (reviveTries < REVIVE_MAX)
+            {
+                Log("could not start the web engine again: " + e.Message + " - trying again in " + REVIVE_GAP / 1000 + " s");
+                ReviveIn(REVIVE_GAP);
+            }
+            else
+            {
+                Log("could not start the web engine again: " + e.Message + " - gave up after " + REVIVE_MAX + " tries");
+                Program.Crash("the web engine could not start again: " + e.Message, null);
+            }
         }
         finally { rebuilding = false; }
+    }
+
+    // SLEEP (report #43, the dev copy, 11 and 12 Dec; most likely #41 too): going to sleep, the PC
+    // closed the web engine cleanly (exit code 0) seconds before it slept. A new engine was started at
+    // once, as Windows went to sleep, and when the PC woke the app was gone with nothing in its log - it
+    // died outside .NET, most likely on the composition device from before the sleep. So a dead engine
+    // now waits: a few seconds after a crash, longer after a clean close (sleep may be on its way), never
+    // while the PC sleeps, and 5 s after it wakes, with a fresh composition device. A new engine that
+    // fails to start is tried again every 10 s, 6 times in all.
+    const int CRASH_WAIT = 2000, CLEAN_WAIT = 15000, WAKE_WAIT = 5000, REVIVE_GAP = 10000, REVIVE_MAX = 6;
+    bool engineDead, asleep, freshComp;
+    int reviveTries;
+    System.Windows.Forms.Timer reviveTimer;
+    void EngineDead(bool clean)
+    {
+        engineDead = true; reviveTries = 0;
+        if (asleep) { ReviveIn(0); Log("web engine: waiting for the PC to wake"); return; }
+        ReviveIn(clean ? CLEAN_WAIT : CRASH_WAIT);
+    }
+    void ReviveIn(int ms)
+    {
+        if (reviveTimer != null) { reviveTimer.Stop(); reviveTimer.Dispose(); reviveTimer = null; }
+        if (ms <= 0 || IsDisposed || Disposing) return;
+        reviveTimer = new System.Windows.Forms.Timer { Interval = ms };
+        reviveTimer.Tick += delegate { ReviveIn(0); Revive(); };
+        reviveTimer.Start();
+    }
+    void Revive()
+    {
+        if (!engineDead || asleep || IsDisposed || Disposing) return;
+        if (rebuilding) { ReviveIn(2000); return; }
+        Rebuild();
+    }
+    void Power(long what)
+    {
+        if (what == 4)                                                 // PBT_APMSUSPEND
+        {
+            asleep = true; ReviveIn(0);
+            Log("the PC is going to sleep" + (engineDead ? " - the web engine starts again when it wakes" : ""));
+        }
+        else if (what == 7 || what == 0x12)                            // PBT_APMRESUMESUSPEND / PBT_APMRESUMEAUTOMATIC (both come)
+        {
+            bool was = asleep;
+            asleep = false; freshComp = true;
+            if (was) Log("the PC woke up" + (engineDead ? " - starting the web engine again in " + WAKE_WAIT / 1000 + " s" : ""));
+            if (engineDead && !rebuilding) { reviveTries = 0; ReviveIn(WAKE_WAIT); }
+        }
     }
 
     void Go()
