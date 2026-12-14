@@ -604,6 +604,13 @@ sealed class MiningScanner
     public Action Lost;                             // the number hasn't been seen for a moment
     public int Looks, Fulls; public long Ms;        // for the log: reads, whole-screen searches, time spent
     public volatile string Why = "starting";       // why it isn't reading, for the log
+    public volatile string AskedWhy = "";           // what the page said when it asked (or stopped asking): the seat and game mode
+    // the log (14 Dec, report #45: on, no errors, never a number - and nothing said why): each time it starts or stops
+    // looking and why, a line after 30 s of looking with nothing read, and the nearest miss (digits only, never other text)
+    string saidWhy = "";
+    int spellAt, spellFulls, spellLooks, spellReads, spellMs; bool spellSaid30;
+    public volatile string Miss = "";               // the nearest miss of the last read with no number
+    string spellMiss = "";
     readonly Action<string> log;
     Windows.Media.Ocr.OcrEngine eng;
     Thread th;
@@ -655,22 +662,31 @@ sealed class MiningScanner
         if (!Enabled || !Wanted || !GameScreen(out scr))
         {
             Why = !Enabled ? "off" : !Wanted ? "not scanning" : "the game isn't in front";
+            Said(Why, Rectangle.Empty);
             if (!box.IsEmpty) { box = Rectangle.Empty; candCount = 0; if (Lost != null) Lost(); }
             Thread.Sleep(400); return;
         }
         Why = "reading";
+        Said(Why, scr);
+        if (!spellSaid30 && Environment.TickCount - spellAt > 30000 && spellReads == 0)
+        {
+            spellSaid30 = true;
+            log("mining scanner: 30 s looking, no number read yet (" + Spell() + ")");
+        }
         int t0 = Environment.TickCount;
         Hit h = null;
-        if (!box.IsEmpty) { h = Look(Around(box, scr), 3f); Looks++; }
+        if (!box.IsEmpty) { h = Look(Around(box, scr), 3f); Looks++; spellLooks++; }
         // the whole screen: every 1.5 s while it's lost, every 4 s once nothing has been seen for a while
         if (h == null && Environment.TickCount - lastFull > (idle > 30 ? 4000 : 1500))
         {
-            lastFull = Environment.TickCount; Fulls++;
+            lastFull = Environment.TickCount; Fulls++; spellFulls++;
             h = Look(scr, Math.Max(1f, Math.Min(2.5f, 2880f / scr.Height)));   // the digits ~25 px tall, whatever the screen
         }
-        Ms += Environment.TickCount - t0;
+        Ms += Environment.TickCount - t0; spellMs += Environment.TickCount - t0;
+        if (h == null && Miss != "") spellMiss = Miss;
         if (h != null)
         {
+            if (candCount >= 1 && h.value == candidate) spellReads++;
             box = h.box; misses = 0; idle = 0;
             if (h.value == candidate) candCount++; else { candidate = h.value; candCount = 1; }
             if (candCount >= 2 && Found != null) Found(h.value, h.box);
@@ -682,6 +698,29 @@ sealed class MiningScanner
             if (box.IsEmpty) idle++;
             Thread.Sleep(200);
         }
+    }
+
+    // a line in the log each time it starts or stops looking (switching on and off is logged by the app)
+    void Said(string why, Rectangle scr)
+    {
+        if (why == saidWhy) return;
+        string was = saidWhy; saidWhy = why;
+        if (was == "reading")
+            log("mining scanner: stopped looking - " + (why == "not scanning" && AskedWhy != "" ? AskedWhy : why) + " (" + Spell() + ")");
+        if (why == "reading")
+        {
+            spellAt = Environment.TickCount; spellFulls = spellLooks = spellReads = spellMs = 0; spellSaid30 = false; spellMiss = ""; Miss = "";
+            log("mining scanner: looking at the game's screen, " + scr.Width + "x" + scr.Height + (AskedWhy != "" ? " (" + AskedWhy + ")" : ""));
+        }
+        else if (why == "not scanning" && was != "off" && was != "reading")
+            log("mining scanner: not looking - " + (AskedWhy != "" ? AskedWhy : "the app says you're not scanning"));
+    }
+
+    string Spell()
+    {
+        int secs = (Environment.TickCount - spellAt) / 1000, n = spellFulls + spellLooks;
+        return secs + " s, " + spellFulls + " screen searches, " + spellLooks + " follow-up reads, " + (n > 0 ? spellMs / n : 0) + " ms each"
+            + (spellReads > 0 ? ", numbers read" : ", nothing read") + (spellReads == 0 && spellMiss != "" ? "; nearest miss: " + spellMiss : "");
     }
 
     // the screen Star Citizen is on, if it's the window in front
@@ -752,6 +791,7 @@ sealed class MiningScanner
             Windows.Security.Cryptography.CryptographicBuffer.CreateFromByteArray(o8), Windows.Graphics.Imaging.BitmapPixelFormat.Gray8, W, H))
             res = Wait(eng.RecognizeAsync(sb));
         Hit best = null;
+        string miss = "", digits = ""; int digitsScore = 0;
         foreach (var line in res.Lines)
         {
             // the line's words, and where each starts in its text
@@ -759,6 +799,13 @@ sealed class MiningScanner
             var at = new List<int>(); var sbT = new System.Text.StringBuilder();
             foreach (var wd in words) { if (sbT.Length > 0) sbT.Append(' '); at.Add(sbT.Length); sbT.Append(wd.Text); }
             string text = sbT.ToString();
+            foreach (var wd in words)                // digits that aren't a scan number: only the digits and their separators
+            {
+                var d = new System.Text.StringBuilder(); int nd = 0;
+                foreach (char ch in wd.Text) { if (ch >= '0' && ch <= '9') { d.Append(ch); nd++; } else if (ch == ',' || ch == '.') d.Append(ch); }
+                int score = nd + (d.Length > nd ? 2 : 0);   // the most number-like: more digits, a separator
+                if (nd >= 3 && d.Length <= 12 && score > digitsScore) { digits = d.ToString(); digitsScore = score; }
+            }
             foreach (System.Text.RegularExpressions.Match m in Num.Matches(text))
             {
                 int v = int.Parse(m.Groups[1].Value + m.Groups[2].Value);
@@ -774,11 +821,28 @@ sealed class MiningScanner
                 if (l == float.MaxValue) continue;
                 var local = Rectangle.FromLTRB((int)(l / s), (int)(t / s), (int)Math.Ceiling(r / s), (int)Math.Ceiling(b / s));
                 int pin = Pin(px, stride, w, h, local);
+                if (pin < 6 && miss == "") miss = m.Value + " with no orange pin beside it (" + pin + " orange px; most orange colour there " + Orangest(px, stride, w, h, local) + ")";
                 if (pin < 6 || (best != null && best.pin >= pin)) continue;
                 best = new Hit { value = v, pin = pin, box = new Rectangle(local.X + origin.X, local.Y + origin.Y, local.Width, local.Height) };
             }
         }
+        Miss = best != null ? "" : miss != "" ? miss : digits != "" ? "digits " + digits + " (not a scan number)" : "";
         return best;
+    }
+
+    // the most orange pixel where the pin should be, as R,G,B: if HDR or a colour filter moves it, this says where to
+    static string Orangest(byte[] px, int stride, int w, int h, Rectangle n)
+    {
+        int bh = Math.Max(6, n.Height);
+        int x0 = Math.Max(0, n.Left - 2 * bh), x1 = Math.Max(0, n.Left - 1), y0 = Math.Max(0, n.Top - bh / 2), y1 = Math.Min(h - 1, n.Bottom + bh / 2);
+        int best = int.MinValue; string rgb = "none";
+        for (int y = y0; y <= y1; y++)
+            for (int x = x0; x <= x1 && x < w; x++)
+            {
+                int i = y * stride + x * 4; int B = px[i], G = px[i + 1], R = px[i + 2];
+                if (R - B > best) { best = R - B; rgb = R + "," + G + "," + B; }
+            }
+        return rgb;
     }
 
     // orange pixels just left of the number: the scan's pin icon
@@ -2593,7 +2657,19 @@ class DashForm : Form
                     TellHost();
                 });
             }
-            else if (msg.Contains("\"type\":\"scan-want\"")) { bool want = msg.Contains("\"on\":true"); if (!Solo && scanner != null) scanner.Wanted = want; }
+            else if (msg.Contains("\"type\":\"scan-want\""))
+            {
+                bool want = msg.Contains("\"on\":true");
+                if (!Solo && scanner != null)
+                {
+                    string why = GameOverlay.Field(msg, "why") ?? "";
+                    if (why.Length > 120) why = why.Substring(0, 120);
+                    scanner.AskedWhy = why;
+                    // while it's on, the page's reason changing without a start or stop (the seat or game mode) is worth a line too
+                    if (cfg.scan && want == scanner.Wanted && why != "" && scanWhyLines < 300) { scanWhyLines++; Log("mining scanner: " + (want ? "asked to look" : "not asked to look") + " - " + why); }
+                    scanner.Wanted = want;
+                }
+            }
             else if (msg.Contains("\"type\":\"scan-label\""))
             {
                 string m9 = msg;
@@ -2850,6 +2926,7 @@ class DashForm : Form
     }
     MiningScanner scanner;
     ScanLabel scanLabel;
+    int scanWhyLines;
     int scanSent, scanSentAt;
     // a number read: the label follows it; the page hears each new number (and says what it is: scan-label)
     void ScanFound(int v, Rectangle box)
