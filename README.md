@@ -10,7 +10,7 @@ flight data, contracts and your own vitals on a second screen or in a floating
 window, so you can hide the in-game HUD and still see everything. Tap its
 buttons to press your own keybinds in the game.
 
-**Beta 0.1.58 - for invited testers. Please don't share the files or the link.**
+**Beta 0.1.59 - for invited testers. Please don't share the files or the link.**
 
 Unofficial and fan-made: not affiliated with, endorsed or supported by Cloud
 Imperium or Corsair (please don't ask CIG support about it). Star Citizen(R),
@@ -152,15 +152,24 @@ out of focus.
 - **MINING tab** (new): what a scanned rock is. Type the RS number your scan
   shows (or tap one in **SIGNATURES**) and it says the ore, how many rocks,
   what's in them and how hard they are to crack. The numbers come from the
-  game's own files. A number that fits no single ore shows the likely mixes.
+  game's own files. In space, salvage panels show as 2,000 each, and a number
+  no rock fits is salvage debris (a wreck or ship parts); on a planet or moon
+  it shows the likely mixes. Hand and ROC deposits only count on a surface and
+  asteroids only in space (when the game sends telemetry it knows which;
+  without it, it guesses space).
   - **AUTO-READ** (off until you switch it on, in the RS SCAN title): the app
     reads the number off your screen while you scan, with Windows' own text
     reader. Nothing is installed, and the picture is never saved or sent. The
     tab fills itself in, and an alert at the top of the game screen names the
     ore. It only looks while Star Citizen is in front (and, when the game sends
     telemetry, only while you're scanning or mining, or seated in a mining ship
-    such as a MOLE). The alert needs Borderless
-    or Windowed, like the other notifications.
+    such as a MOLE). It checks the middle of the screen, where the number
+    shows, most often, so the alert comes up quickly, and it never reads the
+    dash's own windows if you have them over the game. The alert needs
+    Borderless or Windowed, like the other notifications. Its size, background
+    and place (drag it on the little screen): Settings > OVER THE GAME >
+    **MINING SCAN**, with **TEST** to see it; OFF there keeps AUTO-READ filling
+    in the tab with nothing over the game.
   - **QUALITY**: the eight values a quality can come out as for that ore, and
     how its odds of a high one compare (by rarity, in Pyro, at Nyx's
     rock-cracker sites). The letters F to S are players' shorthand.
