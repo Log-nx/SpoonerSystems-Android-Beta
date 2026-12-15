@@ -10,7 +10,7 @@ flight data, contracts and your own vitals on a second screen or in a floating
 window, so you can hide the in-game HUD and still see everything. Tap its
 buttons to press your own keybinds in the game.
 
-**Beta 0.1.59 - for invited testers. Please don't share the files or the link.**
+**Beta 0.1.60 - for invited testers. Please don't share the files or the link.**
 
 Unofficial and fan-made: not affiliated with, endorsed or supported by Cloud
 Imperium or Corsair (please don't ask CIG support about it). Star Citizen(R),
@@ -162,14 +162,42 @@ out of focus.
     reader. Nothing is installed, and the picture is never saved or sent. The
     tab fills itself in, and an alert at the top of the game screen names the
     ore. It only looks while Star Citizen is in front (and, when the game sends
-    telemetry, only while you're scanning or mining, or seated in a mining ship
-    such as a MOLE). It checks the middle of the screen, where the number
+    telemetry, only while you're in a seat, in any ship or vehicle: miners,
+    salvagers or anything else), and only while **MINING** is open, on the bar
+    or in its own window. On any other tab it does nothing, except at a refinery
+    terminal (see **REFINERY** below). While it's on,
+    AUTO SWITCH leaves you on MINING until you pick another tab. It checks the middle of the screen, where the number
     shows, most often, so the alert comes up quickly, and it never reads the
     dash's own windows if you have them over the game. The alert needs
     Borderless or Windowed, like the other notifications. Its size, background
     and place (drag it on the little screen): Settings > OVER THE GAME >
     **MINING SCAN**, with **TEST** to see it; OFF there keeps AUTO-READ filling
     in the tab with nothing over the game.
+  - **BREAK** (new): can your lasers break the rock in front of you, and what
+    throttle to set. Two tabs on the left edge, **CALC** (the RS keypad) and
+    **BREAK**, slide in and out; tap the open one to put it away. With
+    AUTO-READ on, it reads the mass, resistance and instability off the game's
+    **SCAN RESULTS** panel, and the alert over the game gives the answer: CAN
+    BREAK, ONLY JUST, SHORT BURSTS (too strong even at the laser's lowest, so
+    fire on and off), NEEDS 2 LASERS or CAN'T BREAK. Distances are the ones on
+    the game's LASER RANGE gauge, not the metres on the rock. The alert stays
+    away in Extraction Mode.
+    Without it, tap each number and type it in; if the resistance is red or
+    green, your laser is already counted in it, so switch that over on its
+    keypad. Set your lasers and modules once for each ship with **CHANGE
+    SETUP** (Prospector, MOLE, Golem, Hyun): the game says which ship you're
+    in, but not what's fitted. Tap a gadget to see what it would do before you
+    use one. On a MOLE, tap a laser to leave it out. A number it isn't sure of
+    isn't shown; instability is the hardest to read, so it may show a dash,
+    above all at 1080p. The throttle is worked out from the game's own
+    figures, so use it as a starting point and watch the charge.
+  - **What's in the rock, and your hold** (new): aim at a rock with AUTO-READ on
+    and **WHAT IT IS** shows what it's made of, each part's quality, its share
+    and how many SCU that is, then what's in your hold, how much room is left
+    and the top five ores in it. It stays there after you look away. A new scan
+    number brings the RS answer back; **RS NUMBER** and **ROCK + HOLD** at the
+    top switch between them. A number it can't read shows as ?, and one worked
+    out from the others has a ≈ in front.
   - **QUALITY**: the eight values a quality can come out as for that ore, and
     how its odds of a high one compare (by rarity, in Pyro, at Nyx's
     rock-cracker sites). The letters F to S are players' shorthand.
@@ -179,6 +207,20 @@ out of focus.
   - **SIGNATURES**: **MINERALS** (hand and ROC mining, with quality; every hand
     deposit shows the same RS, so look at the rock) and **ASTEROIDS**, plus a
     **search** by name or place (Daymar, Aaron Halo, HUR L1).
+  - **REFINERY** (new, in SIGNATURES): your refinery orders and when each is done.
+    - **By itself**: with AUTO-READ on, open the refinery terminal in game and
+      your orders are added: the station, the ores and the time left. Look at
+      it again any time to put the time right. It looks for the terminal only
+      while you're on foot at a station with a refinery, whichever tab is open;
+      the picture is never saved or sent. Star Citizen's log says nothing when
+      you make an order, so the terminal has to be on screen.
+    - **By hand**: **ADD ORDER**, then the station, ores, method, hours and
+      minutes left, and a note. EDIT or DELETE any order.
+    - **One alert**, when the whole order is done: on the dash, and over the
+      game if ON-SCREEN NOTIFICATIONS are on. It stays in the list as READY, with
+      a number on the MINING tab, until you press CLEAR.
+    - If the game's log says an order is done, that counts too, even one the dash
+      never saw. The log says where, not which one, and often only at login.
 - **Layout**: hold a tab, tile or panel title for half a second, then drag it
   onto another to swap them. **PUT MOVED THINGS BACK** (Settings > LOOK AND LAYOUT) undoes it.
 - **MFD tab**: pick the page for each screen from its name at the bottom.
