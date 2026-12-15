@@ -10,7 +10,7 @@ flight data, contracts and your own vitals on a second screen or in a floating
 window, so you can hide the in-game HUD and still see everything. Tap its
 buttons to press your own keybinds in the game.
 
-**Beta 0.1.61 - for invited testers. Please don't share the files or the link.**
+**Beta 0.1.62 - for invited testers. Please don't share the files or the link.**
 
 Unofficial and fan-made: not affiliated with, endorsed or supported by Cloud
 Imperium or Corsair (please don't ask CIG support about it). Star Citizen(R),
@@ -108,7 +108,8 @@ out of focus.
 
 ## Using it
 
-- **Tabs**: ON FOOT, FLIGHT, GROUND, MFD, SOCIAL, ORG, KEYBINDS, MINING. **AUTO SWITCH** follows what you're doing.
+- **Tabs**: ON FOOT, FLIGHT, GROUND, MFD, SOCIAL, ORG, KEYBINDS, MINING,
+  BLUEPRINTS. **AUTO SWITCH** follows what you're doing.
   - **Right-click a tab** and pick **OPEN ... IN ITS OWN WINDOW** to have that tab
     in a window of its own (move it, resize it, pin it on top, close it with its
     X). While it's out it leaves the tab bar; closing the window puts it back.
@@ -117,6 +118,8 @@ out of focus.
     drag an edge to resize it (from half to twice its size; it keeps its
     shape), and use the pin and X in its corner. The MFD tab always keeps four
     MFDs: the screen that showed a page you popped out moves on to another one.
+    Every panel in **MINING** and **BLUEPRINTS** has a small button in its title
+    that does the same. The windows keep up with each other.
   - Settings > LOOK AND LAYOUT > **TABS ON THE BAR** turns tabs you don't use off the bar.
 - **Cockpit lock**: stops accidental clicks. To unlock with the mouse,
   **hold** the lock button for a second.
@@ -129,6 +132,12 @@ out of focus.
   - **ADD KEYS FOR THE REST** gives any action without a keyboard key
     a spare one. It only changes your keybind file with the game closed, and
     backs it up first.
+- **Contracts** (the drawer on the right): the ones you hold, with their steps.
+  Each shows the **reputation** it pays and whether it can give a
+  **BLUEPRINT**. Tap the open one's **POSSIBLE REWARDS** for the list. These
+  come from the game's own files, so you don't need a language file. Tap a
+  blueprint's name to open it in **BLUEPRINTS**. A few
+  contracts don't say which kind they are, and those show no rewards.
 - **KEYBINDS tab**: every action in the game, with your binds beside the
   game's defaults.
   - Search by name or key, or press **PRESS TO FIND** and press a key, mouse
@@ -149,6 +158,26 @@ out of focus.
     closed). Setting up sticks for the first time, or the game is open? Use
     **PUT IN THE GAME'S PROFILES**, then pick it in the game under Options >
     Keybindings > Control Profiles.
+- **BLUEPRINTS tab** (new): every blueprint, what it needs and who gives it.
+  - Search by item, maker or material, or narrow it by type, kind and size.
+    **OPEN TO ME** keeps the ones your ranks can get, **HIDE WHAT I HAVE** the
+    ones still to find, **NO MISSION TOO** adds those no mission gives.
+    **MY BLUEPRINTS** shows only the ones you have.
+    A search always looks through every blueprint.
+  - **RECIPE**: tick off what you've gathered. Tap an underlined ore for where
+    to mine it. The slider shows what your materials' quality changes.
+  - **MISSIONS THAT GIVE IT**: who offers it, where, the rank it needs and how
+    many blueprints it picks from. Tap one to see the others.
+  - **HUNTING**: the star adds a blueprint. Drag the list into your order; the
+    total at the bottom is what's still to gather for all of them. The ones
+    that can be mined go into **MINING** > **SIGNATURES** > **TARGETS** by
+    themselves.
+  - **REPUTATION**: the game doesn't tell apps your rank, so set it here with
+    − and +. Tap a faction to see its blueprints.
+  - Blueprints you've been given are ticked from your game logs. Older ones may
+    be missing: press **DON'T HAVE IT** to mark one as yours.
+  - **WIKELO**: his ships and items, what he wants for each, and the same
+    checklist and hunting list.
 - **MINING tab** (new): what a scanned rock is. Type the RS number your scan
   shows (or tap one in **SIGNATURES**) and it says the ore, how many rocks,
   what's in them and how hard they are to crack. The numbers come from the
@@ -198,7 +227,8 @@ out of focus.
     and the top five ores in it. It stays there after you look away. A new scan
     number brings the RS answer back; **RS NUMBER** and **ROCK + HOLD** at the
     top switch between them. A number it can't read shows as ?, and one worked
-    out from the others has a ≈ in front.
+    out from the others has a ≈ in front. The quality sits in a box in the ore's
+    colour, stronger the better it is; from A up, the whole row lights up.
   - **QUALITY**: the eight values a quality can come out as for that ore, and
     how its odds of a high one compare (by rarity, in Pyro, at Nyx's
     rock-cracker sites). The letters F to S are players' shorthand.
@@ -206,8 +236,13 @@ out of focus.
     top five places in each system, with its share of the rocks there. Asteroid
     fields are named by their Lagrange points (HUR L1, PYR5 L1-L5...).
   - **SIGNATURES**: **MINERALS** (hand and ROC mining, with quality; every hand
-    deposit shows the same RS, so look at the rock) and **ASTEROIDS**, plus a
-    **search** by name or place (Daymar, Aaron Halo, HUR L1).
+    deposit shows the same RS, so look at the rock), plus a **search** by name
+    or place (Daymar, Aaron Halo, HUR L1).
+    - **TARGETS**: star an ore to keep it here. What the blueprints you're
+      hunting still need is added at the top, with how much, and goes as you
+      tick it off.
+    - **BLUEPRINTS**: the ones you're hunting and their parts. Tap a part once
+      you have it.
   - **REFINERY** (new, in SIGNATURES): your refinery orders and when each is done.
     - **By itself**: with AUTO-READ on, open the refinery terminal in game and
       your orders are added: the station, the ores and the time left. Look at

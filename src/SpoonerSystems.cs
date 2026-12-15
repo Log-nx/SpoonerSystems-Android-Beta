@@ -1026,13 +1026,163 @@ sealed class MiningScanner
                 if (l == float.MaxValue) continue;
                 var local = Rectangle.FromLTRB((int)(l / s), (int)(t / s), (int)Math.Ceiling(r / s), (int)Math.Ceiling(b / s));
                 int pin = Pin(px, stride, w, h, local);
+                if (pin >= 6 && Before(lo, w, h, local)) { miss = m.Value + " with more just left of it"; continue; }
                 if (pin < 6 && miss == "") miss = m.Value + " with no orange pin beside it (" + pin + " orange px; most orange colour there " + Orangest(px, stride, w, h, local) + ")";
                 if (pin < 6 || (best != null && best.pin >= pin)) continue;
                 best = new Hit { value = v, pin = pin, box = new Rectangle(local.X + origin.X, local.Y + origin.Y, local.Width, local.Height) };
             }
         }
+        // read by the OCR: the shapes have the last word if they fit a narrow face well (16,364 read as 6,364)
+        { var p = ByPin(px, stride, w, h, origin, lo, s, best == null); if (best == null || (p != null && NarrowFit > .78f && Math.Abs(p.box.Y - best.box.Y) < 2 * p.box.Height)) best = p ?? best; }
         Miss = best != null ? "" : miss != "" ? miss : digits != "" ? "digits " + digits + " (not a scan number)" : "";
         return best;
+    }
+
+    // Argo ships (MOLE) draw the scan number in a narrow face that the OCR mostly misses in a big picture (testers' MOLEs, reports
+    // #45, #52, #53 and two screenshots, 15 Dec). So the pin is looked for first, and what's right of it is
+    // read by the shapes of its digits
+    Hit ByPin(byte[] px, int stride, int w, int h, Point origin, byte[] lo, float s, bool tryOcr)
+    {
+        var or = new bool[w * h]; var found = new List<int[]>();
+        for (int y = 0; y < h; y++) for (int x = 0, i = y * stride; x < w; x++, i += 4) { int B = px[i], G = px[i + 1], R = px[i + 2]; or[y * w + x] = R > 150 && G > 40 && G < 215 && B < 125 && R - B > 85; }
+        var stack = new Stack<int>(); int near = s < 1.6f ? 3 : 2;   // the drop and its foot don't quite touch
+        for (int i0 = 0; i0 < or.Length; i0++)
+        {
+            if (!or[i0]) continue;
+            int l = w, r = 0, t = h, b = 0, n = 0; var part = new List<int>(); stack.Push(i0); or[i0] = false;
+            while (stack.Count > 0)
+            {
+                int q = stack.Pop(), x = q % w, y = q / w; n++; if (part.Count < 4000) part.Add(q); l = Math.Min(l, x); r = Math.Max(r, x); t = Math.Min(t, y); b = Math.Max(b, y);
+                for (int dy = -near; dy <= near; dy++) for (int dx = -near; dx <= near; dx++) { int xx = x + dx, yy = y + dy; if (xx >= 0 && xx < w && yy >= 0 && yy < h && or[yy * w + xx]) { or[yy * w + xx] = false; stack.Push(yy * w + xx); } }
+            }
+            int pw = r - l + 1, ph = b - t + 1;       // the pin: 15 x 18 at 1440p, a drop on a wide foot
+            if (ph < 9 || ph > 60 || pw < ph * .65f || pw > ph * 1.25f || n < pw * ph * .3f || n > pw * ph * .85f) continue;
+            int low = 0, mid = 0; foreach (int q in part) { int y = q / w; if (y > b - ph * .3f) low++; else if (y > t + ph * .45f && y < t + ph * .7f) mid++; }
+            if (low < mid * 1.2f) continue;
+            // what's beside it: as tall as the pin and a bit, up to six digits and a comma long
+            int x0 = r + 2, x1 = Math.Min(w, r + (int)(ph * 3.2f)), y0 = Math.Max(0, t - ph / 10), y1 = Math.Min(h, b + 1 + ph / 10), cw = x1 - x0, ch = y1 - y0; if (cw < ph || ch < 8) continue;
+            int top = 0, lit = 0, ink = x1; for (int y = y0; y < y1; y++) for (int x = x0; x < x1; x++) top = Math.Max(top, lo[y * w + x]);
+            if (top < 110) continue;
+            for (int y = y0; y < y1; y++) for (int x = x0; x < x1; x++) if (lo[y * w + x] > top / 2) { lit++; if (x < ink && y > y0 + ch / 4 && y < y1 - ch / 4) ink = x; }
+            if (lit < ph || lit > cw * ch * .6f) continue;
+            found.Add(new[] { l, t, r, ph, n, top });
+        }
+        // the most pin-sized first: 13 in a thousand of the screen's height
+        float want = 37.4f / s; found.RemoveAll(p => p[3] < want * .62f || p[3] > want * 1.75f); found.Sort((p, q) => Math.Abs(Math.Log(p[3] / want)).CompareTo(Math.Abs(Math.Log(q[3] / want))));
+        for (int i = 0; i < found.Count && i < 8; i++)
+        {
+            int l = found[i][0], t = found[i][1], r = found[i][2], ph = found[i][3], n = found[i][4], top = found[i][5], x0 = r + 2, b1 = t + ph - 1;
+            int v = Narrow(lo, w, h, r + 1, t, ph, top);
+            if (v == 0 && tryOcr && i < 2 && NarrowFit < .74f) v = Enlarged(lo, w, x0, t, r, b1, ph, top);
+            if (v > 0) return new Hit { value = v, pin = n, box = new Rectangle(x0 + origin.X, t + ph / 4 + origin.Y, (int)(ph * 1.6f), ph / 2) };
+        }
+        return null;
+    }
+
+    // Argo's digits (Barlow Condensed SemiBold, the game's fonts_en.gfx), 12 x 22 with the digit 18 tall, and how wide each is
+    static readonly string[] ArgoGlyphs = {
+        "0AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABZM74981cAAAAAACS////////gwAAADP///mTl/n//jAAAIn//3MAAHb//4kAAK7//zUAADX//64AAK///zAAADD//68AAK///zAAADD//68AAK///zAAADD//68AAK///zAAADD//68AAK///zAAADD//68AAK///zAAADD//68AAK///zAAADD//68AAK///zAAADD//68AAK7//zUAADX//64AAIn//3MAAHb//4kAADP///mTl/n//jAAAACS////////gwAAAAAAXcb498VUAAAAAAAAAAABAAAAAAAAAAAAAAAAAAAAAAAA",
+        "1AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABFe1v785AAAAAAAc3v////9QAAAAAAAo//////9QAAAAAAASmGW4//9QAAAAAAAAAACf//9QAAAAAAAAAACf//9QAAAAAAAAAACf//9QAAAAAAAAAACf//9QAAAAAAAAAACf//9QAAAAAAAAAACf//9QAAAAAAAAAACf//9QAAAAAAAAAACf//9QAAAAAAAAAACf//9QAAAAAAAAAACf//9QAAAAAAAAAACf//9QAAAAAAAAAACf//9QAAAAAAAAAACf//9QAAAAAAAAAABxv785AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+        "2AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQLXm6LFDAAAAAABv/v/////+XAAAABn2//6xvv//8RMAAHb//54AAcT//1UAAJr//2QAAIb//3AAAIzv71QAAKD//2gAAAAAAAAAAuL//0EAAAAAAAAAUP//6gYAAAAAAAAG2v//dgAAAAAAAAB6///dCQAAAAAAACz5//0/AAAAAAAABdD//5EAAAAAAAAAjf//zQcAAAAAAABI/v/1KgAAAAAAABzr//9oAAAAAAAAAIn///7Pz8/Pz6EAAI///////////88AAGW/v7+/v7+/v5UAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+        "3AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAE2/v7+/v7+/vzkAAHD//////////1AAAFC/v7+/0f///0kAAAAAAAAArv//vgMAAAAAAABs///rGwAAAAAAADD3//5PAAAAAAAADNf//5cAAAAAAAAASf7///iaBwAAAAAAAHOur///hAAAAAAAAAAAAMD/8wcAAAAAAAAAAIf//zgAAAAAAAAAAHj//1cAAHW/vzkAAHn//2AAAJX//2IAAIb//1AAAH///54AAMP//ysAADD///6vu///2gEAAACV///////8TQAAAAAAXL3o4q0+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+        "4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAJ+/vzQAAAAAAAAAI///9wwAAAAAAAAAeP//sgAAAAAAAAAAzP//XQAAAAAAAAAj///6EQAAAAAAAAB2//+3AAAAAAAAAADH//9kAAAAAAAAAB7+//wWAKPf3yUAAHP//7wAAL///zAAAMf//2wAAL///zAAIP7//4pwcN7//4wmUP////////////9gUP////////////9gDDAwMDAwMM7//1gOAAAAAAAAAL///zAAAAAAAAAAAL///zAAAAAAAAAAAL///zAAAAAAAAAAAIu/vx8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+        "5AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEW/v7+/v7+/v0UAAGD//////////2AAAGD//+rPz8/Pz0oAAGD//48AAAAAAAAAAGD//48AAAAAAAAAAGD//48AAAAAAAAAAGD//48AJiIBAAAAAGD//7TN///XMAAAAGD/////////4wkAAGD///uAcvD//1YAAEjPz4IAAID//4EAAAAAAAAAAFL//6MAAAAAAAAAAEX//64AAE3f34kAAFX//5wAADn//9kDAJP//4EAAAfm///Dqv3//0AAAABc/P//////pQAAAAAAQazh6cJqAwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+        "6AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQrbj6cFOAAAAAABc/v//////agAAAA3y///Rxv//8xIAAE///9QEAsX//1oAAGD//5QAAIX//3AAAGD//48AADJwcCoAAGD//487bE8JAAAAAGD//+z////iNAAAAGD////59f//4gkAAGD//+seBrj//1sAAGD//5sAAFv//4oAAGD//4cAAEH//6YAAGD//4AAAED//68AAFP//5EAAE3//6QAADD//9IBAIr//4sAAALb//+2lvv//0kAAABK/P//////qwAAAAAAPajg6sVqAgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+        "7AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAFq/v7+/v7+/v3IAAID//////////58AAID//M/Pz+r//5wAAH//7QAAALv//2kAAAwgGQAAC/j//yAAAAAAAAAATv//1gAAAAAAAAAAlP//jQAAAAAAAAAA3f//RwAAAAAAAAAn///1CAAAAAAAAABw//+zAAAAAAAAAAC4//9sAAAAAAAAAAr3//8iAAAAAAAAAEz//9gAAAAAAAAAAJL//48AAAAAAAAAANv//0kAAAAAAAAAJP//9gkAAAAAAAAAbv//tgAAAAAAAAAAer+/VAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+        "8AAAAAAAAAAAAAAAAAAAAAAAGBQAAAAAAAAAAYtX//9BbAAAAAACC////////ewAAABn7//6Rlf7/9hUAAGX//6gAAKn//2QAAH3//2QAAGn//30AAHD//2gAAGn//28AADX//68AALD//zEAAAC7//6jo///sQAAAAAT6P/////lEAAAAACd///Mz///oQAAACT+/8UCAsr//iMAAGP//3EAAHj//2UAAH3//2AAAGD//30AAHD//28AAG7//3UAAEL//64AALL//0AAAAjk//+rrv//3gQAAABK+v/////5QwAAAAAAMqbi4KYyAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+        "9AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAGdMnq3qM1AAAAAAK8///////5PQAAAFn///iXwf//zQAAAJv//3kAA9v//yAAALb//zsAAKD//0IAAL///zAAAJL//1AAALn//zYAAJn//1AAAJ7//1AAAKz//1AAAGv//7MGI/P//1AAABDr///0+////1AAAAA+6P///vD//1AAAAAADFNwOZ///1AAADJwcCsAAJ///1AAAID//3UAAKT//1AAAGr//7gACuD//zoAACH8///D1v//6QQAAAB7///////6TgAAAAAAVLrq4aM4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA" };
+    static readonly float[] ArgoWide = { .623f, .38f, .588f, .59f, .636f, .592f, .594f, .542f, .6f, .586f };
+    static readonly float[][] Argo = Array.ConvertAll(ArgoGlyphs, g => Array.ConvertAll(Convert.FromBase64String(g.Substring(1)), b => (float)b));
+    // another face: what's right of the pin through the OCR on its own, large, a few ways. Three have to give the same number, two more than any other
+    int Enlarged(byte[] lo, int w, int x0, int t, int r, int b, int ph, int top)
+    {
+        int h = lo.Length / w, x1 = Math.Min(w, r + (int)(ph * 3.6f)), y0 = Math.Max(0, t - ph / 10), y1 = Math.Min(h - 1, b + 1 + ph / 10), cw = x1 - x0, ch = y1 - y0; if (cw < ph || ch < 8) return 0;
+        int ink = x1; for (int x = x0; x < x1 && ink == x1; x++) { int c = 0; for (int y = y0 + ch / 4; y < y1 - ch / 4; y++) if (lo[y * w + x] > top / 2) c++; if (c >= 2) ink = x; }
+        var votes = new Dictionary<int, int>(); int won = 0, most = 0, next = 0;
+        for (int go = 0; go < 8 && (most < 3 || most - next < 2); go++)
+        {
+            if (go == 4 && most == 0) break;
+            float tall = go % 2 == 0 ? 48f : 34f, sy = tall / (ph * .55f), sx = sy * new[] { 1f, 1.25f, 1.1f, .9f }[go / 2]; bool soft = go % 4 >= 2; int pad = (int)tall;
+            int W = (int)(cw * sx) + 2 * pad, H = (int)(ch * sy) + 2 * pad; var o = new byte[W * H]; for (int i = 0; i < o.Length; i++) o[i] = 255;
+            for (int Y = pad; Y < H - pad; Y++) for (int X = pad; X < W - pad; X++)
+            {
+                float fx = Math.Max(0, Math.Min(cw - 1.001f, (X - pad + .5f) / sx - .5f)), fy = Math.Max(0, Math.Min(ch - 1.001f, (Y - pad + .5f) / sy - .5f)); int xa = (int)fx, ya = (int)fy; float wx = fx - xa, wy = fy - ya; int k = (y0 + ya) * w + x0 + xa, xn = x0 + xa + 1 < w ? 1 : 0;
+                float v = (lo[k] * (1 - wx) + lo[k + xn] * wx) * (1 - wy) + (lo[k + w] * (1 - wx) + lo[k + w + xn] * wx) * wy;
+                o[Y * W + X] = soft ? (byte)(255 - Math.Max(0, Math.Min(255, (v - top * .25f) / (top * .6f) * 255))) : v > top * .5f ? (byte)0 : (byte)255;
+            }
+            var res = Ocr(o, W, H); var m = Num.Match(res.Text); if (!m.Success) continue;
+            float from = float.MaxValue; foreach (var ln in res.Lines) foreach (var wd in ln.Words) from = Math.Min(from, (float)wd.BoundingRect.X);
+            if (from - pad - (ink - x0) * sx > tall * .35f) continue;      // it begins further along than the number does
+            int v1 = int.Parse(m.Groups[1].Value + m.Groups[2].Value), n; if (v1 < 1000) continue;
+            votes.TryGetValue(v1, out n); votes[v1] = n + 1; most = next = 0;
+            foreach (var e in votes) if (e.Value > most) { next = most; most = e.Value; won = e.Key; } else next = Math.Max(next, e.Value);
+        }
+        return most >= 3 && most - next >= 2 ? won : 0;
+    }
+
+    public float NarrowFit;                         // how well its digits fitted that face
+    public string NarrowSaid = "";                  // what it made of the last one, for testing
+    // the number right of a pin this tall, by the shapes of its digits: each has its own width, and there's a comma before the last
+    // three. The run of digits that fits best, if it fits well, no digit could as well be another, and nothing is left over beside it
+    int Narrow(byte[] lo, int w, int h, int x0, int t, int ph, int top)
+    {
+        const float SURE1 = .015f; const int TH = 18, GW = 12, GH = 22, YR = 3; float bestAll = 0, partly = 0; int won = 0; string said = "nothing";
+        foreach (float f in new[] { .57f, .54f, .6f })
+        {
+            if (f != .57f && Math.Max(bestAll, partly) < .55f) break;       // nothing like a number at the likeliest size
+            float k = ph * f / TH, cy = t + ph * .5f + ph * .055f; int W = (int)(Math.Min(w - 1 - x0, ph * 3.2f) / k), H = GH + 2 * YR; if (W < 30) continue;
+            var a = new float[W * H];
+            for (int y = 0; y < H; y++) for (int x = 0; x < W; x++)
+            {
+                float fx = Math.Max(0, Math.Min(w - 1.001f, x0 + (x + .5f) * k - .5f)), fy = Math.Max(0, Math.Min(h - 1.001f, cy + (y + .5f - H / 2f) * k - .5f)); int xa = (int)fx, ya = (int)fy; float wx = fx - xa, wy = fy - ya; int i = ya * w + xa;
+                int xn = xa + 1 < w ? 1 : 0, yn = ya + 1 < h ? w : 0;
+                a[y * W + x] = (lo[i] * (1 - wx) + lo[i + xn] * wx) * (1 - wy) + (lo[i + yn] * (1 - wx) + lo[i + yn + xn] * wx) * wy;
+            }
+            // the shapes as soft as this screen draws them
+            float sg = Math.Max(.35f, (1 / k - 1) * .42f); int sn = (int)Math.Ceiling(sg * 2.5f); var T = new float[10][];
+            for (int d = 0; d < 10; d++)
+            {
+                T[d] = new float[GW * GH];
+                for (int y = 0; y < GH; y++) for (int x = 0; x < GW; x++) { float p = 0, q = 0; for (int j = -sn; j <= sn; j++) for (int i = -sn; i <= sn; i++) { float e = (float)Math.Exp(-(i * i + j * j) / (2 * sg * sg)); q += e; if (y + j >= 0 && y + j < GH && x + i >= 0 && x + i < GW) p += e * Argo[d][(y + j) * GW + x + i]; } T[d][y * GW + x] = p / q; }
+            }
+            for (int dy = 0; dy <= 2 * YR; dy++)
+            {
+                var fit = new float[10, W];          // how well each digit fits with its middle here
+                for (int d = 0; d < 10; d++) { int c = (int)Math.Ceiling(ArgoWide[d] * TH / 2); for (int x = 0; x < W; x++)
+                {
+                    float sf = 0, sff = 0, st = 0, stt = 0, s = 0; int n = 0;
+                    for (int i = -c; i < c; i++) { int gx = x + i; if (gx < 0 || gx >= W || GW / 2 + i < 0 || GW / 2 + i >= GW) continue; for (int y = 0; y < GH; y++) { float u = a[(y + dy) * W + gx], v = T[d][y * GW + GW / 2 + i]; sf += u; sff += u * u; st += v; stt += v * v; s += u * v; n++; } }
+                    float vf = sff - sf * sf / Math.Max(1, n), vt = stt - st * st / Math.Max(1, n); fit[d, x] = n < GH * 4 || vf < n * top * top * .004f || vt < 1 ? -1 : (s - sf * st / n) / (float)Math.Sqrt(vf * vt);
+                } }
+                for (int len = 4; len <= 6; len++)
+                {
+                    var sc = new float[len, W, 10]; var from = new int[len, W, 10];
+                    for (int x = 0; x < W; x++) for (int d = 0; d < 10; d++) sc[0, x, d] = fit[d, x];
+                    for (int i = 1; i < len; i++) for (int x = 0; x < W; x++) for (int d = 0; d < 10; d++)
+                    {
+                        float m = -99; int mf = 0;
+                        for (int d0 = 0; d0 < 10; d0++) { int mid = (int)Math.Round((ArgoWide[d] + ArgoWide[d0]) * TH / 2 + (i == len - 3 ? .276f * TH : 0)); for (int j = -1; j <= 1; j++) { int xb = x - mid + j; if (xb < 0) continue; float v = sc[i - 1, xb, d0]; if (v > m) { m = v; mf = xb * 10 + d0; } } }
+                        sc[i, x, d] = m + fit[d, x]; from[i, x, d] = mf;
+                    }
+                    float b = 0; int bx = 0, bd = 0; for (int x = 0; x < W; x++) for (int d = 0; d < 10; d++) if (sc[len - 1, x, d] > b) { b = sc[len - 1, x, d]; bx = x; bd = d; }
+                    b /= len; if (b <= bestAll || b < .5f) continue;
+                    int val = 0, mul = 1, lx = bx, ld = bd, rx = bx, rd = bd; float least = 1, sure = 1; string txt = "";
+                    for (int i = len - 1, x = bx, d = bd; i >= 0; i--)
+                    {
+                        val += d * mul; mul *= 10; least = Math.Min(least, fit[d, x]); txt = d + txt; lx = x; ld = d;
+                        for (int d2 = 0; d2 < 10; d2++) if (d2 != d) for (int j = -2; j <= 2; j++) if (x + j >= 0 && x + j < W) sure = Math.Min(sure, fit[d, x] - fit[d2, x + j]);
+                        int p = from[i, x, d]; x = p / 10; d = p % 10;
+                    }
+                    // anything beside it that's as tall as a digit's half: it was cut short
+                    int L = (int)(lx - ArgoWide[ld] * TH / 2) - 1, R = (int)(rx + ArgoWide[rd] * TH / 2) + 1; bool extra = false;
+                    for (int x = Math.Max(0, L - 8); x < Math.Min(W, R + 9); x++) { if (x >= L && x <= R) continue; int n = 0; for (int y = YR + 2; y < YR + 2 + TH; y++) if (a[y * W + x] > top * .55f) n++; if (n >= 8) extra = true; }
+                    if (extra) { if (bestAll == 0) said = txt + " with more beside it"; partly = Math.Max(partly, b); continue; }
+                    bestAll = b; won = least > .7f && sure > SURE1 && val >= 1000 && txt[0] != '0' ? val : 0;
+                    said = txt + " fit " + b.ToString("0.00") + " least " + least.ToString("0.00") + " sure " + sure.ToString("0.000");
+                }
+            }
+        }
+        NarrowSaid = said; NarrowFit = bestAll; return won;
     }
 
     // the most orange pixel where the pin should be, as R,G,B: if HDR or a colour filter moves it, this says where to
@@ -1048,6 +1198,14 @@ sealed class MiningScanner
                 if (R - B > best) { best = R - B; rgb = R + "," + G + "," + B; }
             }
         return rgb;
+    }
+
+    // something white and half as tall as a digit just left of the number: a first 1 the OCR left out (16,364 read as 6,364)
+    static bool Before(byte[] lo, int w, int h, Rectangle n)
+    {
+        int y0 = Math.Max(0, n.Top), y1 = Math.Min(h, n.Bottom), tall = Math.Max(6, n.Height);
+        for (int x = Math.Max(0, n.Left - (int)(tall * .55f)); x < n.Left - 1; x++) { int c = 0; for (int y = y0; y < y1; y++) if (lo[y * w + x] > 115) c++; if (c >= tall * .5f) return true; }
+        return false;
     }
 
     // orange pixels just left of the number: the scan's pin icon
@@ -1187,7 +1345,7 @@ sealed class ListVotes
 sealed class RefineryReader
 {
     public sealed class Order { public int no; public string time = "", rows = ""; }       // rows: LETTERS,quality,yield,to do,done|...
-    public sealed class Look { public string place = ""; public List<Order> orders = new List<Order>(); }
+    public sealed class Look { public string place = "", why = ""; public List<Order> orders = new List<Order>(); }
     struct Word { public string t; public float x, y, w, h; public float Mid { get { return x + w / 2; } } public float Low { get { return y + h / 2; } } }
     readonly Func<byte[], int, int, Windows.Media.Ocr.OcrResult> ocr;
     public RefineryReader(Func<byte[], int, int, Windows.Media.Ocr.OcrResult> ocr) { this.ocr = ocr; }
@@ -1244,29 +1402,57 @@ sealed class RefineryReader
     {
         var lines = Lines(bmp, new RectangleF(0, 0, bmp.Width, bmp.Height), Math.Min(1.35f, 1440f / bmp.Height));
         Word title; if (!Title(lines, out title)) return null;
-        var L = new Look();
+        var L = new Look(); Cards(bmp, lines, title, L);
+        // no order on it, or its small print is too soft to read at that size (report #54, 15 Dec: 1920x1080, the terminal found for
+        // minutes and no order ever read; the same as a 1080p game drawn at 720p and enlarged): the size that last worked, or one
+        // bigger size each look
+        if (L.orders.Count == 0)
+        {
+            float s = more > 0 ? more : More[tries++ % More.Length]; var big = Lines(bmp, new RectangleF(0, 0, bmp.Width, bmp.Height), s * 1080f / bmp.Height);
+            string why = L.why; Cards(bmp, big, title, L); more = L.orders.Count > 0 ? s : 0; if (L.orders.Count == 0) L.why = why + "; larger: " + L.why;
+        }
         // the station: the big letters on the title's own line, left of it (the panel leans a little, so near enough)
         float best = title.h * 3;
         foreach (var l in lines)
         {
             float off = Math.Abs(l[0].Low - title.Low), end = l[l.Count - 1].x + l[l.Count - 1].w;
-            if (end > title.x - title.h || l[0].h < title.h * .5f || off >= best || Join(l).Length < 4) continue;
+            if (end > title.x - title.h || l[0].h < title.h * .5f || off >= best || Join(l).Length < 4 || Join(l).Contains("REFINERYSYS") || Is(Letters(l[0].t), "REFINERY", 1)) continue;
             best = off; var b = new System.Text.StringBuilder();
             foreach (var w in l) { if (b.Length > 0) b.Append(' '); foreach (char c in w.t) if (c < 128 && (char.IsLetterOrDigit(c) || c == '-')) b.Append(c); }
             L.place = b.Length > 60 ? b.ToString(0, 60) : b.ToString();
         }
+        return L;
+    }
+    static readonly float[] More = { 2f, 2.7f, 3.4f }; float more; int tries;
+    // TIME REMAINING in a line: where it starts. The small TIME goes first on a soft screen; REMAINING alone says where it would be
+    static bool Left(List<Word> l, out Word time)
+    {
+        time = new Word();
+        for (int i = 0; i < l.Count; i++)
+        {
+            if (!Is(Letters(l[i].t), "REMAINING", 2)) continue;
+            if (i > 0 && l[i].x - l[i - 1].x < l[i].w && Letters(l[i - 1].t).Length >= 2) { time = l[i - 1]; return true; }
+            time = l[i]; time.x -= l[i].w * .54f; return true;
+        }
+        return false;
+    }
+    void Cards(Bitmap bmp, List<List<Word>> lines, Word title, Look L)
+    {
+        int times = 0, heads = 0, unread = 0; foreach (var m in lines) foreach (var w in m) if (Is(Letters(w.t), "PROCESSING", 2)) heads++;
         foreach (var l in lines)
         {
-            int at = -1; for (int i = 0; i + 1 < l.Count; i++) if (Is(Letters(l[i].t), "TIME", 1) && Is(Letters(l[i + 1].t), "REMAINING", 2)) at = i;
-            if (at < 0) continue;
-            Word time = l[at], head = new Word(); bool any = false;
+            Word time, head = new Word(); if (!Left(l, out time)) continue; bool any = false; times++;
             // its card's heading: the PROCESSING furthest up, straight above
             foreach (var m in lines) foreach (var w in m)
-                if (Is(Letters(w.t), "PROCESSING", 2) && w.y < time.y - title.h * 6 && Math.Abs(w.x - time.x) < (time.y - w.y) * .12f && (!any || w.y < head.y)) { head = w; any = true; }
+            {
+                // above its left edge (Levski), or over on the card's right (Ruin Station, report #54). The next card is .76 along
+                float D = time.Low - w.Low, u = (w.x - time.x) / Math.Max(1, D);
+                if (Is(Letters(w.t), "PROCESSING", 2) && w.y < time.y - title.h * 6 && u > -.12f && u < .6f && (!any || w.y < head.y)) { head = w; any = true; }
+            }
             if (!any || L.orders.Count >= 6) continue;
-            var o = Both(Card(bmp, time, head, 1900f), Card(bmp, time, head, 2500f)); if (o != null) L.orders.Add(o);
+            var o = Both(Card(bmp, time, head, 1900f), Card(bmp, time, head, 2500f)) ?? Both(Card(bmp, time, head, 1500f), Card(bmp, time, head, 3100f)); if (o != null) L.orders.Add(o); else unread++;
         }
-        return L;
+        L.why = times + " x TIME REMAINING, " + heads + " x PROCESSING" + (unread > 0 ? ", " + unread + " found but its time not read" : "");
     }
     // where things are on a card: across from TIME REMAINING's left edge and down from PROCESSING, as shares of its height
     static readonly float[] Cols = { .387f, .481f, .575f, .667f };              // quality, yield, to do, done: the middle of each
@@ -1297,17 +1483,34 @@ sealed class RefineryReader
         {
             string j = Join(l);
             if (j.StartsWith("TIMEREM") || Is(j, "TIMEREMAINING", 3)) { t2 = l[0]; gotT = true; }
+            else if (!gotT && Math.Abs(l[0].Low - time.Low) < D * .06f && Left(l, out t2)) gotT = true;
             if (!gotH) foreach (var w in l) if (Is(Letters(w.t), "PROCESSING", 2) && Math.Abs(w.Low - head.Low) < D * .05f) { h2 = w; gotH = true; break; }
         }
         if (!gotT || !gotH) return null;
         float x0 = t2.x, y0 = h2.Low, d = t2.Low - h2.Low; if (d < 100) return null;
-        var o = new Order(); var name = new string[ROWS]; var num = new string[ROWS, 4]; float lean = (h2.x - .008f * d - t2.x) / d;       // it leans: the top a little to the right
+        // it leans: the top a little to the right. And the first row is a set way under the columns' names, wherever those are
+        // (Levski .118 down, Ruin Station .150)
+        float lean = (h2.x - .008f * d - t2.x) / d, row0 = ROW0; bool right = lean > .2f;
+        foreach (var l in lines) foreach (var w in l)
+        {
+            float v = (w.Low - y0) / d, u = (w.x - x0) / d; string j = Letters(w.t);
+            if (right && v > .02f && v < .2f && Math.Abs(u) < .08f && (Is(j, "WORK", 1) || Is(j, "MATERIALS", 3))) { lean = u / (1 - v); right = false; }
+            if (v > .08f && v < .168f && (Is(j, "MATERIALS", 2) || Is(j, "YIELDED", 2) || Is(j, "QUALITY", 2) || Is(j, "DONE", 1))) row0 = v + .0585f;
+        }
+        if (right) lean = .02f;
+        var o = new Order(); var name = new string[ROWS]; var num = new string[ROWS, 4];
+        // WORK ORDER 1: beside PROCESSING, or on a line of its own under it
+        foreach (var l in lines) for (int i = 1; i < l.Count; i++)
+        {
+            if (!Is(Letters(l[i - 1].t), "ORDER", 1) || l[i].Low - y0 > d * .1f || l[i].Low - y0 < -d * .05f) continue;
+            int n; string one = l[i].t == "i" || l[i].t == "l" || l[i].t == "I" || l[i].t == "|" ? "1" : Digits(l[i].t); if (int.TryParse(one, out n) && n > 0 && n < 100) o.no = n;
+        }
         foreach (var l in lines) foreach (var w in l)
         {
             float v = (w.Low - y0) / d, u = (w.Mid - x0) / d - lean * (1 - v);
             if (Math.Abs(v) < .035f && u > .5f && u < .75f) { int n; if (int.TryParse(Digits(w.t), out n) && n > 0 && n < 100) o.no = n; continue; }
-            if (v > .93f && v < 1.09f && u > .38f) { tw.Add(w); continue; }
-            float r = (v - ROW0) / ROW; int i = (int)Math.Round(r);
+            if (v > .965f && v < 1.09f && u > .38f) { tw.Add(w); continue; }
+            float r = (v - row0) / ROW; int i = (int)Math.Round(r);
             if (i < 0 || i >= ROWS || Math.Abs(r - i) > .36f || v > .78f) continue;
             string dg = Digits(w.t); int c = -1; for (int k = 0; k < 4; k++) if (Math.Abs(u - Cols[k]) < .042f) c = k;
             if (c >= 0 && dg != "") { num[i, c] = dg.Length > 7 ? "" : dg; continue; }
@@ -1410,10 +1613,35 @@ sealed class RockReader
         int w = bmp.Width, h = bmp.Height, st;
         var lk = bmp.LockBits(new Rectangle(0, 0, w, h), System.Drawing.Imaging.ImageLockMode.ReadOnly, System.Drawing.Imaging.PixelFormat.Format32bppArgb);
         st = lk.Stride; var px = new byte[st * h]; Marshal.Copy(lk.Scan0, px, 0, px.Length); bmp.UnlockBits(lk);
-        string name; Rectangle head = Title(px, st, w, h, screenH, out name);
+        // a narrow title can be missed at one size and read at another: a small picture (following it) is tried at three; the big
+        // one while searching takes turns
+        string name; Rectangle head = Rectangle.Empty; name = "";
+        // (and minus: stretched, with its greys kept - a 1080p title is 50 pixels of mush otherwise)
+        foreach (float m in h < screenH * .5f ? new[] { 1f, -1f, -1.3f, 1.35f } : searches++ % 2 == 0 ? new[] { 1f } : new[] { -1f }) { head = Title(px, st, w, h, screenH, out name, Math.Abs(m), m < 0);
+            // stretched, an ordinary title comes out a pixel or two wide, and the hold's rows with it: the plain look measures those
+            if (m < 0 && head.Width >= 8 * head.Height && !head.IsEmpty) { string n1; var u = under; var plain = Title(px, st, w, h, screenH, out n1); if (plain.IsEmpty) under = u; else { head = plain; name = n1; } }
+            if (!head.IsEmpty || !Cargo.IsEmpty) break; }
         if (head.IsEmpty) { Why = "no SCAN RESULTS panel"; return null; }
-        var k = Numbers(px, st, w, h, head);
+        // Everything's measured in the title's width, as the wide face most ships have draws it. Argo's (the MOLE) is narrow, so
+        // there the same panel is 1.69 of its title across
+        Rock k = null; loose = head.Width < 8 * head.Height;
+        if (loose)
+        {
+            string why = "";
+            foreach (float r in new[] { 1.69f, 1.65f, 1.73f })
+            {
+                int W = (int)Math.Round(head.Width * r); var t = new Rectangle(head.X + (int)Math.Round(W * .016f), head.Y, W, head.Height);
+                var k1 = Numbers(px, st, w, h, t); if (why == "") why = Why;
+                if (k1 != null) { k = k1; k.head = t; break; }       // 1.69 puts the lists' rows where they are, so it goes first
+            }
+            if (k == null) Why = why; else Why = "";
+        }
+        if (k == null) { k = Numbers(px, st, w, h, head); if (k != null) k.head = head; }
         if (k == null) return null;
+        // the line straight under the title is the rock's name
+        head = k.head;
+        foreach (var e in under)
+            if (e.Value.Top > head.Bottom && e.Value.Top < head.Bottom + head.Width * .3 && Math.Abs(e.Value.Left - head.Left) < head.Width * .2 && e.Key.Length >= 4) { name = e.Key.Length > 24 ? e.Key.Substring(0, 24) : e.Key; break; }
         k.name = name; k.head = new Rectangle(head.X + origin.X, head.Y + origin.Y, head.Width, head.Height);
         return k;
     }
@@ -1424,17 +1652,21 @@ sealed class RockReader
     // values, and a rock's shares add up to 100
     public sealed class Lists { public string scu = "", used = "", cap = "", comp = "", cargo = ""; }   // comp, cargo: rows "a,b,c|a,b,c"
     public Rectangle Cargo;                         // the CARGO line in the last picture read, when there was no SCAN RESULTS: where that title would be
+    bool loose;                                     // a narrow title's width is a rougher measure, so the lists' rows get a little more room
     string Num(float[] a, float[] one, int y, int x0, int x1, string like)
     {
-        float s, u; List<int> at; string r = Row(a, one, y, x0, x1, out s, out at, out u, 7);
+        float s, u; List<int> at; string r = Row(a, one, y, x0, x1, out s, out at, out u, loose ? 10 : 7);
         return r == "" ? "" : s < .7f || u < SURE || !System.Text.RegularExpressions.Regex.IsMatch(r, like) ? "?" : r;
     }
     // seen two ways (less of red and green: best on a bright sky; green alone: best by the red boxes in the hold's list). Sure in
     // one is enough, unless the other is sure of something else
+    float[] red;                                    // the lists' picture in red alone
     string Num(float[] a, float[] b, float[] one, int y, int x0, int x1, string like)
     {
         string p = Num(a, one, y, x0, x1, like), q = Num(b, one, y, x0, x1, like);
         bool no = p == "" || p == "?", nq = q == "" || q == "?";
+        // neither: Argo's orange has little green in it, so there they stand out in red
+        if (no && nq && loose && red != null) { string z = Num(red, one, y, x0, x1, like); if (z != "" && z != "?") return z; }
         return no && nq ? (p == "" ? q : p) : no ? q : nq || p == q ? p : "?";
     }
     // one line of the panel through the OCR on its own, three times the size, dark on light: its words run together
@@ -1490,7 +1722,7 @@ sealed class RockReader
         var lk = bmp.LockBits(new Rectangle(0, 0, w, h), System.Drawing.Imaging.ImageLockMode.ReadOnly, System.Drawing.Imaging.PixelFormat.Format32bppArgb);
         int st = lk.Stride; var px = new byte[st * h]; Marshal.Copy(lk.Scan0, px, 0, px.Length); bmp.UnlockBits(lk);
         PH = 975; Soften(head.Width);
-        var c = Panel(px, st, w, h, head); var g = new float[c[0].Length]; for (int i = 0; i < g.Length; i++) g[i] = Math.Min(c[0][i], c[1][i]); var one = new float[g.Length]; for (int i = 0; i < one.Length; i++) one[i] = 1;   // red or green, whichever is less: orange, white and the pink on red all stand out in it, and a bright sky doesn't
+        var c = Panel(px, st, w, h, head); red = c[0]; var g = new float[c[0].Length]; for (int i = 0; i < g.Length; i++) g[i] = Math.Min(c[0][i], c[1][i]); var one = new float[g.Length]; for (int i = 0; i < one.Length; i++) one[i] = 1;   // red or green, whichever is less: orange, white and the pink on red all stand out in it, and a bright sky doesn't
         // twice the size, dark on light, for the OCR
         int W = PW * 2, H = (PH - 280) * 2; var o = new byte[W * H];
         for (int Y = 0; Y < H; Y++) for (int X = 0; X < W; X++)
@@ -1564,12 +1796,15 @@ sealed class RockReader
     }
     static bool Has(string s, string word, int max) { for (int i = 0; i + word.Length <= s.Length + max; i++) for (int n = word.Length - 1; n <= word.Length + 1; n++) if (i + n <= s.Length && Near(s.Substring(i, n), word, max)) return true; return false; }
 
+    List<KeyValuePair<string, Rectangle>> under = new List<KeyValuePair<string, Rectangle>>();      // the other lines in that picture, and where each starts
     // the panel's title, found by Windows' OCR on a picture of what stands out from its surroundings
-    Rectangle Title(byte[] px, int st, int w, int h, int screenH, out string name)
+    int searches;
+    Rectangle Title(byte[] px, int st, int w, int h, int screenH, out string name, float bigger = 1f, bool soft = false)
     {
         name = ""; Cargo = Rectangle.Empty; float cl = 0, cy0 = 0, cw = 0;
-        float s = Math.Max(1f, Math.Min(2.7f, 2880f / screenH));
-        int W = (int)(w * s), H = (int)(h * s);
+        float s = bigger * Math.Max(1f, Math.Min(2.7f, 2880f / screenH));
+        float sx = soft ? s * 1.6f : s, most = Windows.Media.Ocr.OcrEngine.MaxImageDimension / Math.Max(w * sx, h * s); if (most < 1) { s *= most; sx *= most; }
+        int W = (int)(w * sx), H = (int)(h * s);
         var y8 = new float[w * h];
         for (int y = 0, i = 0; y < h; y++) for (int x = 0, r = y * st; x < w; x++, r += 4, i++) y8[i] = px[r + 2];   // red: the title is orange, and a bright blue sky has little red in it
         int rad = Math.Max(6, screenH / 70);
@@ -1580,11 +1815,11 @@ sealed class RockReader
             float fy = (Y + .5f) / s - .5f; int y0 = Math.Max(0, Math.Min(h - 1, (int)Math.Floor(fy))), y1 = Math.Min(h - 1, y0 + 1); float wy = Math.Max(0, fy - y0);
             for (int X = 0; X < W; X++)
             {
-                float fx = (X + .5f) / s - .5f; int x0 = Math.Max(0, Math.Min(w - 1, (int)Math.Floor(fx))), x1 = Math.Min(w - 1, x0 + 1); float wx = Math.Max(0, fx - x0);
+                float fx = (X + .5f) / sx - .5f; int x0 = Math.Max(0, Math.Min(w - 1, (int)Math.Floor(fx))), x1 = Math.Min(w - 1, x0 + 1); float wx = Math.Max(0, fx - x0);
                 int a = y0 * w, b = y1 * w;
                 float v = (y8[a + x0] * (1 - wx) + y8[a + x1] * wx) * (1 - wy) + (y8[b + x0] * (1 - wx) + y8[b + x1] * wx) * wy, g = bg[a + x0];
                 float d = (v - g) / Math.Max(40f, 255f - g);          // how far it stands out, of how far it could
-                o[Y * W + X] = d > .38f ? (byte)0 : (byte)255;
+                o[Y * W + X] = soft ? (byte)(255 - Math.Max(0, Math.Min(255, (d - .12f) * 425))) : d > .38f ? (byte)0 : (byte)255;
             }
         }
         var res = ocr(o, W, H);
@@ -1600,8 +1835,8 @@ sealed class RockReader
                 started = true; l = Math.Min(l, (float)br.X); tp = Math.Min(tp, (float)br.Y); r = Math.Max(r, (float)(br.X + br.Width)); b = Math.Max(b, (float)(br.Y + br.Height));
                 if (Near(u, "RESULTS", 2) || Near(u, "SCANRESULTS", 3)) ended = true;
             }
-            if (ended && t.IsEmpty) { t = Rectangle.FromLTRB((int)(l / s), (int)(tp / s), (int)Math.Ceiling(r / s), (int)Math.Ceiling(b / s)); continue; }
-            var w0 = line.Words[0].BoundingRect; lines.Add(new KeyValuePair<string, Rectangle>(txt, new Rectangle((int)(w0.X / s), (int)(w0.Y / s), (int)(w0.Width / s), (int)(w0.Height / s))));
+            if (ended && t.IsEmpty) { t = Rectangle.FromLTRB((int)(l / sx), (int)(tp / s), (int)Math.Ceiling(r / sx), (int)Math.Ceiling(b / s)); continue; }
+            var w0 = line.Words[0].BoundingRect; lines.Add(new KeyValuePair<string, Rectangle>(txt, new Rectangle((int)(w0.X / sx), (int)(w0.Y / s), (int)(w0.Width / sx), (int)(w0.Height / s))));
         }
         if (t.IsEmpty)                              // not aiming at a rock: the hold's line is still there, and says where the rest is
         {
@@ -1610,14 +1845,11 @@ sealed class RockReader
             {
                 var b = wd.BoundingRect; float r = (float)(b.X + b.Width), k = (r - cl) / 403f;
                 if (Near(Letters(wd.Text), "SCU", 1) && Math.Abs(b.Y + b.Height / 2 - cy0) < b.Height && r - cl > 3.5f * cw && r - cl < 5.5f * cw)
-                    Cargo = new Rectangle((int)Math.Round((cl - 5 * k) / s), (int)Math.Round((cy0 - 674 * k) / s) - 8, (int)Math.Round(HW * k / s), 16);
+                    Cargo = new Rectangle((int)Math.Round((cl - 5 * k) / sx), (int)Math.Round(cy0 / s - 674 * k / sx) - 8, (int)Math.Round(HW * k / sx), 16);
             }
         }
-        if (t.IsEmpty || t.Width < 5 * t.Height || t.Width > 30 * t.Height) return Rectangle.Empty;
-        // the line straight under the title is the rock's name
-        foreach (var e in lines)
-            if (e.Value.Top > t.Bottom && e.Value.Top < t.Bottom + t.Width * .3 && Math.Abs(e.Value.Left - t.Left) < t.Width * .2 && e.Key.Length >= 4) { name = e.Key.Length > 24 ? e.Key.Substring(0, 24) : e.Key; break; }
-        return t;
+        under = lines;
+        return t.IsEmpty || t.Width < 4 * t.Height || t.Width > 30 * t.Height ? Rectangle.Empty : t;
     }
     static string Letters(string s) { var b = new System.Text.StringBuilder(); foreach (char c in s.ToUpperInvariant()) if (c >= 'A' && c <= 'Z') b.Append(c); else if (c == '0') b.Append('O'); else if (c == '5') b.Append('S'); else if (c == '1') b.Append('I'); return b.ToString(); }
     static bool Near(string a, string b, int max)
@@ -2558,7 +2790,7 @@ class DashForm : Form
     readonly Dictionary<string, DashForm> pops = new Dictionary<string, DashForm>();
     bool closingSolo;                          // closed by the person (not by the app quitting)
     bool Solo { get { return solo.Length > 0; } }
-    static readonly string[] TABS = { "suit", "flight", "ground", "mfd", "fleet", "org", "keys", "mining" };   // (14 Dec: "mining" was missing, so its tab never popped out)
+    static readonly string[] TABS = { "suit", "flight", "ground", "mfd", "fleet", "org", "keys", "mining", "bp" };   // (14 Dec: "mining" was missing, so its tab never popped out)
     // one org's page in its own window (5 Dec): solo "org:<id>", opened by a right-click on an org anywhere
     static bool IsOrgWin(string s) { return s != null && s.StartsWith("org:"); }
     // one panel or one MFD page in its own small window: solo "panel:<id>" or "mfd:<page>".
@@ -3904,6 +4136,7 @@ class DashForm : Form
             j += (j == "" ? "" : ",") + "{\"no\":" + o.no + ",\"time\":\"" + o.time + "\",\"rows\":\"" + o.rows + "\"}";
             said += "; order " + o.no + ", " + o.time + " left, " + o.rows.Replace("|", " / ");
         }
+        if (l.orders.Count == 0) said += "; no order read (" + l.why + ")";
         if (said != refSaid && refLines < 150) { refSaid = said; refLines++; Log("refinery terminal: " + said); }
         TellMining("{\"type\":\"refinery\",\"place\":\"" + l.place + "\",\"orders\":[" + j + "]}");
     }
@@ -4159,7 +4392,7 @@ class DashForm : Form
     // ------------------------------------------------------------ tabs in their own windows
     static string TabName(string t)
     {
-        switch (t) { case "suit": return "On Foot"; case "flight": return "Flight"; case "ground": return "Ground"; case "mfd": return "MFD"; case "fleet": return "Social"; case "org": return "Org"; case "keys": return "Keybinds"; case "mining": return "Mining"; }
+        switch (t) { case "suit": return "On Foot"; case "flight": return "Flight"; case "ground": return "Ground"; case "mfd": return "MFD"; case "fleet": return "Social"; case "org": return "Org"; case "keys": return "Keybinds"; case "mining": return "Mining"; case "bp": return "Blueprints"; }
         if (IsOrgWin(t)) return "Org";
         if (IsPanelWin(t)) return t.StartsWith("mfd:") ? "MFD" : "Panel";
         return t;
