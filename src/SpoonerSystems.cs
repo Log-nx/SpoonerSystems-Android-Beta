@@ -604,7 +604,8 @@ sealed class MiningScanner
     public Action<int, Rectangle> Found;            // a number read twice running, and where it is on screen (every read)
     public Action Lost;                             // the number hasn't been seen for a moment
     // MINING > BREAK (15 Dec): the rock's own numbers, off the SCAN RESULTS panel - and that it's gone
-    public Action<RockReader.Rock> RockFound; public Action RockLost;
+    public Action<RockReader.Rock> RockFound; public Action RockLost, RockGone;   // Lost: the alert goes. Gone: BREAK empties too (not while the game just isn't in front: you may be tapping the dash)
+    bool rockHeld; void Gone(string why) { if (!rockHeld) return; rockHeld = false; log("mining scanner: the rock's details are gone (" + why + ")"); if (RockGone != null) RockGone(); }
     public int Rocks; RockReader rr; RockReader.Rock rock; Rectangle rockAt = Rectangle.Empty; int rockSame, rockMiss, rockTries, lastRock = Environment.TickCount - 100000;
     string rockWhy = ""; int rockWhyLines;
     // MINING > REFINERY (15 Dec): the refinery terminal's screen, while you stand at it. The page asks (on foot, at a refinery)
@@ -692,7 +693,7 @@ sealed class MiningScanner
             Why = !Enabled ? "off" : !Wanted ? "not scanning" : "the game isn't in front";
             Said(Why, Rectangle.Empty);
             if (!box.IsEmpty) { box = Rectangle.Empty; candCount = 0; if (Lost != null) Lost(); }
-            NoRock();
+            NoRock(); if (!Enabled || !Wanted) Gone(Why);
             Thread.Sleep(400); return;
         }
         Why = "reading";
@@ -805,7 +806,7 @@ sealed class MiningScanner
         if (k == null)
         {
             if (rr != null && rr.Why.StartsWith("panel") && rr.Why != rockWhy && rockWhyLines < 60) { rockWhyLines++; rockWhy = rr.Why; log("mining scanner: " + rr.Why); }
-            if (!rockAt.IsEmpty && ++rockMiss >= 5) NoRock();
+            if ((!rockAt.IsEmpty || rockHeld) && ++rockMiss >= (rockAt.IsEmpty ? 3 : 5)) { NoRock(); Gone("not on screen"); }
             return;
         }
         rockAt = k.head; rockMiss = 0;
@@ -820,6 +821,7 @@ sealed class MiningScanner
         else if (rockSame == 1) rock.inst = -1;
         rock.head = k.head;
         if (rockSame == 2) { Rocks++; rockWhy = ""; }
+        if (rockSame >= 2) rockHeld = true;
         if (rockSame >= 2 && RockFound != null) RockFound(new RockReader.Rock { mass = rock.mass, res = rock.res, side = rock.side, inst = rock.inst, name = rock.name, head = rock.head, extract = extract });
     }
     void NoRock()
@@ -1436,14 +1438,14 @@ sealed class RockReader
         return no && nq ? (p == "" ? q : p) : no ? q : nq || p == q ? p : "?";
     }
     // one line of the panel through the OCR on its own, three times the size, dark on light: its words run together
-    string Strip(float[] v, int top, int bottom, int from)
+    string Strip(float[] v, int top, int bottom, int from, int blank = 0)      // blank: nothing left of this is looked at
     {
         int W = PW * 3, H = (bottom - top) * 3; var o = new byte[W * H];
         for (int Y = 0; Y < H; Y++) for (int X = 0; X < W; X++)
         {
             float fx = Math.Min(PW - 1.001f, X / 3f), fy = top + Math.Min(bottom - top - 1.001f, Y / 3f); int x0 = (int)fx, y0 = (int)fy; float wx = fx - x0, wy = fy - y0; int k = y0 * PW + x0;
             float a = (v[k] * (1 - wx) + v[k + 1] * wx) * (1 - wy) + (v[k + PW] * (1 - wx) + v[k + PW + 1] * wx) * wy;
-            o[Y * W + X] = (byte)(255 - Math.Max(0, Math.Min(255, a * 1.6f)));
+            o[Y * W + X] = fx < blank ? (byte)255 : (byte)(255 - Math.Max(0, Math.Min(255, a * 1.6f)));
         }
         var words = new List<KeyValuePair<float, string>>(); string s = "";
         foreach (var line in ocr(o, W, H).Lines) foreach (var wd in line.Words) if (wd.BoundingRect.X / 3 > from) words.Add(new KeyValuePair<float, string>((float)wd.BoundingRect.X, wd.Text));
@@ -1497,11 +1499,12 @@ sealed class RockReader
             float v = (g[y * PW + x] + g[y * PW + x1] + g[y1 * PW + x] + g[y1 * PW + x1]) / 4;
             o[Y * W + X] = (byte)(255 - Math.Min(255, v * 1.6f));
         }
-        var words = new List<KeyValuePair<PointF, string>>(); string top = "";
+        var words = new List<KeyValuePair<PointF, string>>(); string top = ""; var stuck = new List<float>();
         foreach (var line in ocr(o, W, H).Lines) foreach (var wd in line.Words)
         {
             var b = wd.BoundingRect; float cx = (float)(b.X + b.Width / 2) / 2, cy = 280 + (float)(b.Y + b.Height / 2) / 2;
             words.Add(new KeyValuePair<PointF, string>(new PointF(cx, cy), wd.Text));
+            if (b.X / 2 < 100 && (b.X + b.Width) / 2 > 145) stuck.Add(cy);      // a share run into its name: "100.00%IRON"
         }
         words.Sort((p, q) => p.Key.X.CompareTo(q.Key.X));
         Func<float, int, int, string> name = (y, x0, x1) => { string n = ""; foreach (var e in words) if (Math.Abs(e.Key.Y - y) < 14 && e.Key.X > x0 && e.Key.X < x1) n += Letters(e.Value); return n.Length > 24 ? n.Substring(0, 24) : n; };
@@ -1512,6 +1515,7 @@ sealed class RockReader
             for (int i = 0; i < 5; i++)
             {
                 float y = 412.5f + 35.6f * i; string n = name(y, 118, 342), pc = Num(g, c[1], one, (int)y, 18, 120, TWO), q = Num(g, c[1], one, (int)y, 345, 420, QUAL);
+                if (stuck.Exists(v => Math.Abs(v - y) < 14)) { string n2 = Letters(Strip(g, (int)y - 15, (int)y + 16, 125, 130)); int cut = n2.Length; if (cut > 24) n2 = n2.Substring(0, 24); if (cut > n.Length) n = n2; }
                 if (n.Length < 3 && q == "") break;
                 L.comp += (i > 0 ? "|" : "") + pc.TrimEnd('%') + "," + n + "," + q;
             }
@@ -3850,6 +3854,7 @@ class DashForm : Form
         scanner.Lost = () => { try { BeginInvoke((Action)delegate { if (scanLabel != null && !RockUp) scanLabel.Gone(); }); } catch { } };
         scanner.RockFound = k => { try { BeginInvoke((Action)delegate { RockFound(k); }); } catch { } };
         scanner.RockLost = () => { try { BeginInvoke((Action)delegate { if (RockUp && scanLabel != null) scanLabel.Gone(); rockSeen = 0; }); } catch { } };
+        scanner.RockGone = () => { try { BeginInvoke((Action)delegate { rockSent = ""; TellMining("{\"type\":\"rock-gone\"}"); }); } catch { } };
         scanner.ListsFound = (l, mass) => { try { BeginInvoke((Action)delegate { ListsFound(l, mass); }); } catch { } };
         scanner.RefFound = l => { try { BeginInvoke((Action)delegate { RefineryFound(l); }); } catch { } };
         scanner.Start();

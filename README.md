@@ -10,7 +10,7 @@ flight data, contracts and your own vitals on a second screen or in a floating
 window, so you can hide the in-game HUD and still see everything. Tap its
 buttons to press your own keybinds in the game.
 
-**Beta 0.1.60 - for invited testers. Please don't share the files or the link.**
+**Beta 0.1.61 - for invited testers. Please don't share the files or the link.**
 
 Unofficial and fan-made: not affiliated with, endorsed or supported by Cloud
 Imperium or Corsair (please don't ask CIG support about it). Star Citizen(R),
@@ -180,8 +180,9 @@ out of focus.
     **SCAN RESULTS** panel, and the alert over the game gives the answer: CAN
     BREAK, ONLY JUST, SHORT BURSTS (too strong even at the laser's lowest, so
     fire on and off), NEEDS 2 LASERS or CAN'T BREAK. Distances are the ones on
-    the game's LASER RANGE gauge, not the metres on the rock. The alert stays
-    away in Extraction Mode.
+    the game's LASER RANGE gauge, not the metres on the rock. BREAK empties
+    again when the panel goes away or you switch to Extraction Mode, and there's
+    no alert in that mode; numbers you typed in stay.
     Without it, tap each number and type it in; if the resistance is red or
     green, your laser is already counted in it, so switch that over on its
     keypad. Set your lasers and modules once for each ship with **CHANGE
