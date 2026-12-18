@@ -10,7 +10,7 @@ flight data, contracts and your own vitals on a second screen or in a floating
 window, so you can hide the in-game HUD and still see everything. Tap its
 buttons to press your own keybinds in the game.
 
-**Beta 0.1.62 - for invited testers. Please don't share the files or the link.**
+**Beta 0.1.63 - for invited testers. Please don't share the files or the link.**
 
 Unofficial and fan-made: not affiliated with, endorsed or supported by Cloud
 Imperium or Corsair (please don't ask CIG support about it). Star Citizen(R),
@@ -272,6 +272,10 @@ out of focus.
     of the party after 2 minutes). Closing the app leaves the party. Also their
     ship, and where they are. Friends in the same place as you appear beside you as
     holograms, with their hull and shields. Tap a ship for its details.
+  - Everyone aboard one ship, seated or walking about inside it, is one
+    hologram: its hull and shields come from whoever is in the pilot's seat,
+    and the rest are listed as its crew (pilot, gunner, or aboard). For this
+    the party also sees which ship you're aboard and whose it is.
   - The party leader can make squads: tap a name and pick a letter.
   - **Quick messages**: tap a name, then the chat icon, and pick a phrase or an
     emote (there's no typing). The whole party sees it by your name.

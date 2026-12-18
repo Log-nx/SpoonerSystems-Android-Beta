@@ -13,6 +13,7 @@
 </script>
 </head>
 <body class="boot release">
+<div id="threat" aria-live="assertive"><b id="threatTxt"></b></div>
 <div id="root">
   <header id="top">
     <div class="brand"><b>SPOONER</b><i>//</i><span>SYSTEMS</span><em id="verTag" class="vertag"></em><small>STAR CITIZEN COMPANION</small></div>
@@ -42,7 +43,9 @@
       <div id="shipPanel">
         <div id="viewer"></div>
         <div class="viewer-msg" id="viewerMsg"></div>
-        <div class="ptitle"><span data-icon="ship"></span>ACTIVE VEHICLE<span class="r" data-k="vtype"></span></div>
+        <div class="qnav" id="qNav" hidden><div class="qn-top"><span class="qn-st"></span><b class="qn-eta num"></b></div>
+          <div class="qn-dest"></div><div class="qn-bar"><i></i></div><div class="qn-row"></div></div>
+        <div class="ptitle"><span data-icon="ship"></span>ACTIVE VEHICLE</div>
         <div class="shipchips" data-k="chips"></div>
         <div class="shipfoot">
           <div class="shipname" data-k="shipname">—</div>
@@ -73,7 +76,7 @@
         <div class="ploc"><span data-icon="pin"></span><div class="path" data-k="loc">—</div></div>
         <div class="pmid">
           <div class="loadout" id="loadout"></div>
-          <div class="pholo" id="pilotHolo"><span class="pholo-st" data-k="pstance"></span></div>
+          <div class="pholo" id="pilotHolo"><span class="pholo-st" data-k="pstance"></span><span class="pholo-cs" id="pholoCs" hidden></span></div>
         </div>
         <div class="pvit">
           <div class="ring"><svg viewBox="0 0 280 280" data-k="ringsvg"></svg><div class="c"><b class="num" data-k="health">—</b><span>HEALTH</span></div></div>
@@ -292,6 +295,14 @@
               <div class="sline"><input id="gameIn" class="pathbox" spellcheck="false" autocomplete="off" placeholder="TYPE A FOLDER AND PRESS ENTER TO ADD IT">
                 <div class="seg3"><button data-game="browse">ADD FOLDER</button><button data-game="find">FIND</button><button data-game="reset">DEFAULT</button></div></div>
               <div class="gamestat" id="gameStat"></div></div>
+            <div class="scard w3" id="linkCard" data-find="TELEMETRY CONNECTION PASSPHRASE CODE ANOTHER PC REMOTE NETWORK IP ADDRESS EXTERNAL LOCAL SERVICES">
+              <div class="slab"><b>GAME CONNECTION</b><small>WHERE STAR CITIZEN IS RUNNING · ITS TELEMETRY PASSPHRASE</small></div>
+              <div class="lkstat" id="lkStat"></div>
+              <div class="seg3" id="lkWhere"><button data-lk="here">THIS PC</button><button data-lk="away">ANOTHER PC</button></div>
+              <div class="sline lkrow" id="lkHostRow"><input id="lkHost" class="pathbox" spellcheck="false" autocomplete="off" placeholder="THE GAMING PC'S IP ADDRESS (LIKE 10.0.0.20) OR NAME"></div>
+              <div class="sline lkrow"><input id="lkCode" class="pathbox" type="password" spellcheck="false" autocomplete="new-password" placeholder="PASSPHRASE: IN THE GAME, OPTIONS › COMMS, FOIP, VR &amp; HEAD TRACKING">
+                <div class="seg3"><button data-lk="save">SAVE</button><button data-lk="clear" id="lkClear">FORGET PASSPHRASE</button></div></div>
+              <div class="lknote" id="lkNote"></div></div>
             <div class="scard" data-find="DASH BUTTON KEYS KEYBINDS SCAN KEYBOARD ADD KEYS PRESSES">
               <div class="slab"><b>DASH BUTTON KEYS</b><small>THE KEYS THE DASH PRESSES FOR YOU</small></div>
               <span class="scount" id="bindSum"></span>
