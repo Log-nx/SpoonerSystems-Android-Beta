@@ -3820,6 +3820,7 @@ class DashForm : Form
             // which part of the web engine, why, and its exit code: what a crash report needs
             string why = "";
             try { why = " (" + e.Reason + ", exit code " + e.ExitCode + (string.IsNullOrEmpty(e.ProcessDescription) ? "" : ", " + e.ProcessDescription) + ")"; } catch { }
+            if (e.ProcessFailedKind == CoreWebView2ProcessFailedKind.RenderProcessUnresponsive && Busy(why)) return;   // busy, not dead: wait
             // the engine itself closed (report #37, 8 Dec): this view is dead and a reload can't work. The
             // main window starts a new engine; pop-outs share the engine, so they leave it to the main window.
             bool whole = e.ProcessFailedKind == CoreWebView2ProcessFailedKind.BrowserProcessExited;
@@ -4023,6 +4024,42 @@ class DashForm : Form
     // while the PC sleeps, and 5 s after it wakes, with a fresh composition device. A new engine that
     // fails to start is tried again every 10 s, 6 times in all.
     const int CRASH_WAIT = 2000, CLEAN_WAIT = 15000, WAKE_WAIT = 5000, REVIVE_GAP = 10000, REVIVE_MAX = 6;
+
+    // A page that stops answering is usually busy, not dead ("exit code 259" = still running), and
+    // WebView2 raises RenderProcessUnresponsive again every few seconds until it answers. Up to 0.1.68
+    // the first one reloaded the page, which started all its work again and made runs of freezes
+    // (reports #71 and #73, 18-19 Dec: three each, 20-45 s apart). So wait: reload, and report a crash,
+    // only if it is still not answering after BUSY_GIVE_UP seconds. Events more than BUSY_GAP apart
+    // are separate runs.
+    const int BUSY_GIVE_UP = 60, BUSY_GAP = 40;
+    DateTime busySince = DateTime.MinValue, busyLast = DateTime.MinValue;
+    bool busyProbe = false;
+
+    bool Busy(string why)   // true: keep waiting; false: given up, reload
+    {
+        DateTime now = DateTime.Now;
+        if (busySince == DateTime.MinValue || (now - busyLast).TotalSeconds > BUSY_GAP) busySince = now;
+        busyLast = now;
+        int s = (int)(now - busySince).TotalSeconds;
+        if (s >= BUSY_GIVE_UP) { busySince = DateTime.MinValue; return false; }
+        Log("page not answering" + (s > 0 ? " (" + s + " s so far)" : "") + why + " - waiting up to " + BUSY_GIVE_UP + " s before reloading");
+        if (!busyProbe && core != null)
+        {
+            // a script runs only once the page answers again: log when that is (a run still reloads at BUSY_GIVE_UP)
+            busyProbe = true;
+            DateTime from = busySince;
+            try
+            {
+                core.ExecuteScriptAsync("1").ContinueWith(t =>
+                {
+                    try { BeginInvoke((Action)delegate { busyProbe = false; if (busySince == from && !t.IsFaulted) Log("page answering again after " + (int)(DateTime.Now - from).TotalSeconds + " s"); }); }
+                    catch { busyProbe = false; }
+                });
+            }
+            catch { busyProbe = false; }
+        }
+        return true;
+    }
     bool engineDead, asleep, freshComp;
     int reviveTries;
     System.Windows.Forms.Timer reviveTimer;
