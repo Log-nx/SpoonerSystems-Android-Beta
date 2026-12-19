@@ -251,6 +251,9 @@
             <div class="scard" data-find="SHOWING METRES KILOMETRES KM SPEED DISTANCE">
               <div class="slab"><b>UNITS</b><small>DISTANCES AND SPEEDS</small></div>
               <div class="seg3" data-set="units"><button data-v="metric">M · M/S</button><button data-v="km">KM · KM/H</button></div></div>
+            <div class="scard w2" data-find="LANGUAGE TRANSLATE ENGLISH SPRACHE DEUTSCH GERMAN LANGUE FRANÇAIS FRENCH IDIOMA ESPAÑOL SPANISH PORTUGUÊS PORTUGUESE LINGUA ITALIANO ITALIAN">
+              <div class="slab"><b>LANGUAGE</b><small>THE APP'S OWN WORDS · GAME NAMES STAY IN ENGLISH</small></div>
+              <div class="seg3" data-set="lang" translate="no"><button data-v="en">ENGLISH</button><button data-v="de">DEUTSCH</button><button data-v="fr">FRANÇAIS</button><button data-v="es">ESPAÑOL</button><button data-v="pt">PORTUGUÊS</button><button data-v="it">ITALIANO</button></div></div>
             <div class="scard w2" data-find="DATA SOURCE AUTO LIVE ONLY DEMO SCENE CYCLE">
               <div class="slab"><b>DATA</b><small>AUTO SHOWS THE GAME WHEN IT'S SENDING, AND THE DEMO WHEN IT ISN'T</small></div>
               <div class="sline"><div class="seg3" data-set="source"><button data-v="auto">AUTO</button><button data-v="live">LIVE ONLY</button><button data-v="demo">DEMO</button></div>
@@ -288,6 +291,14 @@
             <div class="scard w3" id="sovRow" data-find="MINING SCAN AUTO-READ ALERT OVERLAY ROCK ORE SIZE POSITION PLACE BACKGROUND">
               <div class="slab"><b>MINING SCAN</b><small>WHAT AUTO-READ SAYS A ROCK IS, DRAWN OVER THE GAME WHERE YOU PLACE IT · AUTO-READ WORKS WHILE MINING IS OPEN</small></div>
               <div class="inset" id="sovSet" style="display:none"></div><small class="note" id="sovNoApp"></small></div>
+            <div class="scard w3" id="voRow" data-find="VOICE ALERTS SPEECH SPEAK SAY MISSILE LOCK FLARE INCOMING PULL UP SHIELDS HULL MALE FEMALE VOLUME TEST">
+              <div class="slab"><b>VOICE ALERTS</b><small>SAYS MISSILE LOCK, FLARE FLARE, PULL UP AND MORE · WINDOWS' OWN VOICES, NOTHING LEAVES YOUR PC</small></div>
+              <div class="srow wide"><span>VOICE<small>OFF, OR WHO SAYS IT</small></span><div class="seg3" data-set="voice"><button data-v="off">OFF</button><button data-v="female">FEMALE</button><button data-v="male">MALE</button></div></div>
+              <div class="srow wide"><span>HOW OFTEN<small>WHILE IT'S STILL HAPPENING</small></span><div class="seg3" data-set="voicePace"><button data-v="calm">CALM</button><button data-v="normal">NORMAL</button><button data-v="urgent">URGENT</button></div></div>
+              <div class="srow wide"><span>EACH TIME AFTER<small>STILL LOCKED: SAY IT LESS, THE SAME OR MORE</small></span><div class="seg3" data-set="voiceRepeat"><button data-v="once">ONCE ONLY</button><button data-v="less">LESS OFTEN</button><button data-v="steady">STEADY</button><button data-v="more">MORE OFTEN</button></div></div>
+              <div class="srow wide"><span>VOLUME</span><label class="in-bg"><b id="voVolVal">80%</b><input id="voVol" type="range" min="10" max="100" step="5" value="80" aria-label="Voice alert volume"></label></div>
+              <div class="srow wide"><span>ALERTS<small>TAP ONE TO SWITCH IT OFF · TEST PLAYS IT NOW</small></span><div class="vo-list" id="voList"></div></div>
+              <small class="note" id="voNote"></small></div>
           </section>
           <section class="spage" data-spage="game">
             <div class="scard w3" data-find="GAME FOLDERS LIVE PTU TECH-PREVIEW INSTALL PATH STAR CITIZEN">
@@ -349,6 +360,9 @@
               </details></div>
           </section>
           <section class="spage devonly" data-spage="dev">
+            <div class="scard wall" data-find="WINDOW OPACITY TRANSPARENCY TRANSPARENT SEE THROUGH OVER THE GAME">
+              <div class="slab"><b>WINDOW OPACITY</b><small>SEE THE GAME THROUGH THE DASH WINDOW · EVERY WINDOW</small></div>
+              <label class="in-bg"><span>OPACITY <b id="opacityVal">100%</b></span><input id="opacityIn" type="range" min="20" max="100" step="5" value="100" aria-label="Opacity of the whole app"></label></div>
             <div class="scard wall" data-find="DEMO SHIP HANGAR EVERY SHIP MODEL">
               <div class="slab"><b>DEMO SHIP</b><small>THE SHIP THE DEMO FLIES</small></div>
               <div class="seg3"><button data-hangar="1">OPEN THE HANGAR · SEE EVERY MODEL BIG</button></div>

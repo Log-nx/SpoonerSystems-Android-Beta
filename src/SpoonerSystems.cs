@@ -73,6 +73,7 @@ static class Native
     [DllImport("user32.dll", EntryPoint = "GetWindowLongPtrW")] public static extern IntPtr GetWindowLongPtr(IntPtr h, int i);
     [DllImport("user32.dll", EntryPoint = "SetWindowLongPtrW")] public static extern IntPtr SetWindowLongPtr(IntPtr h, int i, IntPtr v);
     [DllImport("user32.dll", EntryPoint = "ReleaseCapture")] public static extern bool ReleaseMouse();
+    [DllImport("user32.dll")] public static extern bool SetLayeredWindowAttributes(IntPtr h, int key, byte alpha, int flags);
     [DllImport("user32.dll")] public static extern IntPtr SendMessage(IntPtr h, int msg, IntPtr w, IntPtr l);
     [DllImport("user32.dll")] public static extern uint GetWindowThreadProcessId(IntPtr h, out uint pid);
     [DllImport("kernel32.dll", SetLastError = true)] public static extern IntPtr OpenProcess(uint access, bool inherit, uint pid);
@@ -2854,7 +2855,7 @@ class DashForm : Form
         keeper.Start();
         lockTimer = new System.Windows.Forms.Timer();
         lockTimer.Interval = 200;
-        lockTimer.Tick += delegate { PinCheck(); Fence(); Home(); };
+        lockTimer.Tick += delegate { PinCheck(); Fence(); Home(); if (alpha < 255) KeepAlpha(false); };
         lockTimer.Start();
         Load += async delegate { await Start(); };
     }
@@ -3450,6 +3451,26 @@ class DashForm : Form
     }
 
     // never left on: not once the finger is off, and never past 5 seconds of one touch
+    // SEE-THROUGH: Settings > DEV COPY ONLY > WINDOW OPACITY sends { type:'opacity', v: 20-100 } and each window
+    // fades itself, game and all behind it. 100 takes the layered style off again. Never below 20%, so it can be found
+    int alpha = 255;
+    void SeeThrough(string v)
+    {
+        int pct; if (!int.TryParse(v, out pct)) return;
+        int a = Math.Max(20, Math.Min(100, pct)) * 255 / 100;
+        if (a == alpha) return;
+        alpha = a; KeepAlpha(true);
+    }
+    void KeepAlpha(bool set)
+    {
+        if (!IsHandleCreated) return;
+        long ex = (long)Native.GetWindowLongPtr(Handle, -20);
+        bool layered = (ex & 0x80000) != 0;
+        if (alpha >= 255) { if (layered) Native.SetWindowLongPtr(Handle, -20, (IntPtr)(ex & ~0x80000L)); return; }
+        if (!layered) { Native.SetWindowLongPtr(Handle, -20, (IntPtr)(ex | 0x80000L)); set = true; }   // a style change elsewhere took it off
+        if (set) Native.SetLayeredWindowAttributes(Handle, 0, (byte)alpha, 2);                       // LWA_ALPHA
+    }
+
     void PinCheck()
     {
         if (pinned && (!touching || Environment.TickCount - pinAt > 5000)) { Unpin(); if (touchInGame) { touchInGame = false; GiveBackSoon(); } }
@@ -3786,6 +3807,7 @@ class DashForm : Form
                 Fence();
             }
             else if (msg.Contains("\"type\":\"debug\"")) Log("page: " + msg);
+            else if (msg.Contains("\"type\":\"opacity\"")) { string m8 = msg; BeginInvoke((Action)delegate { SeeThrough(GameOverlay.Field(m8, "v")); }); }
             else if (msg.Contains("\"type\":\"overlay-set\""))
             {
                 string m5 = msg;
