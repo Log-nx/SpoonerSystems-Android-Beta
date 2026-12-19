@@ -417,7 +417,7 @@ sealed class GameOverlay : Form
     {
         int secs; int.TryParse(Field(json, "secs"), out secs);
         id = Field(json, "id"); kind = Field(json, "kind");
-        title = Cut(Field(json, "title"), 40); info = kind == "refinery"; name = Cut(Field(json, "name"), 32);
+        title = Cut(Field(json, "title"), 40); info = kind == "refinery" || kind == "rrr"; name = Cut(Field(json, "name"), 32);
         what = Cut(Field(json, "what"), 80); place = Cut(Field(json, "place"), 90);
         if (name == "" && what == "") what = Cut(Field(json, "text"), 120);      // an older page
         start = DateTime.Now; until = start.AddSeconds(Math.Max(3, Math.Min(60, secs <= 0 ? 20 : secs)));
@@ -495,7 +495,7 @@ sealed class GameOverlay : Form
     {
         float s = Math.Max(0.8f, Math.Min(2.5f, b.Height / 1080f)) * BannerScale;
         int w = (int)(680 * s);
-        Color acc = kind == "medical" ? Color.FromArgb(31, 157, 99) : kind == "fight" ? Color.FromArgb(208, 87, 63) : kind == "refinery" ? Color.FromArgb(69, 226, 155) : kind == "mining" ? Color.FromArgb(215, 154, 43) : Color.FromArgb(43, 212, 240);
+        Color acc = kind == "medical" ? Color.FromArgb(31, 157, 99) : kind == "fight" ? Color.FromArgb(208, 87, 63) : kind == "refinery" ? Color.FromArgb(69, 226, 155) : kind == "mining" ? Color.FromArgb(215, 154, 43) : kind == "rrr" ? Color.FromArgb(255, 216, 74) : Color.FromArgb(43, 212, 240);
         using (var fTitle = new Font(Cond(), 13f * s, FontStyle.Bold, GraphicsUnit.Pixel))
         using (var fHint = new Font(Cond(), 11.5f * s, FontStyle.Bold, GraphicsUnit.Pixel))
         using (var fName = new Font(Cond(), 28f * s, FontStyle.Bold, GraphicsUnit.Pixel))
@@ -3755,6 +3755,27 @@ class DashForm : Form
         if (!Solo) foreach (var t in OpenPops()) PopOut(t);
     }
 
+    // CLOSED AND OPENED AGAIN QUICKLY. Closed from the X at 20:57:36 and opened at 20:57:39: the old web engine was still shutting down and
+    // holding its folder, so the new one couldn't open the page's storage and started an empty one. Chromium keeps
+    // <folder>\EBWebView\lockfile open while it runs: wait (up to 20 s) until it can be opened, then start.
+    void EngineLetGo(string userData)
+    {
+        string lf = Path.Combine(userData, "EBWebView", "lockfile");
+        var sw = Stopwatch.StartNew();
+        bool waited = false;
+        while (sw.ElapsedMilliseconds < 20000)
+        {
+            if (!File.Exists(lf)) break;
+            try { using (new FileStream(lf, FileMode.Open, FileAccess.ReadWrite, FileShare.None)) { } break; }
+            catch (IOException) { }
+            catch (UnauthorizedAccessException) { }
+            waited = true;
+            Thread.Sleep(250);
+        }
+        if (waited) Log("the last web engine was still closing: waited " + (sw.ElapsedMilliseconds / 1000.0).ToString("0.0") + " s for it" + (sw.ElapsedMilliseconds >= 20000 ? " - gave up, starting anyway" : ""));
+        if (waited) Thread.Sleep(500);                     // and a moment more for it to be fully gone
+    }
+
     // the web engine, this window's view of it and the page's hooks: at the start, and again
     // after the engine itself has closed (see Rebuild)
     async Task MakeView()
@@ -3764,6 +3785,7 @@ class DashForm : Form
             {
                 string userData = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "SpoonerSystems", cfg.port == 7820 ? "app" : "app-" + cfg.port);
                 var opts = new CoreWebView2EnvironmentOptions("--disable-features=msSmartScreenProtection,msEdgeTranslate --autoplay-policy=no-user-gesture-required");
+                await Task.Run(() => EngineLetGo(userData));
                 env = await CoreWebView2Environment.CreateAsync(null, userData, opts);
             }
             try

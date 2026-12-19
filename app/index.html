@@ -46,6 +46,8 @@
         <div class="viewer-msg" id="viewerMsg"></div>
         <div class="qnav" id="qNav" hidden><div class="qn-top"><span class="qn-st"></span><b class="qn-eta num"></b></div>
           <div class="qn-dest"></div><div class="qn-bar"><i></i></div><div class="qn-row"></div></div>
+        <div class="qnav mcnav" id="mcNav" hidden><div class="qn-top"><span class="qn-st">REMINDER</span><span class="mc-ico" data-icon="rrr"></span></div>
+          <div class="qn-dest">REPAIR · REARM · REFUEL</div><div class="qn-bar"><i></i></div></div>
         <div class="ptitle"><span data-icon="ship"></span>ACTIVE VEHICLE</div>
         <div class="shipchips" data-k="chips"></div>
         <div class="shipfoot">
@@ -119,6 +121,8 @@
             <button class="cbtn" data-press="v_ifcs_vector_decoupling_toggle" data-st="coupled"><span data-icon="ifcs"></span><b>FLIGHT</b><i data-k="c_coupled">—</i></button>
             <button class="cbtn" data-press="v_vtol_toggle" data-st="vtol"><span data-icon="vtol"></span><b>VTOL</b><i data-k="c_vtol">—</i></button>
             <button class="cbtn" data-press="v_flightready" data-st="ready"><span data-icon="power"></span><b>FLIGHT READY</b><i>PRESS</i></button>
+            <button class="cbtn lowfly" data-lowfly><span data-icon="lowfly"></span><b>LOW FLYING</b><i>OFF</i></button>
+            <button class="cbtn mcheck" data-rrr><span data-icon="rrr"></span><b>RRR REMINDER</b><i>OFF</i></button>
           </div></div>
       </div>
       <div class="view" id="mfdView">
@@ -289,9 +293,9 @@
               <small class="see-note">EVERY POP-OUT HAS ITS OWN SEE-THROUGH BUTTON TOO · CLICK-THROUGH SENDS THE MOUSE TO THE GAME: TURN IT OFF HERE, OR FROM THE TRAY ICON</small></div>
           </section>
           <section class="spage" data-spage="over">
-            <div class="scard" id="ovRow" data-find="ON-SCREEN NOTIFICATIONS OVERLAY INVITES BEACONS POP-UPS POPUPS SIZE TEST">
-              <div class="slab"><b>NOTIFICATIONS</b><small>INVITES AND BEACONS POP UP OVER THE GAME</small></div>
-              <div class="scol" id="ovBtns"><div class="seg3"><button data-ovon="1">ON</button><button data-ovon="0">OFF</button></div><div class="seg3"><button data-ovsize="s">SMALL</button><button data-ovsize="m">MEDIUM</button><button data-ovsize="l">LARGE</button></div><div class="seg3"><button data-ovtest="1">SHOW A TEST</button></div></div>
+            <div class="scard" id="ovRow" data-find="ON-SCREEN NOTIFICATIONS OVERLAY INVITES BEACONS POP-UPS POPUPS SIZE TEST RRR REMINDER REPAIR REARM REFUEL">
+              <div class="slab"><b>NOTIFICATIONS</b><small>INVITES, BEACONS AND THE RRR REMINDER POP UP OVER THE GAME</small></div>
+              <div class="scol" id="ovBtns"><div class="seg3"><button data-ovon="1">ON</button><button data-ovon="0">OFF</button></div><div class="seg3"><button data-ovsize="s">SMALL</button><button data-ovsize="m">MEDIUM</button><button data-ovsize="l">LARGE</button></div><div class="seg3"><button data-ovtest="1">SHOW A TEST</button></div><div class="seg3" data-set="rrrScreen"><button data-v="on">SHOW RRR REMINDER</button><button data-v="off">HIDE RRR REMINDER</button></div></div>
               <small class="note" id="ovNoApp"></small></div>
             <div class="scard w3" id="inRow" data-find="STICK INPUTS OVERLAY JOYSTICK HOTAS PEDALS THROTTLE CALIBRATE BACKGROUND">
               <div class="slab"><b>STICK INPUTS</b><small>YOUR STICKS AND PEDALS, DRAWN OVER THE GAME WHERE YOU PLACE THEM</small></div>
