@@ -91,6 +91,8 @@ static class Native
     [DllImport("user32.dll", EntryPoint = "ClipCursor")] public static extern bool ReleaseCursor(IntPtr none);
     [DllImport("user32.dll")] public static extern bool GetClipCursor(out RECT r);
     [DllImport("user32.dll")] public static extern bool GetCursorPos(out POINT p);
+    [StructLayout(LayoutKind.Sequential)] public struct CURSORINFO { public int cbSize, flags; public IntPtr hCursor; public POINT pt; }
+    [DllImport("user32.dll")] public static extern bool GetCursorInfo(ref CURSORINFO ci);
     [DllImport("user32.dll")] public static extern bool TrackMouseEvent(ref TRACKMOUSEEVENT t);
     [DllImport("user32.dll")] public static extern bool GetPointerType(uint id, out uint type);
     [DllImport("user32.dll")] public static extern bool GetPointerTouchInfo(uint id, out POINTER_TOUCH_INFO info);
@@ -2855,7 +2857,7 @@ class DashForm : Form
         keeper.Start();
         lockTimer = new System.Windows.Forms.Timer();
         lockTimer.Interval = 200;
-        lockTimer.Tick += delegate { PinCheck(); Fence(); Home(); if (alpha < 255) KeepAlpha(false); };
+        lockTimer.Tick += delegate { PinCheck(); Fence(); Home(); if (alpha < 255 || ghost || shownAlpha >= 0) KeepAlpha(false); };
         lockTimer.Start();
         Load += async delegate { await Start(); };
     }
@@ -3074,6 +3076,7 @@ class DashForm : Form
         // "browser": it opens sign-in pages in the person's own browser (openurl, 1 Dec)
         bool filled = Windowed && WindowState == FormWindowState.Maximized;
         try { core.PostWebMessageAsString("{\"type\":\"host\",\"mode\":\"" + mode + "\",\"pinned\":" + (cfg.pinned ? "true" : "false") + ",\"filled\":" + (filled ? "true" : "false") + ",\"mirror\":true,\"browser\":true,\"copy\":true,\"overlay\":" + (cfg.overlay ? "true" : "false") + ",\"ovsize\":\"" + cfg.overlaySize + "\",\"inputs\":true,\"scanner\":true,\"rocks\":true,\"scanov\":true,\"scan\":" + ((Solo && owner != null ? owner.cfg.scan : cfg.scan) ? "true" : "false") + (Solo ? "" : "," + ScreensJson()) + "}"); } catch { }
+        TellSee();
     }
 
     // ------------------------------------------------------------ choosing the screen
@@ -3451,24 +3454,65 @@ class DashForm : Form
     }
 
     // never left on: not once the finger is off, and never past 5 seconds of one touch
-    // SEE-THROUGH: Settings > DEV COPY ONLY > WINDOW OPACITY sends { type:'opacity', v: 20-100 } and each window
-    // fades itself, game and all behind it. 100 takes the layered style off again. Never below 20%, so it can be found
-    int alpha = 255;
-    void SeeThrough(string v)
+    // SEE-THROUGH. Each window has its own: the main one from Settings (the page's config), each
+    // pop-out from its own SEE-THROUGH button, kept in popouts.json with its place. The page sends
+    // { type:'see', a: 20-100, hover, ghost }. Never below 20%, so it can be found.
+    //  hover: solid while the mouse is over it, if the mouse is showing (in flight the game hides and holds it)
+    //  ghost: click-through, pop-outs only - the mouse goes to the game. It can't be clicked to turn it off, so the
+    //         main window's Settings and the tray icon can
+    int alpha = 255; bool seeHover = true, ghost, hoverNow; int shownAlpha = -1;
+    int SeePct { get { return (int)Math.Round(alpha * 100.0 / 255); } }
+    void SeeThrough(string v) { ApplySee(v, null, null); }
+    void SeeMsg(string json)
     {
-        int pct; if (!int.TryParse(v, out pct)) return;
-        int a = Math.Max(20, Math.Min(100, pct)) * 255 / 100;
-        if (a == alpha) return;
-        alpha = a; KeepAlpha(true);
+        try
+        {
+            var d = new JavaScriptSerializer().Deserialize<Dictionary<string, object>>(json); object a, h, g;
+            d.TryGetValue("a", out a); d.TryGetValue("hover", out h); d.TryGetValue("ghost", out g);
+            ApplySee(a == null ? "" : a.ToString(), h, g);
+        }
+        catch { }
+    }
+    void ApplySee(string a, object hover, object ghostOn)
+    {
+        int pct; if (int.TryParse(a, out pct)) alpha = Math.Max(20, Math.Min(100, pct)) * 255 / 100;
+        if (hover is bool) seeHover = (bool)hover;
+        if (ghostOn is bool) ghost = Solo && (bool)ghostOn;      // never the main window: nothing would be left to click
+        KeepAlpha(true);
+        if (Solo) { SavePop(); if (owner != null && !owner.IsDisposed) owner.TellPopped(); }
+        TellSee();
+    }
+    void TellSee()
+    {
+        if (core == null) return;
+        try { core.PostWebMessageAsString("{\"type\":\"see\",\"a\":" + SeePct + ",\"hover\":" + (seeHover ? "true" : "false") + ",\"ghost\":" + (ghost ? "true" : "false") + "}"); } catch { }
+    }
+    bool MouseOver()
+    {
+        var ci = new Native.CURSORINFO(); ci.cbSize = Marshal.SizeOf(typeof(Native.CURSORINFO));
+        if (!Native.GetCursorInfo(ref ci) || (ci.flags & 1) == 0) return false;   // hidden: the game has the mouse
+        return Bounds.Contains(ci.pt.X, ci.pt.Y);
     }
     void KeepAlpha(bool set)
     {
         if (!IsHandleCreated) return;
+        hoverNow = alpha < 255 && seeHover && !ghost && MouseOver();
+        int eff = hoverNow ? 255 : alpha;
         long ex = (long)Native.GetWindowLongPtr(Handle, -20);
-        bool layered = (ex & 0x80000) != 0;
-        if (alpha >= 255) { if (layered) Native.SetWindowLongPtr(Handle, -20, (IntPtr)(ex & ~0x80000L)); return; }
-        if (!layered) { Native.SetWindowLongPtr(Handle, -20, (IntPtr)(ex | 0x80000L)); set = true; }   // a style change elsewhere took it off
-        if (set) Native.SetLayeredWindowAttributes(Handle, 0, (byte)alpha, 2);                       // LWA_ALPHA
+        if (eff >= 255 && !ghost)
+        {
+            if ((ex & 0x80020L) != 0) Native.SetWindowLongPtr(Handle, -20, (IntPtr)(ex & ~0x80020L));   // WS_EX_LAYERED | WS_EX_TRANSPARENT off
+            shownAlpha = -1; return;
+        }
+        long want = ex | 0x80000L; want = ghost ? want | 0x20L : want & ~0x20L;
+        if (want != ex) { Native.SetWindowLongPtr(Handle, -20, (IntPtr)want); set = true; }   // a style change elsewhere took it off
+        if (set || eff != shownAlpha) { Native.SetLayeredWindowAttributes(Handle, 0, (byte)eff, 2); shownAlpha = eff; }   // LWA_ALPHA
+    }
+    // the tray's way back from click-through
+    void AllClickable()
+    {
+        foreach (var f in new List<DashForm>(pops.Values)) if (!f.IsDisposed && f.ghost) f.ApplySee("", null, false);
+        Log("every pop-out clickable again (tray)");
     }
 
     void PinCheck()
@@ -3808,6 +3852,13 @@ class DashForm : Form
             }
             else if (msg.Contains("\"type\":\"debug\"")) Log("page: " + msg);
             else if (msg.Contains("\"type\":\"opacity\"")) { string m8 = msg; BeginInvoke((Action)delegate { SeeThrough(GameOverlay.Field(m8, "v")); }); }
+            else if (msg.Contains("\"type\":\"see\"")) { string m9 = msg; BeginInvoke((Action)delegate { SeeMsg(m9); }); }
+            else if (msg.Contains("\"type\":\"popsee\"") && !Solo)
+            {
+                // Settings in the main window, for one of its pop-outs (the only way back from click-through but the tray)
+                string m10 = msg;
+                BeginInvoke((Action)delegate { DashForm f; string id = GameOverlay.Field(m10, "id"); if (pops.TryGetValue(id, out f) && !f.IsDisposed) f.SeeMsg(m10); });
+            }
             else if (msg.Contains("\"type\":\"overlay-set\""))
             {
                 string m5 = msg;
@@ -4234,6 +4285,14 @@ class DashForm : Form
             reset.Click += delegate { cfg.winW = 0; placed = false; PlaceWindow(); Remember(); };
             menu.Items.Add(reset);
         }
+        bool anyGhost = false;
+        foreach (var f in pops.Values) if (!f.IsDisposed && f.ghost) anyGhost = true;
+        if (anyGhost)
+        {
+            var clk = new ToolStripMenuItem("Make the click-through pop-outs clickable again");
+            clk.Click += delegate { AllClickable(); };
+            menu.Items.Add(clk);
+        }
         // one Screen menu (7 Dec): the same choices as Settings > SCREEN, numbered as on its map
         var scr = new ToolStripMenuItem("Screen");
         var auto = new ToolStripMenuItem("Automatic (the Edge-sized screen, or a 32:9 one)");
@@ -4471,7 +4530,15 @@ class DashForm : Form
         if (core == null) return;
         var open = new List<string>();
         foreach (var kv in pops) if (!kv.Value.IsDisposed) open.Add(kv.Key);
-        try { core.PostWebMessageAsString("{\"type\":\"popped\",\"tabs\":" + new JavaScriptSerializer().Serialize(open) + "}"); } catch { }
+        var wins = new List<Dictionary<string, object>>();
+        foreach (var kv in pops)
+        {
+            if (kv.Value.IsDisposed) continue;
+            string nm = kv.Value.Text; int dash = nm.IndexOf(" - "); if (dash >= 0) nm = nm.Substring(dash + 3);
+            wins.Add(new Dictionary<string, object> { { "id", kv.Key }, { "name", nm }, { "a", kv.Value.SeePct }, { "hover", kv.Value.seeHover }, { "ghost", kv.Value.ghost } });
+        }
+        var js = new JavaScriptSerializer();
+        try { core.PostWebMessageAsString("{\"type\":\"popped\",\"tabs\":" + js.Serialize(open) + ",\"wins\":" + js.Serialize(wins) + "}"); } catch { }
     }
 
     void CloseSolo() { closingSolo = true; Close(); }
@@ -4492,7 +4559,11 @@ class DashForm : Form
             natW = w * dpr; natH = h * dpr;
             object o;
             if (d.TryGetValue("name", out o) && o != null && o.ToString().Length > 0 && o.ToString().Length <= 40)
+            {
+                string was = Text;
                 Text = cfg.name + " - " + System.Globalization.CultureInfo.InvariantCulture.TextInfo.ToTitleCase(o.ToString().ToLowerInvariant());
+                if (Text != was && owner != null && !owner.IsDisposed) owner.TellPopped();   // Settings' list of pop-outs names it
+            }
             if (WindowState != FormWindowState.Normal) WindowState = FormWindowState.Normal;
             double k = oldW > 0 && saved ? Width / oldW : saved ? Width / natW : 1;          // the scale it was at
             k = Clamp(k, PANEL_MIN, PANEL_MAX);
@@ -4536,6 +4607,9 @@ class DashForm : Form
         cfg.winX = e.TryGetValue("x", out o) && o is int ? (int)o : 0; cfg.winY = e.TryGetValue("y", out o) && o is int ? (int)o : 0;
         cfg.winW = e.TryGetValue("w", out o) && o is int ? (int)o : 0; cfg.winH = e.TryGetValue("h", out o) && o is int ? (int)o : 0;
         cfg.pinned = !(e.TryGetValue("pinned", out o) && o is bool) || (bool)o;           // kept on top unless unpinned
+        if (e.TryGetValue("see", out o) && o is int) alpha = Math.Max(20, Math.Min(100, (int)o)) * 255 / 100;
+        if (e.TryGetValue("hover", out o) && o is bool) seeHover = (bool)o;
+        if (e.TryGetValue("ghost", out o) && o is bool) ghost = (bool)o;
         object o2;
         if (IsPanelWin(solo) && e.TryGetValue("nw", out o) && o is int && e.TryGetValue("nh", out o2) && o2 is int) { natW = (int)o; natH = (int)o2; }
     }
@@ -4543,6 +4617,7 @@ class DashForm : Form
     {
         var all = ReadPops(); var e = PopEntry(all, solo);
         e["x"] = cfg.winX; e["y"] = cfg.winY; e["w"] = cfg.winW; e["h"] = cfg.winH; e["pinned"] = cfg.pinned;
+        e["see"] = SeePct; e["hover"] = seeHover; e["ghost"] = ghost;
         if (IsPanelWin(solo) && natW > 0) { e["nw"] = (int)Math.Round(natW); e["nh"] = (int)Math.Round(natH); }
         WritePops(all);
     }

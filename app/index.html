@@ -33,6 +33,7 @@
     <div class="spacer"></div>
     <div id="updBox" class="updbox"></div>
     <div id="src" class="badge demo"><span class="dot"></span><span class="t">DEMO</span><small class="s"></small></div>
+    <button id="seeBtn" class="iconbtn" title="See-through"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor" stroke="none"/></svg></button>
     <button id="pinBtn" class="iconbtn" title="Keep on top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6l-1 6 4 4H6l4-4z"/><path d="M12 13v8"/></svg></button>
     <button id="lockBtn" class="lock"><span class="ico"></span><span class="t"><span class="lg">COCKPIT </span>LOCK</span><span class="hold"></span></button>
     <button id="gearBtn" class="iconbtn" data-icon="wrench"></button>
@@ -279,6 +280,13 @@
               <div class="shd"><div class="slab"><b>PANELS</b><small>TURN ONE OFF AND THE REST OF THE PAGE GROWS INTO ITS SPACE. TO MOVE THINGS ROUND, HOLD A TAB, A TILE OR A PANEL'S TITLE FOR HALF A SECOND, THEN DRAG IT ONTO A LIT BOX: THEY SWAP</small></div>
                 <div class="seg3"><button data-layout="reset" class="amb" title="Put every tab, tile and panel you dragged back where it started">PUT MOVED THINGS BACK</button></div></div>
               <div class="pnlset" id="panelPick"></div></div>
+            <div class="scard wall" id="seeRow" style="display:none" data-find="SEE-THROUGH SEE THROUGH WINDOW OPACITY TRANSPARENCY TRANSPARENT FADE OVER THE GAME POP-OUT POP OUT CLICK-THROUGH CLICK THROUGH GHOST">
+              <div class="slab"><b>SEE-THROUGH WINDOWS</b><small>SEE THE GAME THROUGH A WINDOW DRAGGED OVER IT · STAR CITIZEN MUST BE BORDERLESS OR WINDOWED</small></div>
+              <div class="see-rows">
+                <div class="see-r"><span class="see-n">THIS WINDOW</span><input id="opacityIn" type="range" min="20" max="100" step="5" value="100" aria-label="Opacity of this window"><b id="opacityVal" class="see-v">100%</b><span class="see-b"><button data-see-main="hover">SOLID UNDER THE MOUSE</button></span></div>
+                <div id="seeList"></div>
+              </div>
+              <small class="see-note">EVERY POP-OUT HAS ITS OWN SEE-THROUGH BUTTON TOO · CLICK-THROUGH SENDS THE MOUSE TO THE GAME: TURN IT OFF HERE, OR FROM THE TRAY ICON</small></div>
           </section>
           <section class="spage" data-spage="over">
             <div class="scard" id="ovRow" data-find="ON-SCREEN NOTIFICATIONS OVERLAY INVITES BEACONS POP-UPS POPUPS SIZE TEST">
@@ -291,9 +299,9 @@
             <div class="scard w3" id="sovRow" data-find="MINING SCAN AUTO-READ ALERT OVERLAY ROCK ORE SIZE POSITION PLACE BACKGROUND">
               <div class="slab"><b>MINING SCAN</b><small>WHAT AUTO-READ SAYS A ROCK IS, DRAWN OVER THE GAME WHERE YOU PLACE IT · AUTO-READ WORKS WHILE MINING IS OPEN</small></div>
               <div class="inset" id="sovSet" style="display:none"></div><small class="note" id="sovNoApp"></small></div>
-            <div class="scard w3" id="voRow" data-find="VOICE ALERTS SPEECH SPEAK SAY MISSILE LOCK FLARE INCOMING PULL UP SHIELDS HULL MALE FEMALE VOLUME TEST">
-              <div class="slab"><b>VOICE ALERTS</b><small>SAYS MISSILE LOCK, FLARE FLARE, PULL UP AND MORE · WINDOWS' OWN VOICES, NOTHING LEAVES YOUR PC</small></div>
-              <div class="srow wide"><span>VOICE<small>OFF, OR WHO SAYS IT</small></span><div class="seg3" data-set="voice"><button data-v="off">OFF</button><button data-v="female">FEMALE</button><button data-v="male">MALE</button></div></div>
+            <div class="scard w3" id="voRow" data-find="VOICE ALERTS SPEECH SPEAK SAY MISSILE LOCK FLARE INCOMING PULL UP SHIELDS HULL MALE FEMALE VOLUME TEST SERIOUS MILITARY RELAXED FUN">
+              <div class="slab"><b>VOICE ALERTS</b><small>SAYS MISSILE LOCK, FLARE FLARE, PULL UP AND MORE · RECORDED VOICES, NOTHING LEAVES YOUR PC</small></div>
+              <div class="srow wide"><span>VOICE<small>TAP ONE TO HEAR IT AND USE IT</small></span><div class="vo-pick" id="voPick"></div></div>
               <div class="srow wide"><span>HOW OFTEN<small>WHILE IT'S STILL HAPPENING</small></span><div class="seg3" data-set="voicePace"><button data-v="calm">CALM</button><button data-v="normal">NORMAL</button><button data-v="urgent">URGENT</button></div></div>
               <div class="srow wide"><span>EACH TIME AFTER<small>STILL LOCKED: SAY IT LESS, THE SAME OR MORE</small></span><div class="seg3" data-set="voiceRepeat"><button data-v="once">ONCE ONLY</button><button data-v="less">LESS OFTEN</button><button data-v="steady">STEADY</button><button data-v="more">MORE OFTEN</button></div></div>
               <div class="srow wide"><span>VOLUME</span><label class="in-bg"><b id="voVolVal">80%</b><input id="voVol" type="range" min="10" max="100" step="5" value="80" aria-label="Voice alert volume"></label></div>
@@ -360,9 +368,6 @@
               </details></div>
           </section>
           <section class="spage devonly" data-spage="dev">
-            <div class="scard wall" data-find="WINDOW OPACITY TRANSPARENCY TRANSPARENT SEE THROUGH OVER THE GAME">
-              <div class="slab"><b>WINDOW OPACITY</b><small>SEE THE GAME THROUGH THE DASH WINDOW · EVERY WINDOW</small></div>
-              <label class="in-bg"><span>OPACITY <b id="opacityVal">100%</b></span><input id="opacityIn" type="range" min="20" max="100" step="5" value="100" aria-label="Opacity of the whole app"></label></div>
             <div class="scard wall" data-find="DEMO SHIP HANGAR EVERY SHIP MODEL">
               <div class="slab"><b>DEMO SHIP</b><small>THE SHIP THE DEMO FLIES</small></div>
               <div class="seg3"><button data-hangar="1">OPEN THE HANGAR · SEE EVERY MODEL BIG</button></div>
