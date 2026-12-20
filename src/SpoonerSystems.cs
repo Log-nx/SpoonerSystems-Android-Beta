@@ -4823,6 +4823,8 @@ class DashForm : Form
             string h = u.Host.ToLowerInvariant();
             // discord.com too (6 Dec): 0.1.47 dropped Discord sign-in links, so the party server sends them by way of itself
             if (u.Scheme == "https" && (h == "id.twitch.tv" || h == "discord.com" || h == "party.citizenspooner.com")) return u.AbsoluteUri;
+            // Settings > GENERAL's SUPPORT AND UPDATES: exactly these two, nothing else on those sites
+            if (u.AbsoluteUri == "https://discord.gg/SpoonerCrew" || u.AbsoluteUri == "https://www.twitch.tv/citizenspooner" || u.AbsoluteUri == "https://streamelements.com/citizenspooner/tip") return u.AbsoluteUri;
             if (u.Scheme == "http" && (h == "127.0.0.1" || h == "localhost")) return u.AbsoluteUri;   // a test party server
         }
         catch { }
@@ -4830,7 +4832,7 @@ class DashForm : Form
     }
     void OpenInBrowser(string url)
     {
-        try { Process.Start(new ProcessStartInfo(url) { UseShellExecute = true }); Log("sign-in page opened in the browser"); }
+        try { Process.Start(new ProcessStartInfo(url) { UseShellExecute = true }); Log("page opened in the browser: " + new Uri(url).Host); }
         catch (Exception e) { Log("could not open the browser: " + e.Message); }
     }
     void Gone()
