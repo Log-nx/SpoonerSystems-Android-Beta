@@ -105,14 +105,21 @@ It only sends something in these cases:
   shields, flight mode, speed, place, star system and game server go to the
   party server (party.citizenspooner.com) for the others in that party, with
   whether you're away, and any quick message you pick (only which one: there
-  is no typing).
+  is no typing). Your ship, health, place and server are passed on live and
+  never saved, and are gone from the party server as soon as you leave or close
+  the app (about 2 minutes if your connection drops). While the party exists,
+  the party server saves its code and who is in it (player names, squads and the
+  app's own random ID), so a restart doesn't end the party.
 - Friends (SOCIAL > FRIENDS): while the app is open and you have a friend, are
   in a party or have opened + ADD A FRIEND, the party server knows you are
   online, so your friends can see it and invite you, and someone with your
-  friend code can send you a friend request (you choose whether to accept). It holds your name and a friend code made from the
-  app's own random ID. APPEAR OFFLINE hides you. Your friends list stays on
-  your PC. A friend request to someone who is offline waits on the party
-  server for up to 2 days.
+  friend code can send you a friend request (you choose whether to accept). It
+  saves your player name and a friend code made from the app's own random ID,
+  until 30 days after you last connected. APPEAR OFFLINE hides you. Your friends
+  list is saved on your PC, not on the party server (unless you sign in, below):
+  the party server only uses it while you're connected, to work out who may see
+  whom. Friend requests, and answers to them, wait on the party server for up to
+  2 days.
 - Signing in (optional, Settings > ACCOUNT): if you sign in with Twitch or
   Discord, the party server keeps that site's user number and display name,
   your friend code and your friends list (friend codes and names), so the
@@ -151,14 +158,25 @@ It only sends something in these cases:
 - Reports: only when you press SEND REPORT or SEND GAME CRASH (or say yes
   after a crash), the app's logs and settings, or the game's crash files, go
   to the developer (a private place only the developer can see), with your
-  Windows username taken out, plus your player name and anything you typed.
+  Windows username taken out, plus your player name, anything you typed and any
+  pictures you add. REPORT MINING SCANNER ISSUE also takes a picture of your
+  game screen, and shows it to you before anything is sent.
+- Reading your screen (MINING > AUTO-READ, off until you switch it on): this
+  sends nothing. The app looks at the screen for mining scan and refinery
+  details, with Windows' own text reader, on your PC. It only looks while Star
+  Citizen is in front, and either MINING is open and you're seated in a ship or
+  vehicle, or you're on foot at a station with a refinery. If the game sends no
+  telemetry, the app can't tell where you are, so it looks whenever MINING is
+  open and the game is in front. The pictures are never saved or sent.
 - Updates: the app asks GitHub whether there's a new version, and downloads
   it from GitHub when you press INSTALL.
 - The dash loads its 3D library from a public code host (jsDelivr).
-Apart from what is listed above (signed-in accounts, waiting friend
-requests, looking-for-group groups, orgs, blocks and the counts), the party
-server keeps nothing on disk: parties and online status exist only while
-people are connected. Game logs can hold other players' names; if you
+Apart from what is listed above (player names and friend codes, signed-in
+accounts, waiting friend requests, who is in a party, looking-for-group groups,
+orgs, blocks and the counts), the party server saves nothing. It backs up what
+it saves at every restart and once a day, and keeps the newest 40 backups, so
+something deleted can stay in those for a while. The developer runs the party
+server, on a hosting company's computers (Railway). Game logs can hold other players' names; if you
 share screenshots or files from Spooner Systems, what's in them is yours to
 look after.
 

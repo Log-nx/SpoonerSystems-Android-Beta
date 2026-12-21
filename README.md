@@ -10,7 +10,7 @@ flight data, contracts and your own vitals on a second screen or in a floating
 window, so you can hide the in-game HUD and still see everything. Tap its
 buttons to press your own keybinds in the game.
 
-**Beta 0.1.73 - for invited testers. Please don't share the files or the link.**
+**Beta 0.1.74 - for invited testers. Please don't share the files or the link.**
 
 Unofficial and fan-made: not affiliated with, endorsed or supported by Cloud
 Imperium or Corsair (please don't ask CIG support about it). Star Citizen(R),
@@ -38,7 +38,7 @@ Nothing else to install.
 ## Install
 
 1. On this page, open **Releases** (right-hand side), and under the newest
-   release click **Source code (zip)** (about 650 MB, mostly ship models).
+   release click **Source code (zip)** (about 920 MB, mostly ship models).
 2. Unzip it somewhere you can write to, for example `Documents\Spooner Systems`.
    Not inside `Program Files`.
 3. Open the unzipped folder and double-click **Start Spooner Systems**.
@@ -138,6 +138,9 @@ out of focus.
   come from the game's own files, so you don't need a language file. Tap a
   blueprint's name to open it in **BLUEPRINTS**. A few
   contracts don't say which kind they are, and those show no rewards.
+  If one stays after you've abandoned it (the game doesn't always say a broken
+  contract is over), open it and tap **REMOVE** twice. That only takes it off
+  this list, not out of the game, and **PUT BACK** under the list undoes it.
 - **KEYBINDS tab**: every action in the game, with your binds beside the
   game's defaults.
   - Search by name or key, or press **PRESS TO FIND** and press a key, mouse
@@ -341,9 +344,10 @@ it and restarts. Your settings are kept.
   version, so we know how many people use it; **COUNT ME** (Settings > HELP AND UPDATES) turns that
   off. And while you're in a party on the SOCIAL tab, your player name, ship, hull,
   shields, flight mode, speed and the place you're in are sent to the party
-  server (party.citizenspooner.com) for the others in that party. Nothing is
-  kept: a party exists only while people are in it. Leave the party (or close
-  the app) and sending stops.
+  server (party.citizenspooner.com) for the others in that party. Your ship and
+  place are passed on live and never saved: leave the party (or close the app)
+  and they're gone. The server saves only who is in the party, so a restart
+  doesn't end it.
 - **Friends** (SOCIAL > FRIENDS, or the **FRIENDS** and **+** buttons at the
   bottom right of every other tab): in a party, tap someone's name and choose
   ADD FRIEND; once they accept, you see when each other is online and can
@@ -356,7 +360,8 @@ it and restarts. Your settings are kept.
   as a Twitch or Discord mark.
   While the app is open and you have a friend (or are in a party), it stays
   connected to the party server so friends can see you're online and invite
-  you; nothing is kept there. **APPEAR OFFLINE** in the FRIENDS panel hides
+  you. The server saves your player name and friend code, until 30 days after
+  you last connected. **APPEAR OFFLINE** in the FRIENDS panel hides
   you, **FRIEND REQUESTS** switches requests off, and an invite always asks JOIN
   or NO first (it goes after 20 seconds). A friend who's in a party shows
   **JOIN** (an open party: you go straight in) or **REQUEST** (a private party:
