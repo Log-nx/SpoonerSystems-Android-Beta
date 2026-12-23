@@ -822,4 +822,36 @@ NOTHING SAVED YET|尚未儲存
 GAME RUNNING|遊戲執行中
 GAME CLOSED|遊戲已關閉
 NO GAME FOLDER FOUND|找不到遊戲資料夾
-`,FIRST={terms:"開始之前",screen:"螢幕",sign:"登入",alerts:"通知",lang:"語言",langAuto:"已依你的 Windows 語言選擇。可隨時在 設定 > 一般 變更。",langNote:"可隨時在 設定 > 一般 變更。",screenTitle:"要顯示在哪裡？",screenSub:"這是你在 Windows 中的螢幕排列。選一個螢幕，再選擇顯示方式。",yourScreens:"你的螢幕",identify:"識別 · 顯示各螢幕編號",suggestNote:"建議順序：2560 × 720 的 32:9 螢幕（Xeneon Edge），其次是非主螢幕的 32:9 螢幕。沒有 32:9 螢幕時，則使用浮動視窗。",howOn:"在螢幕 {n} 上的顯示方式",fill:"填滿螢幕",fillSub:"完整儀表板，填滿整個畫面。最適合放在遊戲旁的 32:9 觸控螢幕。COCKPIT LOCK 可防止滑鼠移入。",float:"浮動視窗",floatSub:"可移動、調整大小，也能釘選在遊戲上層的視窗。最適合只有一個螢幕，或該螢幕還有其他用途時使用。",mainWarn:"這是你的主螢幕。填滿會蓋住遊戲：請選擇浮動視窗或其他螢幕。",orientTitle:"水平或垂直",wide:"水平",upright:"垂直",orientNote:"垂直會讓 App 視窗變成直式：可放在大螢幕側邊，或填滿直立擺放的螢幕。可隨時在 設定 > 一般 變更。",signTitle:"登入以使用社交功能",signSub:"其他功能不登入也能用：步行、飛行、地面、MFD 與按鍵綁定。",friends:"好友",friendsSub:"查看誰在線上、人在哪裡，並新增好友。換到另一台電腦，好友名單也會跟著你。",party:"隊伍",partySub:"隊友的生命值、飛船與護盾。",lfg:"尋找隊伍",lfgSub:"尋找隊友，或發布自己的隊伍。",orgs:"組織",orgsSub:"在 ORG 分頁加入或建立組織。",signNote:"其他人會看到從遊戲讀取的 Star Citizen 名稱；Twitch 或 Discord 只會顯示為小圖示。登入會在瀏覽器中進行，因此 App 絕不會看到你的密碼。隊伍伺服器只保存你的 Twitch 或 Discord 使用者編號與名稱、好友代碼和好友名單。",signWith:"登入方式",linkNote:"之後兩個都登入，就會互相連結：共用一份好友名單、一個組織。",skip:"不登入直接使用",skipNote:"好友資料將只留在這台電腦。之後可在 設定 > 社交與帳號 登入，或關閉社交功能。",signedIn:"已登入 ✓",finishBrowser:"請在瀏覽器完成登入",opensBrowser:"將開啟瀏覽器",loading:"載入中…",alertsTitle:"在遊戲上層顯示通知",alertsSub:"邀請、好友申請與求救信標會在遊戲畫面上方跳出，提醒你到這裡回應。",overGame:"遊戲上層",on:"開",off:"關",size:"大小",small:"小",medium:"中",large:"大",test:"測試 · 立即在遊戲中顯示通知",alertsNote:"通知無法點擊，也絕不會搶走滑鼠或鍵盤。遊戲必須使用 Borderless 模式。可隨時在 設定 > 遊戲上層 變更。",looks:"顯示效果",sample:"<b>KESTREL</b> 邀請你加入隊伍 · 請在 Spooner 螢幕上回應",offNote:"遊戲上層不顯示任何內容。邀請仍會顯示在 App 中。",accept:"我同意",acceptNext:"我同意 · 下一步",showHere:"在此顯示",finish:"完成",next:"下一步",back:"上一步",stepOf:"步驟 {i} / {n}",changeScreen:"· 可隨時在 設定 > 一般 或從系統匣圖示變更",suggested:"建議",main:"主螢幕",scrTitle:"螢幕 {n}：{w} x {h}",scrMain:"，你的主螢幕",toastSwitch:"切換中 - App 將在你選擇的螢幕上重新啟動",toastWaitSign:"完成登入後，App 就會切換",toastTest:"主螢幕上方正在顯示測試通知",termsBody:["Spooner Systems 是非官方的玩家自製軟體：與 Cloud Imperium 或 Corsair 沒有任何關係，也未獲其認可或支援，因此請勿向 CIG 客服詢問本軟體的問題。Star Citizen、其飛船（包括模型）、名稱及所有其他遊戲內容均屬 Cloud Imperium 所有。","本軟體免費、絕不販售、按現狀提供，且為測試版：使用風險由你自行承擔，遵守 Star Citizen 本身的條款也是你的責任。只有在你按下相關按鈕時，它才會變更遊戲設定與按鍵綁定；只有在 Star Citizen 位於最前方且你點了按鈕時，它才會按下綁定的按鍵。遊戲改版可能使部分功能失效。它只會為了隊伍、好友、尋找隊伍、組織、你選擇傳送的回報以及檢查更新而傳送資料。","完整條款，以及究竟有哪些資料會離開你的電腦，都寫在 App 資料夾的 LICENSE 檔案中。該檔案為英文，並以英文條款為準。本說明會保留在 設定 > 說明與更新 > 關於。"]};
+# another device (23 Dec)
+USE ON ANOTHER DEVICE|在其他裝置上使用
+A TABLET, PHONE OR SECOND PC ON YOUR WI-FI|同一 WI-FI 下的平板、手機或第二台電腦
+DEVICES|裝置
+SHOW A CODE|顯示代碼
+SCAN IT, OR OPEN|掃描，或開啟
+AND TYPE|並輸入
+ONE DEVICE|僅限一台裝置
+RUNS OUT IN {#} MIN|{} 分鐘後失效
+DON'T SHOW IT ON STREAM|不要在直播中顯示
+NONE YET|尚無
+ALLOW CONTROLS|允許控制
+CONTROLS ALLOWED|已允許控制
+LAST SEEN|上次連線
+JUST NOW|剛剛
+{#} MIN AGO|{} 分鐘前
+{#} H AGO|{} 小時前
+{#} DAYS AGO|{} 天前
+A DEVICE CAN ONLY LOOK UNTIL YOU PRESS ALLOW CONTROLS.|在你按下「允許控制」之前，裝置只能檢視。
+USE IT ONLY ON YOUR OWN HOME NETWORK: THE LINK ISN'T ENCRYPTED.|只在自己的家用網路中使用：連線未加密。
+IF WINDOWS ASKS ABOUT THE FIREWALL, PRESS ALLOW.|如果 WINDOWS 詢問防火牆，請按「允許」。
+THE SERVICE IS NOT RUNNING (OR IS AN OLDER VERSION)|服務未執行（或版本較舊）
+THIS PC ISN'T ON A HOME NETWORK RIGHT NOW|這台電腦目前不在家用網路中
+COULDN'T SWITCH IT ON|無法開啟
+PORT {#} IS IN USE BY ANOTHER PROGRAM|連接埠 {} 正被其他程式使用
+CHOOSE THEM ON YOUR PC|請在電腦上選擇
+ON YOUR PC|在電腦上
+NOT SWITCHED: {}|未切換：{}
+NOT SAVED: {}|未儲存：{}
+YOUR PC DIDN'T ANSWER|電腦沒有回應
+CONTROLS ARE OFF FOR THIS DEVICE - ALLOW THEM IN SETTINGS ON YOUR PC|此裝置的控制已關閉 - 請在電腦的設定中允許
+TOO QUICK - ONE AT A TIME|太快了 - 一次一個
+`,FIRST={terms:"開始之前",screen:"螢幕",sign:"登入",alerts:"通知",lang:"語言",langAuto:"已依你的 Windows 語言選擇。可隨時在 設定 > 一般 變更。",langNote:"可隨時在 設定 > 一般 變更。",screenTitle:"要顯示在哪裡？",screenSub:"這是你在 Windows 中的螢幕排列。選一個螢幕，再選擇顯示方式。",yourScreens:"你的螢幕",identify:"識別 · 顯示各螢幕編號",suggestNote:"建議順序：2560 × 720 的 32:9 螢幕（Xeneon Edge），其次是非主螢幕的 32:9 螢幕。沒有 32:9 螢幕時，則使用浮動視窗。",howOn:"在螢幕 {n} 上的顯示方式",fill:"填滿螢幕",fillSub:"完整儀表板，填滿整個畫面。最適合放在遊戲旁的 32:9 觸控螢幕。COCKPIT LOCK 可防止滑鼠移入。",float:"浮動視窗",floatSub:"可移動、調整大小，也能釘選在遊戲上層的視窗。最適合只有一個螢幕，或該螢幕還有其他用途時使用。",mainWarn:"這是你的主螢幕。填滿會蓋住遊戲：請選擇浮動視窗或其他螢幕。",orientTitle:"水平或垂直",wide:"水平",upright:"垂直",orientNote:"垂直會讓 App 視窗變成直式：可放在大螢幕側邊，或填滿直立擺放的螢幕。可隨時在 設定 > 一般 變更。",signTitle:"登入以使用社交功能",signSub:"其他功能不登入也能用：步行、飛行、地面、MFD 與按鍵綁定。",friends:"好友",friendsSub:"查看誰在線上、人在哪裡，並新增好友。換到另一台電腦，好友名單也會跟著你。",party:"隊伍",partySub:"隊友的生命值、飛船與護盾。",lfg:"尋找隊伍",lfgSub:"尋找隊友，或發布自己的隊伍。",orgs:"組織",orgsSub:"在 ORG 分頁加入或建立組織。",signNote:"其他人會看到從遊戲讀取的 Star Citizen 名稱；Twitch 或 Discord 只會顯示為小圖示。登入會在瀏覽器中進行，因此 App 絕不會看到你的密碼。隊伍伺服器只保存你的 Twitch 或 Discord 使用者編號與名稱、好友代碼和好友名單。",signWith:"登入方式",linkNote:"之後兩個都登入，就會互相連結：共用一份好友名單、一個組織。",skip:"不登入直接使用",skipNote:"好友資料將只留在這台電腦。之後可在 設定 > 社交與帳號 登入，或關閉社交功能。",signedIn:"已登入 ✓",finishBrowser:"請在瀏覽器完成登入",opensBrowser:"將開啟瀏覽器",loading:"載入中…",alertsTitle:"在遊戲上層顯示通知",alertsSub:"邀請、好友申請與求救信標會在遊戲畫面上方跳出，提醒你到這裡回應。",overGame:"遊戲上層",on:"開",off:"關",size:"大小",small:"小",medium:"中",large:"大",test:"測試 · 立即在遊戲中顯示通知",alertsNote:"通知無法點擊，也絕不會搶走滑鼠或鍵盤。遊戲必須使用 Borderless 模式。可隨時在 設定 > 遊戲上層 變更。",looks:"顯示效果",sample:"<b>KESTREL</b> 邀請你加入隊伍 · 請在 Spooner 螢幕上回應",offNote:"遊戲上層不顯示任何內容。邀請仍會顯示在 App 中。",accept:"我同意",acceptNext:"我同意 · 下一步",showHere:"在此顯示",finish:"完成",next:"下一步",back:"上一步",stepOf:"步驟 {i} / {n}",changeScreen:"· 可隨時在 設定 > 一般 或從系統匣圖示變更",suggested:"建議",main:"主螢幕",scrTitle:"螢幕 {n}：{w} x {h}",scrMain:"，你的主螢幕",toastSwitch:"切換中 - App 將在你選擇的螢幕上重新啟動",toastWaitSign:"完成登入後，App 就會切換",toastTest:"主螢幕上方正在顯示測試通知",termsBody:["Spooner Systems 是非官方的玩家自製軟體：與 Cloud Imperium 或 Corsair 沒有任何關係，也未獲其認可或支援，因此請勿向 CIG 客服詢問本軟體的問題。Star Citizen、其飛船（包括模型）、名稱及所有其他遊戲內容均屬 Cloud Imperium 所有。","本軟體免費、絕不販售、按現狀提供，且為測試版：使用風險由你自行承擔，遵守 Star Citizen 本身的條款也是你的責任。只有在你按下相關按鈕時，它才會變更遊戲設定與按鍵綁定；只有在 Star Citizen 位於最前方且你點了按鈕時，它才會按下綁定的按鍵。遊戲改版可能使部分功能失效。它只會為了隊伍、好友、尋找隊伍、組織、你選擇傳送的回報以及檢查更新而傳送資料。如果你開啟「在其他裝置上使用」，你在自己網路中加入的裝置也能顯示儀表板，並在你允許後按下其中的按鈕。","完整條款，以及究竟有哪些資料會離開你的電腦，都寫在 App 資料夾的 LICENSE 檔案中。該檔案為英文，並以英文條款為準。本說明會保留在 設定 > 說明與更新 > 關於。"]};

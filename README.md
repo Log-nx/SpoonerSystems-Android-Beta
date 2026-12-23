@@ -10,7 +10,7 @@ flight data, contracts and your own vitals on a second screen or in a floating
 window, so you can hide the in-game HUD and still see everything. Tap its
 buttons to press your own keybinds in the game.
 
-**Beta 0.1.80 - for invited testers. Please don't share the files or the link.**
+**Beta 0.1.81 - for invited testers. Please don't share the files or the link.**
 
 Unofficial and fan-made: not affiliated with, endorsed or supported by Cloud
 Imperium or Corsair (please don't ask CIG support about it). Star Citizen(R),
@@ -108,6 +108,34 @@ Until the game is sending data, the dash runs a demo so you can look around.
 
 It never takes the keyboard from the game: clicking it doesn't pull the game
 out of focus.
+
+## On a tablet, phone or second PC
+
+The dash can also open in the browser of another device on the same home network
+(Wi-Fi or cable). It's off until you switch it on.
+
+1. On your PC: **Settings > GENERAL > USE ON ANOTHER DEVICE > ON**. If Windows asks
+   about the firewall, press **Allow** (private networks).
+2. Scan the QR code with the device's camera, or open the address shown and type
+   the code. Each code adds one device and runs out after 5 minutes. The device stays
+   added until you remove it, so save the page or add it to its home screen.
+3. To press the ship's buttons from it, open **DEVICES** on the PC and press **ALLOW
+   CONTROLS** next to that device. Until then it can only look.
+
+Good to know:
+- Spooner Systems has to be running on your PC, and the presses go to the game there:
+  Star Citizen must be the window in front for the ones that press a key.
+- It shows ON FOOT, FLIGHT, GROUND, MFD, MINING and BLUEPRINTS. SOCIAL, ORG, KEYBINDS and
+  Settings stay on the PC. With controls allowed, the ship and emote wheels,
+  the alert switches and your BLUEPRINTS list work from the device too. What you type in
+  MINING (refinery orders, targets) is kept on the device you typed it on.
+- Touch, or a mouse on a PC. Upright or sideways. On an older phone or tablet, tick **No 3D
+  ship or pilot** when you type the code.
+- Up to 8 devices. **REMOVE** shuts one out at once, and **OFF** shuts them all out.
+- Use it only on your own home network: the link isn't encrypted. It doesn't work away from
+  home, and addresses out on the internet are refused. Don't open your router's ports for it.
+- **It doesn't open?** Check both are on the same network (not a guest Wi-Fi), and that your
+  firewall lets Spooner Systems through on private networks.
 
 ## Using it
 
@@ -341,7 +369,8 @@ it and restarts. Your settings are kept.
 
 ## Good to know
 
-- Everything runs on your PC, and the dash's own page is only served to this PC.
+- Everything runs on your PC, and the dash's own page is only served to this PC, plus the devices you add
+  yourself with **USE ON ANOTHER DEVICE** (off until you switch it on).
   What does leave it is listed in LICENSE (section 6). Once a day the app tells
   the party server it's running, with a random number it made for itself and its
   version, so we know how many people use it; **COUNT ME** (Settings > HELP AND UPDATES) turns that

@@ -87,15 +87,26 @@ What Spooner Systems does with the game, so you can judge for yourself:
   own controls folder (Controls\Mappings);
 - when you tap one of its buttons, it presses that action's keybind in the
   game, one key press per tap, and only while Star Citizen is the window in
-  front;
+  front (the same goes for a button tapped on another device you've allowed to
+  control it: section 6);
 - it never reads the game's memory or network traffic, and never talks to
   CIG's servers.
 
 
 6. WHAT LEAVES YOUR PC
 
-Spooner Systems works on your own PC, and its page is only served to this PC.
+Spooner Systems works on your own PC, and its page is only served to this PC,
+unless you switch on USE ON ANOTHER DEVICE (the first case below).
 It only sends something in these cases:
+- Another device (Settings > GENERAL > USE ON ANOTHER DEVICE, off until you
+  switch it on): a tablet, phone or second PC on your own network that you add
+  with a code from this PC gets the dash's page and what it shows, straight
+  from this PC. It doesn't go through the party server or the internet. The
+  link isn't encrypted, so use it only on a network you trust, such as your
+  own home. A device can only look until you press ALLOW CONTROLS for it; it can
+  then press the dash's buttons, switch its alerts, and change your BLUEPRINTS
+  list. Which devices you added is saved on this PC only (data\remote.json),
+  and REMOVE shuts one out.
 - Counting (Settings > COUNT ME, on unless you switch it off): once a day, the
   app tells the party server it's running, with a random number it made for
   itself the first time (nothing to do with you, your player name or your friend
