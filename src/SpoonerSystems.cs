@@ -623,6 +623,9 @@ sealed class MiningScanner
     readonly Dictionary<string, int> inst = new Dictionary<string, int>();   // its instability, as read each time: drawn over its label, so the commonest counts
     public int Looks, Fulls, Mids; public long Ms;  // for the log: reads, whole-screen searches, middle searches, time spent
     public volatile string Why = "starting";       // why it isn't reading, for the log
+    // (22 Dec, reports #116 #133 #135) 5.0 draws the pin in the ship maker's own HUD colour: teal in an Anvil, yellow in a MISC,
+    // violet in a Gatac. The page sends that maker's colour (MAKER_ACCENT, from the game files) as a hue; -1: not known, orange only
+    public volatile int PinHue = -1;
     public volatile string AskedWhy = "";           // what the page said when it asked (or stopped asking): the seat and game mode
     // the log (14 Dec, report #45: on, no errors, never a number - and nothing said why): each time it starts or stops
     // looking and why, a line after 30 s of looking with nothing read, and the nearest miss (digits only, never other text)
@@ -1034,6 +1037,12 @@ sealed class MiningScanner
         // white text: the darkest of the three colours is high (orange and blue HUD drop out)
         var lo = new byte[w * h];
         for (int y = 0; y < h; y++) { int r = y * stride, o = y * w; for (int x = 0; x < w; x++, r += 4) { byte b0 = px[r], g0 = px[r + 1], r0 = px[r + 2]; lo[o + x] = b0 < g0 ? (b0 < r0 ? b0 : r0) : (g0 < r0 ? g0 : r0); } }
+        // (22 Dec, report #116) some makers tint the number too (Anvil: pale teal), so its thin 1s dropped out (108,825 read as 9,826).
+        // A pale pixel in the maker's colour is lifted a little (a quarter of its colour): enough for the digits, not the pill behind them
+        // (also teal) or the pin, a deeper colour
+        int ph = PinHue;
+        if (Cool(ph))                              // not warm makers (Argo, Drake): their pale orange edges would read as text
+            for (int y = 0; y < h; y++) { int r = y * stride, o = y * w; for (int x = 0; x < w; x++, r += 4) { int B = px[r], G = px[r + 1], R = px[r + 2], mx = Math.Max(R, Math.Max(G, B)), mn = Math.Min(R, Math.Min(G, B)); if (mx - mn < mx / 2 && Maker(R, G, B, ph)) lo[o + x] = (byte)(mn + (mx - mn) / 4); } }
         // scaled up (smooth), then black text on white
         int W = Math.Max(1, (int)(w * s)), H = Math.Max(1, (int)(h * s));
         var o8 = new byte[W * H];
@@ -1081,9 +1090,9 @@ sealed class MiningScanner
                 }
                 if (l == float.MaxValue) continue;
                 var local = Rectangle.FromLTRB((int)(l / s), (int)(t / s), (int)Math.Ceiling(r / s), (int)Math.Ceiling(b / s));
-                int pin = Pin(px, stride, w, h, local);
+                int pin = Pin(px, stride, w, h, local, PinHue);
                 if (pin >= 6 && Before(lo, w, h, local)) { miss = m.Value + " with more just left of it"; continue; }
-                if (pin < 6 && miss == "") miss = m.Value + " with no orange pin beside it (" + pin + " orange px; most orange colour there " + Orangest(px, stride, w, h, local) + ")";
+                if (pin < 6 && miss == "") miss = m.Value + " with no pin beside it (" + pin + " pin px; looking for orange" + (PinHue >= 0 ? " or hue " + PinHue : "") + "; most colourful there " + Orangest(px, stride, w, h, local) + ")";
                 if (pin < 6 || (best != null && best.pin >= pin)) continue;
                 best = new Hit { value = v, pin = pin, box = new Rectangle(local.X + origin.X, local.Y + origin.Y, local.Width, local.Height) };
             }
@@ -1100,7 +1109,7 @@ sealed class MiningScanner
     Hit ByPin(byte[] px, int stride, int w, int h, Point origin, byte[] lo, float s, bool tryOcr)
     {
         var or = new bool[w * h]; var found = new List<int[]>();
-        for (int y = 0; y < h; y++) for (int x = 0, i = y * stride; x < w; x++, i += 4) { int B = px[i], G = px[i + 1], R = px[i + 2]; or[y * w + x] = R > 150 && G > 40 && G < 215 && B < 125 && R - B > 85; }
+        for (int y = 0; y < h; y++) for (int x = 0, i = y * stride; x < w; x++, i += 4) { int B = px[i], G = px[i + 1], R = px[i + 2]; or[y * w + x] = (R > 150 && G > 40 && G < 215 && B < 125 && R - B > 85) || (Cool(PinHue) && Maker(R, G, B, PinHue)); }   // warm makers (Argo, Drake) here made orange pills worse: the orange check has them
         var stack = new Stack<int>(); int near = s < 1.6f ? 3 : 2;   // the drop and its foot don't quite touch
         for (int i0 = 0; i0 < or.Length; i0++)
         {
@@ -1241,7 +1250,7 @@ sealed class MiningScanner
         NarrowSaid = said; NarrowFit = bestAll; return won;
     }
 
-    // the most orange pixel where the pin should be, as R,G,B: if HDR or a colour filter moves it, this says where to
+    // the most colourful pixel where the pin should be, as R,G,B and its hue: if HDR, a colour filter or a ship maker moves it, this says where to
     static string Orangest(byte[] px, int stride, int w, int h, Rectangle n)
     {
         int bh = Math.Max(6, n.Height);
@@ -1251,9 +1260,33 @@ sealed class MiningScanner
             for (int x = x0; x <= x1 && x < w; x++)
             {
                 int i = y * stride + x * 4; int B = px[i], G = px[i + 1], R = px[i + 2];
-                if (R - B > best) { best = R - B; rgb = R + "," + G + "," + B; }
+                int c = Math.Max(R, Math.Max(G, B)) - Math.Min(R, Math.Min(G, B));
+                if (c > best) { best = c; rgb = R + "," + G + "," + B + " hue " + Hue(R, G, B); }
             }
         return rgb;
+    }
+
+    public static int HueOf(int R, int G, int B) { return Hue(R, G, B); }
+    // 0-359
+    static int Hue(int R, int G, int B)
+    {
+        int mx = Math.Max(R, Math.Max(G, B)), mn = Math.Min(R, Math.Min(G, B)), d = mx - mn; if (d == 0) return 0;
+        float hh = mx == R ? (G - B) / (float)d : mx == G ? 2 + (B - R) / (float)d : 4 + (R - G) / (float)d;
+        return ((int)Math.Round(hh * 60) + 360) % 360;
+    }
+
+    // not orange or red (MISC's yellow, 46, counts as cool here)
+    static bool Cool(int hue) { return hue >= 40 && hue <= 330; }
+
+    // the ship maker's pin colour: bright, plainly coloured (white chat text isn't) and within 25 degrees of the maker's hue. Measured in
+    // 5.0 (22 Dec): the pin sits 10-15 degrees off the game files' colour (MISC 46 -> 56, Anvil 166 -> 176, Gatac's labels 266 -> 252)
+    static bool Maker(int R, int G, int B, int hue)
+    {
+        if (hue < 0) return false;
+        int mx = Math.Max(R, Math.Max(G, B)), mn = Math.Min(R, Math.Min(G, B));
+        if (mx < 140 || mx - mn < 40) return false;
+        int d = Math.Abs(Hue(R, G, B) - hue); if (d > 180) d = 360 - d;
+        return d <= 25;
     }
 
     // something white and half as tall as a digit just left of the number: a first 1 the OCR left out (16,364 read as 6,364)
@@ -1264,8 +1297,8 @@ sealed class MiningScanner
         return false;
     }
 
-    // orange pixels just left of the number: the scan's pin icon
-    static int Pin(byte[] px, int stride, int w, int h, Rectangle n)
+    // orange (or the ship maker's colour) pixels just left of the number: the scan's pin icon
+    static int Pin(byte[] px, int stride, int w, int h, Rectangle n, int hue)
     {
         int bh = Math.Max(6, n.Height);
         int x0 = Math.Max(0, n.Left - 2 * bh), x1 = Math.Max(0, n.Left - 1), y0 = Math.Max(0, n.Top - bh / 2), y1 = Math.Min(h - 1, n.Bottom + bh / 2);
@@ -1274,7 +1307,7 @@ sealed class MiningScanner
             for (int x = x0; x <= x1 && x < w; x++)
             {
                 int i = y * stride + x * 4; int B = px[i], G = px[i + 1], R = px[i + 2];
-                if (R > 170 && G > 90 && G < 215 && B < 110 && R - B > 100) c++;
+                if ((R > 170 && G > 90 && G < 215 && B < 110 && R - B > 100) || Maker(R, G, B, hue)) c++;
             }
         return c;
     }
@@ -3795,15 +3828,15 @@ class DashForm : Form
             if (cfg.winW > 0 && cfg.winH > 0) Bounds = new Rectangle(cfg.winX, cfg.winY, cfg.winW, cfg.winH);
             else
             {
+                // the screen picked, else the MAIN screen. It
+                // used to take the biggest other screen, which was often one nobody could see (a TV, a screen
+                // switched off), and testers needed support to find it.
                 Screen other = Picked();
-                if (other == null)
-                    foreach (var s in Screen.AllScreens)
-                        if (!s.Primary && (other == null || s.WorkingArea.Width * s.WorkingArea.Height > other.WorkingArea.Width * other.WorkingArea.Height)) other = s;
                 Rectangle a = other != null ? other.WorkingArea : wa;
                 double w = Math.Min(a.Width * 0.95, Math.Min(MAX_H, Math.Max(MIN_H, a.Height * 0.8)) * A_MIN);
                 double h = w / A_MIN;
                 Bounds = new Rectangle(a.Left + (a.Width - (int)w) / 2, a.Top + (a.Height - (int)h) / 2, (int)w, (int)h);
-                if (other == null && !cfg.pinned) { cfg.pinned = true; TopMost = true; }    // one screen: over the game
+                if (Screen.AllScreens.Length == 1 && !cfg.pinned) { cfg.pinned = true; TopMost = true; }    // one screen: over the game
                 Remember();
             }
         }
@@ -4355,6 +4388,10 @@ class DashForm : Form
                     string why = GameOverlay.Field(msg, "why") ?? "";
                     if (why.Length > 120) why = why.Substring(0, 120);
                     scanner.AskedWhy = why;
+                    string pc = GameOverlay.Field(msg, "pin") ?? ""; int ph = -1;
+                    if (System.Text.RegularExpressions.Regex.IsMatch(pc, "^#[0-9a-fA-F]{6}$")) { int n = Convert.ToInt32(pc.Substring(1), 16); ph = MiningScanner.HueOf(n >> 16 & 255, n >> 8 & 255, n & 255); }
+                    if (ph != scanner.PinHue && cfg.scan && scanWhyLines < 300) { scanWhyLines++; Log("mining scanner: pin colour " + (ph < 0 ? "orange only" : pc + " (hue " + ph + ") or orange")); }
+                    scanner.PinHue = ph;
                     // while it's on, the page's reason changing without a start or stop (the seat or game mode) is worth a line too
                     if (cfg.scan && want == scanner.Wanted && why != "" && scanWhyLines < 300) { scanWhyLines++; Log("mining scanner: " + (want ? "asked to look" : "not asked to look") + " - " + why); }
                     scanner.Wanted = want;
