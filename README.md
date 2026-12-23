@@ -10,7 +10,7 @@ flight data, contracts and your own vitals on a second screen or in a floating
 window, so you can hide the in-game HUD and still see everything. Tap its
 buttons to press your own keybinds in the game.
 
-**Beta 0.1.79 - for invited testers. Please don't share the files or the link.**
+**Beta 0.1.80 - for invited testers. Please don't share the files or the link.**
 
 Unofficial and fan-made: not affiliated with, endorsed or supported by Cloud
 Imperium or Corsair (please don't ask CIG support about it). Star Citizen(R),
@@ -31,7 +31,8 @@ it, what it does with the game, and exactly what leaves your PC.
   Windows 10 PC already has it. If the app says it can't start its web engine,
   install the "Evergreen Standalone Installer" from
   <https://developer.microsoft.com/microsoft-edge/webview2/>.
-- An internet connection (the 3D ship view loads its 3D library online).
+- An internet connection for parties, friends, orgs and updates. The rest works
+  without one.
 
 Nothing else to install.
 
@@ -68,6 +69,8 @@ Until the game is sending data, the dash runs a demo so you can look around.
 
 ## How it shows on screen
 
+- **16 languages**: it starts in Windows' own language, and **Settings > GENERAL > LANGUAGE**
+  changes it. Game names stay in English, and so do some messages and longer help texts.
 - You pick the screen at first start. **Settings > GENERAL > SCREEN** changes it any
   time: a map of your screens, **AUTOMATIC**, **FILL THE SCREEN** or
   **FLOATING WINDOW**, and **IDENTIFY SCREENS** (shows each screen's number
@@ -402,8 +405,8 @@ Open the **Issues** tab on this page and choose **Bug report** or
 **Suggestion**. For a bug, please attach a crash report, and a screenshot if
 you can:
 
-- **Settings > HELP AND UPDATES > SEND REPORT** sends the app's logs, your settings and your game
-  handle straight to Spooner Systems, into a private place only the developer
+- **Settings > HELP AND UPDATES > SEND REPORT** sends the app's logs, your settings, your game's
+  language and your game handle straight to Spooner Systems, into a private place only the developer
   can see (your Windows username is taken out first). After a crash the
   app also asks, once, whether to send one. Nothing is sent unless you choose to.
 - **SAVE CRASH REPORT** in the same place (or **Save a crash report** in the tray
