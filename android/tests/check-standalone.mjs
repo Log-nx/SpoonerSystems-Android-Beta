@@ -6,6 +6,7 @@ import { createServer } from 'node:http';
 import { resolve } from 'node:path';
 import { setTimeout as delay } from 'node:timers/promises';
 import { once } from 'node:events';
+import { tmpdir } from 'node:os';
 
 const assets = process.argv[2];
 assert.ok(assets, 'Usage: node android/tests/check-standalone.mjs <staged assets/www directory>');
@@ -33,7 +34,7 @@ const server = createServer((request,response) => {
 });
 server.listen(0, '127.0.0.1');
 await once(server, 'listening');
-const profile = mkdtempSync(resolve('android/build/edge-check-'));
+const profile = mkdtempSync(resolve(tmpdir(), 'spooner-edge-check-'));
 const edge = spawn(process.env.SPOONER_TEST_BROWSER || 'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe',[
   '--headless=new','--disable-gpu','--disable-webgl','--no-first-run','--disable-extensions','--remote-debugging-port=0',
   `--user-data-dir=${profile}`,'about:blank',
