@@ -1,9 +1,22 @@
-# Spooner Systems
+# Spooner Systems Android Beta
 
-> [!IMPORTANT]
-> **This page is the only official Spooner Systems.** Copies, ports and changed
-> versions from anywhere else aren't made, checked or supported by us, and you
-> use them at your own risk. The app only installs updates from here.
+A standalone tablet dashboard for Star Citizen, maintained in this fork.
+
+**[Download the signed 0.1.79 Android beta APK](https://github.com/Log-nx/SpoonerSystems-Android-Beta/releases/download/v0.1.79-android.9/SpoonerSystems-Android-0.1.79-Beta.apk)** · [0.1.79 pre-release notes](https://github.com/Log-nx/SpoonerSystems-Android-Beta/releases/tag/v0.1.79-android.9)
+
+## Android quick setup
+
+1. Install the APK on a tablet running **Android 11 or later**. If you already have a beta signed with the same key, install the update over it to keep your saved connection.
+2. Connect the tablet and gaming PC to the same trusted private network. In Star Citizen, open **Options → Comms, FOIP, VR & Head Tracking**, enable **Game Telemetry**, and set **Local Services Access** to allow the tablet to connect over the LAN.
+3. Open Spooner Systems Beta and enter the gaming PC’s IPv4 address, telemetry port (default **2942**), and the **Game Telemetry Passphrase** shown in Star Citizen. The tablet connects directly to the game and saves the connection for the next launch.
+4. Enable **Game Telemetry Actions** in Star Citizen to use the cockpit buttons or the **Actions** tab.
+
+See the [Android setup guide](android/README.md) for connection troubleshooting and build instructions.
+
+## Windows desktop
+
+The original Windows project and its official updates are maintained upstream.
+[Visit the upstream Spooner Systems repository](https://github.com/citizenspooner/SpoonerSystems-Beta).
 
 A live cockpit dashboard for **Star Citizen**. It shows your ship, power,
 flight data, contracts and your own vitals on a second screen or in a floating
@@ -37,8 +50,7 @@ Nothing else to install.
 
 ## Install
 
-1. On this page, open **Releases** (right-hand side), and under the newest
-   release click **Source code (zip)** (about 920 MB, mostly ship models).
+1. Open [the upstream Windows releases](https://github.com/citizenspooner/SpoonerSystems-Beta/releases) and select **Source code (zip)** (about 920 MB, mostly ship models).
 2. Unzip it somewhere you can write to, for example `Documents\Spooner Systems`.
    Not inside `Program Files`.
 3. Open the unzipped folder and double-click **Start Spooner Systems**.
