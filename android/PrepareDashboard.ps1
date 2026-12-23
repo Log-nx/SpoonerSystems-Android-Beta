@@ -19,17 +19,17 @@ import { subscribeDirectTelemetry, directRequest } from './direct-bridge.js';
 import { createDirectTelemetryProjector } from './direct-telemetry.js';
 
 '@ + [IO.File]::ReadAllText($file)
-Replace-DashboardCode 'const qr=16/9,Jr=32/9;function Ee(){' @'
-const qr=16/9,Jr=32/9;
+Replace-DashboardCode 'const Zr=16/9,el=32/9;function Ee(){' @'
+const Zr=16/9,el=32/9;
 const tabletDashboard = document.documentElement.hasAttribute('data-tablet-dashboard') && !A;
 const directGame = document.documentElement.hasAttribute('data-direct-dashboard');
 let tabletResizeFrame = 0, tabletPaint, directStatus = 'connecting';
 function Ee(){
     if (tabletDashboard) {
-        const layout = applyTabletLayout(j, Math.max(1, j.parentElement.clientWidth),
-            Math.max(1, j.parentElement.clientHeight), re.get('orient') || c.orient);
+        const layout = applyTabletLayout(K, Math.max(1, K.parentElement.clientWidth),
+            Math.max(1, K.parentElement.clientHeight), re.get('orient') || c.orient);
         if (layout) {
-            ({ width: De, height: Xe, scale: te } = layout);
+            ({ width: Pe, height: Ze, scale: te } = layout);
             L?.setScale(te);
             _?.setScale(te);
         }
@@ -42,78 +42,83 @@ addEventListener('resize', tabletDashboard ? () => {
     tabletResizeFrame = requestAnimationFrame(() => { tabletResizeFrame = 0; Ee(); });
 } : Ee);
 '@
-Replace-DashboardCode 'function fi(){if(!Qe)return;' @'
-function fi(){
+Replace-DashboardCode 'function Ti(){if(!et)return;' @'
+function Ti(){
     if (directGame) {
         const project = createDirectTelemetryProjector();
         subscribeDirectTelemetry({
             status(status) {
                 if (directStatus === status) return;
                 directStatus = status;
-                if (status !== 'live') { O = null; Gt = null; cn = 0; Fe = ''; project(null); }
+                if (status !== 'live') { O = null; xt = null; dn = 0; Ye = ''; project(null); }
                 tabletPaint?.(true);
             },
             frame(frame) { O = project(frame); tabletPaint?.(); }
         });
         return;
     }
-    if(!Qe)return;
+    if(!et)return;
 '@
-Replace-DashboardCode 'function Ai(){if(y)' @'
-function Ai(){
+Replace-DashboardCode 'function Mi(){if(N)' @'
+function Mi(){
     if (directGame && !O?.live && c.source !== 'demo') {
         const status = { connecting: 'CONNECTING TO GAME', authentication: 'CHECK GAME PASSPHRASE',
             unavailable: 'GAME UNREACHABLE', unsupported: 'UNSUPPORTED GAME TELEMETRY',
             disconnected: 'GAME DISCONNECTED', live: 'WAITING FOR GAME FRAME' };
-        return $e(un(null), 'none', status[directStatus] || 'WAITING FOR GAME', '');
+        return Ge(gn(null), 'none', status[directStatus] || 'WAITING FOR GAME', '');
     }
-    if(y)
+    if(N)
 '@
-Replace-DashboardCode 'function mi(){const e=O&&O.telemetry;' 'function mi(){if(directGame&&!document.documentElement.hasAttribute("data-game-actions")){Gt=null;return}const e=O&&O.telemetry;'
-Replace-DashboardCode 'Date.now()-cn<6e4||(cn=Date.now(),fetch("api/actions/dash").then(n=>n.json()).then(n=>{Gt={game:new Set(n.game||[]),hold:new Set(n.holdable||[])}}).catch(()=>{cn=0}))' @'
-Date.now()-cn<(directGame?5e3:6e4)||(cn=Date.now(),
+Replace-DashboardCode 'function Si(){const e=O&&O.telemetry;' 'function Si(){if(directGame&&!document.documentElement.hasAttribute("data-game-actions")){xt=null;return}const e=O&&O.telemetry;'
+Replace-DashboardCode 'Date.now()-dn<6e4||(dn=Date.now(),fetch("api/actions/dash").then(n=>n.json()).then(n=>{xt={game:new Set(n.game||[]),hold:new Set(n.holdable||[])}}).catch(()=>{dn=0}))' @'
+Date.now()-dn<(directGame?5e3:6e4)||(dn=Date.now(),
     (directGame ? directRequest('capabilities') : fetch('api/actions/dash').then(n=>n.json()))
-        .then(n=>{if(directGame&&directStatus!=='live')return;Gt={game:new Set(n.game||[]),hold:new Set(n.holdable||[])};
-            if(directGame){Fe='';tabletPaint?.()}}).catch(()=>{cn=0}))
+        .then(n=>{if(directGame&&directStatus!=='live')return;xt={game:new Set(n.game||[]),hold:new Set(n.holdable||[])};
+            if(directGame){Ye='';tabletPaint?.()}}).catch(()=>{dn=0}))
 '@
-Replace-DashboardCode 'fetch("api/action",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({action:e,hold:Gt.hold.has(e)?n:void 0})}).then(o=>o.json()).then(o=>' '(directGame?directRequest("action",e,Gt.hold.has(e)?n:void 0):fetch("api/action",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({action:e,hold:Gt.hold.has(e)?n:void 0})}).then(o=>o.json())).then(o=>'
-Replace-DashboardCode 'function Ze(e,t,n){if(y)return!1;const s=$,o=So(e),' @'
-function Ze(e,t,n){if(y)return!1;const s=$;
+Replace-DashboardCode 'fetch("api/action",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({action:e,hold:xt.hold.has(e)?n:void 0})}).then(o=>o.json()).then(o=>' '(directGame?directRequest("action",e,xt.hold.has(e)?n:void 0):fetch("api/action",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({action:e,hold:xt.hold.has(e)?n:void 0})}).then(o=>o.json())).then(o=>'
+Replace-DashboardCode 'function tt(e,t,n){if(N)return!1;const s=k,o=bo(e),' @'
+function tt(e,t,n){if(N)return!1;const s=k;
     if (directGame) {
         if (!document.documentElement.hasAttribute('data-game-actions')) return m('GAME ACTIONS ARE OFF ON THIS TABLET', true), false;
         if (s?.source !== 'live') return m('WAITING FOR LIVE GAME TELEMETRY', true), false;
-        return Gt?.game.has(e) ? hi(e,t,n) : (m('THIS ACTION IS UNAVAILABLE THROUGH GAME TELEMETRY', true), false);
+        return xt?.game.has(e) ? Oi(e,t,n) : (m('THIS ACTION IS UNAVAILABLE THROUGH GAME TELEMETRY', true), false);
     }
-    const o=So(e),
+    const o=bo(e),
 '@
-Replace-DashboardCode 'function Wo(e){const t=So(e),' 'function Wo(e){if(directGame)return Gt?.game.has(e)?"GAME ACTION":null;const t=So(e),'
-Replace-DashboardCode 'press:t=>Ze(t,null,60)}),et($)' 'press:t=>Ze(t,null,60),action:directGame?id=>directRequest("action",id):null}),et($)'
-Replace-DashboardCode 'air:()=>$&&$.env?$.env.breathable:null})).catch(e=>console.warn("emotes",e))' 'air:()=>$&&$.env?$.env.breathable:null,action:directGame?id=>directRequest("action",id):null})).catch(e=>console.warn("emotes",e))'
-Replace-DashboardCode 'const o=n?Es[s.id]:null,a=!!s.max' 'const o=n&&(!directGame||Gt?.game.has(Es[s.id]))?Es[s.id]:null,a=!!s.max'
-Replace-DashboardCode 'E("pnote",n?n.fromSeat' 'E("pnote",directGame?n?Gt?.game.size?"SUPPORTED CONTROLS USE STAR CITIZEN GAME ACTIONS":"GAME ACTIONS UNAVAILABLE":"":n?n.fromSeat'
-Replace-DashboardCode 'async function ai(){try{if(Qe){' 'async function ai(){if(directGame){try{Object.assign(c,JSON.parse(localStorage.getItem("spooner.cfg")||"{}"))}catch{}si();oi();return}try{if(Qe){'
-Replace-DashboardCode 'Qe&&fetch("api/config",{method:"PUT"' 'Qe&&!directGame&&fetch("api/config",{method:"PUT"'
-Replace-DashboardCode 'y||(Xn(),setInterval(Xn,6e4))' 'y||directGame||(Xn(),setInterval(Xn,6e4))'
-Replace-DashboardCode 'he(),setInterval(he,100),A&&no()' 'he(),tabletDashboard?tabletPaint=startTabletRenderLoop(he,()=>$?.source==="demo"):setInterval(he,100),A&&no()'
-Replace-DashboardCode 'Qe&&!ce){let s=null;setInterval(async()=>{try{const o=(await(await fetch("api/appver"))' 'Qe&&!ce&&!directGame){let s=null;setInterval(async()=>{try{const o=(await(await fetch("api/appver"))'
-Replace-DashboardCode 'setInterval($n,1e3),addEventListener("resize",()=>setTimeout($n,60)),$n();' 'if(!tabletDashboard){setInterval($n,1e3),addEventListener("resize",()=>setTimeout($n,60)),$n()}'
-Replace-DashboardCode 'setInterval(()=>qi($||{}),50)' 'setInterval(()=>{if(!tabletDashboard||!document.hidden)qi($||{})},50)'
-Replace-DashboardCode 'function tr(e){y&&document.body.classList.toggle' 'let tabletBadge;function tr(e){y&&document.body.classList.toggle'
+Replace-DashboardCode 'function jo(e){const t=bo(e),' 'function jo(e){if(directGame)return xt?.game.has(e)?"GAME ACTION":null;const t=bo(e),'
+Replace-DashboardCode 'press:t=>tt(t,null,60),ping:vi}),Ie(k)' 'press:t=>tt(t,null,60),ping:directGame?null:vi,action:directGame?id=>directRequest("action",id):null}),Ie(k)'
+Replace-DashboardCode 'air:()=>k&&k.env?k.env.breathable:null})).catch(e=>console.warn("emotes",e))' 'air:()=>k&&k.env?k.env.breathable:null,action:directGame?id=>directRequest("action",id):null})).catch(e=>console.warn("emotes",e))'
+Replace-DashboardCode 'const o=n?Os[s.id]:null,a=!!s.max' 'const o=n&&(!directGame||xt?.game.has(Os[s.id]))?Os[s.id]:null,a=!!s.max'
+Replace-DashboardCode 'E("pnote",n?n.fromSeat' 'E("pnote",directGame?n?xt?.game.size?"SUPPORTED CONTROLS USE STAR CITIZEN GAME ACTIONS":"GAME ACTIONS UNAVAILABLE":"":n?n.fromSeat'
+Replace-DashboardCode 'async function ui(){try{if(et){' 'async function ui(){if(directGame){try{Object.assign(c,JSON.parse(localStorage.getItem("spooner.cfg")||"{}"))}catch{}ci();di();return}try{if(et){'
+Replace-DashboardCode 'et&&fetch("api/config",{method:"PUT"' 'et&&!directGame&&fetch("api/config",{method:"PUT"'
+Replace-DashboardCode 'N||(ts(),setInterval(ts,6e4))' 'N||directGame||(ts(),setInterval(ts,6e4))'
+Replace-DashboardCode 'he(),setInterval(he,100),A&&io()' 'he(),tabletDashboard?tabletPaint=startTabletRenderLoop(he,()=>k?.source==="demo"):setInterval(he,100),A&&io()'
+Replace-DashboardCode 'et&&!ce){let s=null;setInterval(async()=>{try{const o=(await(await fetch("api/appver"))' 'et&&!ce&&!directGame){let s=null;setInterval(async()=>{try{const o=(await(await fetch("api/appver"))'
+Replace-DashboardCode 'setInterval(Fn,1e3),addEventListener("resize",()=>setTimeout(Fn,60)),Fn();' 'if(!tabletDashboard){setInterval(Fn,1e3),addEventListener("resize",()=>setTimeout(Fn,60)),Fn()}'
+Replace-DashboardCode 'setInterval(()=>Zi(k||{}),50)' 'setInterval(()=>{if(!tabletDashboard||!document.hidden)Zi(k||{})},50)'
+Replace-DashboardCode 'function rr(e){N&&document.body.classList.toggle' 'let tabletBadge;function rr(e){N&&document.body.classList.toggle'
 Replace-DashboardCode 'const t=e.badge,n=l("#src");n.className=' 'const t=e.badge,n=l("#src");if(tabletDashboard){const key=JSON.stringify(t);if(key===tabletBadge)return;tabletBadge=key}n.className='
-Replace-DashboardCode 'function dr(){if(' 'let tabletQuantumRow;function dr(){if('
-Replace-DashboardCode 't.querySelector(".qn-row").innerHTML=i.map(([p,T])=>`<span>${p}<b>${N(T)}</b></span>`).join("")' @'
-(()=>{const html=i.map(([p,T])=>`<span>${p}<b>${N(T)}</b></span>`).join("");
+Replace-DashboardCode 'function gr(){if(' 'let tabletQuantumRow;function gr(){if('
+Replace-DashboardCode 't.querySelector(".qn-row").innerHTML=i.map(([p,T])=>`<span>${p}<b>${y(T)}</b></span>`).join("")' @'
+(()=>{const html=i.map(([p,T])=>`<span>${p}<b>${y(T)}</b></span>`).join("");
     if(!tabletDashboard||tabletQuantumRow!==html){tabletQuantumRow=html;t.querySelector(".qn-row").innerHTML=html}})()
 '@
-Replace-DashboardCode 'window.chrome&&chrome.webview&&ur()}}function ur(){import("./friends.js").then(e=>{C=e,' '(tabletDashboard||window.chrome&&chrome.webview)&&ur()}}function ur(){import("./friends.js").then(e=>{if(C===e)return;C=e,'
+Replace-DashboardCode 'window.chrome&&chrome.webview&&Er()}}function Er(){import("./friends.js").then(e=>{C=e,' '(tabletDashboard||window.chrome&&chrome.webview)&&Er()}}function Er(){import("./friends.js").then(e=>{if(C===e)return;C=e,'
 [IO.File]::WriteAllText($file, $code)
 
 foreach ($module in @('shipwheel.js', 'emotes.js')) {
     $file = Join-Path $WebRoot "js/$module"
     $code = [IO.File]::ReadAllText($file)
-    $options = if ($module -eq 'shipwheel.js') { 'f' } else { 'E' }
+    $options = if ($module -eq 'shipwheel.js') { 'c' } else { 'E' }
     $postAction = 'fetch("api/action",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({action:e})}).then(t=>t.json())'
     Replace-DashboardCode $postAction "($options.action?$options.action(e):$postAction)"
+    if ($module -eq 'shipwheel.js') {
+        # The Android bridge sends telemetry actions in response to user input.
+        Replace-DashboardCode 'u.onclick=()=>j(!P)' 'u.onclick=()=>{if(c.ping)j(!P)}'
+        Replace-DashboardCode 'const l=t&&!(e.vehicle.qt&&e.vehicle.qt.state==="traveling")' 'const l=!!c.ping&&t&&!(e.vehicle.qt&&e.vehicle.qt.state==="traveling")'
+    }
     [IO.File]::WriteAllText($file, $code)
 }
 

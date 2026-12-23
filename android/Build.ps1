@@ -86,7 +86,7 @@ foreach ($dependency in $dependencies) {
 $resources = Join-Path $run 'resources.zip'
 $unsigned = Join-Path $run 'unsigned.apk'
 & (Join-Path $tools 'aapt2.exe') compile --dir (Join-Path $PSScriptRoot 'res') -o $resources
-& (Join-Path $tools 'aapt2.exe') link -I $systemJar --manifest (Join-Path $PSScriptRoot 'AndroidManifest.xml') --min-sdk-version 30 --target-sdk-version 36 --version-code 8 --version-name "$dashboardVersion-android.8" -o $unsigned $resources
+& (Join-Path $tools 'aapt2.exe') link -I $systemJar --manifest (Join-Path $PSScriptRoot 'AndroidManifest.xml') --min-sdk-version 30 --target-sdk-version 36 --version-code 9 --version-name "$dashboardVersion-android.9" -o $unsigned $resources
 # Keep ZIP asset paths slash-separated on Windows so Android can open them by path.
 & jar --update --file $unsigned -C $run assets -C $dex .
 $archive = [IO.Compression.ZipFile]::OpenRead($unsigned)

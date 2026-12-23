@@ -95,11 +95,11 @@ try {
   await evalJs(`(() => {
     const c=new MessageChannel();window.fixturePort=c.port1;window.fixtureRequests=[];
     const actions=[{id:'v_lights',category:'ship_lights',holdable:false},{id:'v_fixture_ping',category:'flight_controls',holdable:true},
-      {id:'v_wheel_test',category:'flight_controls',holdable:false},{id:'emote_wave',category:'emotes',holdable:false}];
+      {id:'v_invoke_ping',category:'flight_controls',holdable:true},{id:'emote_wave',category:'emotes',holdable:false}];
     c.port1.onmessage=e=>{
       const r=JSON.parse(e.data);
       window.fixtureRequests.push(r);
-      const value=r.kind==='capabilities'?{ok:true,status:'OK',game:actions.map(a=>a.id),holdable:['v_fixture_ping'],actions}
+      const value=r.kind==='capabilities'?{ok:true,status:'OK',game:actions.map(a=>a.id),holdable:actions.filter(a=>a.holdable).map(a=>a.id),actions}
         :r.kind==='action'&&!actions.some(a=>a.id===r.action)?{ok:false,status:'NOT_LISTED'}:{ok:true,status:'OK'};
       c.port1.postMessage(JSON.stringify({kind:'result',id:r.id,value}));
     };
@@ -119,14 +119,15 @@ try {
   await evalJs(`document.querySelector('#flightTop [data-ctrl="v_lights"]').click()`);
   for(let i=0;i<20;i++) {if(await evalJs(`window.fixtureRequests.some(r=>r.kind==='action')`))break;await delay(120);}
   assert.deepEqual(await evalJs(`window.fixtureRequests.filter(r=>r.kind==='action').map(r=>r.action)`),['v_lights']);
-  await evalJs(`import('./js/shipwheel.js').then(wheel=>wheel.send('v_wheel_test'))`);
-  for(let i=0;i<20;i++) {if(await evalJs(`window.fixtureRequests.some(r=>r.action==='v_wheel_test')`))break;await delay(120);}
-  assert.deepEqual(await evalJs(`window.fixtureRequests.filter(r=>r.kind==='action').map(r=>r.action)`),['v_lights','v_wheel_test']);
+  assert.equal(await evalJs(`document.querySelector('.shw-ap').classList.contains('on')`),false);
+  await evalJs(`import('./js/shipwheel.js').then(wheel=>wheel.send('v_invoke_ping'))`);
+  for(let i=0;i<20;i++) {if(await evalJs(`window.fixtureRequests.some(r=>r.action==='v_invoke_ping')`))break;await delay(120);}
+  assert.deepEqual(await evalJs(`window.fixtureRequests.filter(r=>r.kind==='action').map(r=>r.action)`),['v_lights','v_invoke_ping']);
   await evalJs(`document.querySelector('#tabs [data-p="suit"]').click(); document.querySelector('.em-btn').click()`);
   assert.equal(await evalJs(`!!document.querySelector('.em [data-e="emote_wave"]')`),true);
   await evalJs(`document.querySelector('.em [data-e="emote_wave"]').dispatchEvent(new MouseEvent('click',{bubbles:true}))`);
   for(let i=0;i<20;i++) {if(await evalJs(`window.fixtureRequests.some(r=>r.action==='emote_wave')`))break;await delay(120);}
-  assert.deepEqual(await evalJs(`window.fixtureRequests.filter(r=>r.kind==='action').map(r=>r.action)`),['v_lights','v_wheel_test','emote_wave']);
+  assert.deepEqual(await evalJs(`window.fixtureRequests.filter(r=>r.kind==='action').map(r=>r.action)`),['v_lights','v_invoke_ping','emote_wave']);
   await evalJs(`document.querySelector('#gearBtn').click()`);
   assert.equal(await evalJs(`document.querySelector('#settings').classList.contains('on')`),true);
   assert.equal(await evalJs(`window.dismissSpoonerDashboardMenu()`),true);
@@ -146,7 +147,7 @@ try {
   assert.deepEqual(await evalJs(`Array.from(document.querySelectorAll('.direct-game-actions li button'),button=>button.textContent)`),['Run','Hold 1 s']);
   await evalJs(`document.querySelector('.direct-game-actions li button:last-child').click()`);
   for(let i=0;i<20;i++) {if(await evalJs(`window.fixtureRequests.some(r=>r.action==='v_fixture_ping')`))break;await delay(120);}
-  assert.deepEqual(await evalJs(`window.fixtureRequests.filter(r=>r.kind==='action').map(r=>[r.action,r.hold??0])`),[['v_lights',0],['v_wheel_test',0],['emote_wave',0],['v_fixture_ping',1000]]);
+  assert.deepEqual(await evalJs(`window.fixtureRequests.filter(r=>r.kind==='action').map(r=>[r.action,r.hold??0])`),[['v_lights',0],['v_invoke_ping',0],['emote_wave',0],['v_fixture_ping',1000]]);
   assert.equal(await evalJs(`window.dismissSpoonerDashboardMenu()`),true);
   await evalJs(`window.fixturePort.postMessage(JSON.stringify({kind:'status',value:'authentication'}))`);
   for(let i=0;i<20;i++) {if(await evalJs(`document.querySelector('#src .t')?.textContent==='CHECK GAME PASSPHRASE'`))break;await delay(120);}
