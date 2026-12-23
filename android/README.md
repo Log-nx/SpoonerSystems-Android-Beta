@@ -27,6 +27,8 @@ The build copies the dashboard from `app/`, adds the Android assets from `androi
 
 ## Checks
 
+For upstream sync, signed beta builds, and the release approval steps, see the [Android beta release process](RELEASING.md).
+
 Run the telemetry projection tests with Node.js 22 or later. To test tablet scaling, Android Back and game actions with simulated telemetry, run the dashboard check against the `assets/www` directory from the current build. The dashboard check uses headless Microsoft Edge by default. Set `SPOONER_TEST_BROWSER` to use another Chromium executable.
 
 ```powershell

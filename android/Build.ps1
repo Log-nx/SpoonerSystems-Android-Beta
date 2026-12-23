@@ -1,7 +1,9 @@
 #Requires -Version 7.2
 [CmdletBinding()]
 param(
-    [string] $SdkRoot = $(if ($env:ANDROID_HOME) { $env:ANDROID_HOME } else { Join-Path $env:LOCALAPPDATA 'Android/Sdk' })
+    [string] $SdkRoot = $(if ($env:ANDROID_HOME) { $env:ANDROID_HOME } else { Join-Path $env:LOCALAPPDATA 'Android/Sdk' }),
+    [string] $BuildRoot = (Join-Path $PSScriptRoot 'build'),
+    [switch] $Beta
 )
 
 $ErrorActionPreference = 'Stop'
@@ -9,12 +11,20 @@ $PSNativeCommandUseErrorActionPreference = $true
 $root = Split-Path -Parent $PSScriptRoot
 $dashboardVersion = (Get-Content -LiteralPath (Join-Path $root 'VERSION') -Raw).Trim()
 if ($dashboardVersion -notmatch '^\d+\.\d+\.\d+$') { throw 'Invalid dashboard version.' }
+$versionCode = 0
+$versionCodeText = (Get-Content -LiteralPath (Join-Path $PSScriptRoot 'VersionCode.txt') -Raw).Trim()
+if (-not [int]::TryParse($versionCodeText, [ref] $versionCode) -or $versionCode -lt 1) { throw 'Invalid Android version code.' }
+$versionName = "$dashboardVersion-android.$versionCode"
 $tools = Join-Path $SdkRoot 'build-tools/36.0.0'
 $systemJar = Join-Path $SdkRoot 'platforms/android-36/android.jar'
 if (-not (Test-Path -LiteralPath $systemJar) -or -not (Test-Path -LiteralPath (Join-Path $tools 'aapt2.exe'))) {
     throw 'Android SDK Platform 36 and Build Tools 36.0.0 are required.'
 }
-$out = Join-Path $PSScriptRoot 'build'
+$out = $ExecutionContext.SessionState.Path.GetUnresolvedProviderPathFromPSPath($BuildRoot)
+$keystore = Join-Path $out 'debug.keystore'
+if ($Beta -and -not (Test-Path -LiteralPath $keystore -PathType Leaf)) {
+    throw "The beta build requires the existing local signing key at $keystore. Pass the original android/build path with -BuildRoot."
+}
 $cache = Join-Path $out 'standalone-dependencies'
 $run = Join-Path $out ([Guid]::NewGuid().ToString('N'))
 $assets = Join-Path $run 'assets'
@@ -85,8 +95,15 @@ foreach ($dependency in $dependencies) {
 
 $resources = Join-Path $run 'resources.zip'
 $unsigned = Join-Path $run 'unsigned.apk'
+if ($Beta) {
+    Push-Location $root
+    try {
+        node --test (Join-Path $PSScriptRoot 'tests/direct-telemetry.test.mjs')
+        node (Join-Path $PSScriptRoot 'tests/check-standalone.mjs') $web
+    } finally { Pop-Location }
+}
 & (Join-Path $tools 'aapt2.exe') compile --dir (Join-Path $PSScriptRoot 'res') -o $resources
-& (Join-Path $tools 'aapt2.exe') link -I $systemJar --manifest (Join-Path $PSScriptRoot 'AndroidManifest.xml') --min-sdk-version 30 --target-sdk-version 36 --version-code 9 --version-name "$dashboardVersion-android.9" -o $unsigned $resources
+& (Join-Path $tools 'aapt2.exe') link -I $systemJar --manifest (Join-Path $PSScriptRoot 'AndroidManifest.xml') --min-sdk-version 30 --target-sdk-version 36 --version-code $versionCode --version-name $versionName -o $unsigned $resources
 # Keep ZIP asset paths slash-separated on Windows so Android can open them by path.
 & jar --update --file $unsigned -C $run assets -C $dex .
 $archive = [IO.Compression.ZipFile]::OpenRead($unsigned)
@@ -97,13 +114,14 @@ try {
 } finally { $archive.Dispose() }
 $aligned = Join-Path $run 'aligned.apk'
 & (Join-Path $tools 'zipalign.exe') -f 4 $unsigned $aligned
-$keystore = Join-Path $out 'debug.keystore'
 if (-not (Test-Path -LiteralPath $keystore)) {
+    if ($Beta) { throw 'The existing signing key is no longer available.' }
     & keytool -genkeypair -keystore $keystore -storetype PKCS12 -storepass android -keypass android -alias androiddebugkey -dname 'CN=Spooner Android Local Debug' -keyalg RSA -keysize 2048 -validity 10000
 }
-$apk = Join-Path $out 'SpoonerSystems-Android-Standalone.apk'
+$apk = Join-Path $out $(if ($Beta) { "SpoonerSystems-$versionName-Beta.apk" } else { 'SpoonerSystems-Android-Standalone.apk' })
 $signed = Join-Path $run 'signed.apk'
 & (Join-Path $tools 'apksigner.bat') sign --ks $keystore --ks-pass pass:android --out $signed $aligned
 & (Join-Path $tools 'apksigner.bat') verify --verbose $signed
 [IO.File]::Move($signed, $apk, $true)
 Write-Output "APK: $apk"
+if ($Beta) { Write-Output "SHA-256: $((Get-FileHash -LiteralPath $apk -Algorithm SHA256).Hash.ToLowerInvariant())" }
