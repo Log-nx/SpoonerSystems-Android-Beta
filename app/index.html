@@ -14,8 +14,8 @@ if (/[?&]ingroup=1/.test(location.search) && parent !== window) try {
 </script>
 <script type="importmap">
 { "imports": {
-    "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
-    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+    "three": "./lib/three/three.module.js",
+    "three/addons/": "./lib/three/addons/"
 } }
 </script>
 </head>
@@ -267,9 +267,9 @@ if (/[?&]ingroup=1/.test(location.search) && parent !== window) try {
             <div class="scard" data-find="TEXT SIZE FONT BIGGER LARGER SCALE ZOOM READ ACCESSIBILITY">
               <div class="slab"><b>TEXT SIZE</b><small>WORDS AND LABELS · BIG NUMBERS STAY THE SAME</small></div>
               <div class="seg3" data-set="textSize"><button data-v="100">100%</button><button data-v="115">115%</button><button data-v="130">130%</button></div></div>
-            <div class="scard w2" data-find="LANGUAGE TRANSLATE ENGLISH SPRACHE DEUTSCH GERMAN LANGUE FRANÇAIS FRENCH IDIOMA ESPAÑOL SPANISH PORTUGUÊS PORTUGUESE LINGUA ITALIANO ITALIAN">
+            <div class="scard w2" data-find="LANGUAGE TRANSLATE ENGLISH SPRACHE DEUTSCH GERMAN LANGUE FRANÇAIS FRENCH IDIOMA ESPAÑOL SPANISH PORTUGUÊS PORTUGUESE LINGUA ITALIANO ITALIAN NEDERLANDS DUTCH POLSKI POLISH ČEŠTINA CZECH TÜRKÇE TURKISH РУССКИЙ RUSSIAN УКРАЇНСЬКА UKRAINIAN 日本語 JAPANESE 한국어 KOREAN 中文 简体中文 繁體中文 CHINESE SIMPLIFIED TRADITIONAL">
               <div class="slab"><b>LANGUAGE</b><small>THE APP'S OWN WORDS · GAME NAMES STAY IN ENGLISH</small></div>
-              <div class="seg3" data-set="lang" translate="no"><button data-v="en">ENGLISH</button><button data-v="de">DEUTSCH</button><button data-v="fr">FRANÇAIS</button><button data-v="es">ESPAÑOL</button><button data-v="pt">PORTUGUÊS</button><button data-v="it">ITALIANO</button></div></div>
+              <div translate="no"><button class="lang-now" id="langNow" aria-expanded="false">ENGLISH</button><div class="seg3 lang-list" id="langList" data-set="lang" hidden></div></div></div>
             <div class="scard w2" data-find="DATA SOURCE AUTO LIVE ONLY DEMO SCENE CYCLE">
               <div class="slab"><b>DATA</b><small>AUTO SHOWS THE GAME WHEN IT'S SENDING, AND THE DEMO WHEN IT ISN'T</small></div>
               <div class="sline"><div class="seg3" data-set="source"><button data-v="auto">AUTO</button><button data-v="live">LIVE ONLY</button><button data-v="demo">DEMO</button></div>

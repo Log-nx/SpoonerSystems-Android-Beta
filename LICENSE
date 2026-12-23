@@ -158,7 +158,9 @@ It only sends something in these cases:
 - Reports: only when you press SEND REPORT or SEND GAME CRASH (or say yes
   after a crash), the app's logs and settings, or the game's crash files, go
   to the developer (a private place only the developer can see), with your
-  Windows username taken out, plus your player name, anything you typed and any
+  Windows username taken out, plus your player name, the language your game is
+  set to and any language pack in it (with the start of contract messages the
+  app couldn't read), anything you typed and any
   pictures you add. REPORT MINING SCANNER ISSUE also takes a picture of your
   game screen, and shows it to you before anything is sent.
 - Reading your screen (MINING > AUTO-READ, off until you switch it on): this
@@ -170,7 +172,6 @@ It only sends something in these cases:
   open and the game is in front. The pictures are never saved or sent.
 - Updates: the app asks GitHub whether there's a new version, and downloads
   it from GitHub when you press INSTALL.
-- The dash loads its 3D library from a public code host (jsDelivr).
 Apart from what is listed above (player names and friend codes, signed-in
 accounts, waiting friend requests, who is in a party, looking-for-group groups,
 orgs, blocks and the counts), the party server saves nothing. It backs up what
