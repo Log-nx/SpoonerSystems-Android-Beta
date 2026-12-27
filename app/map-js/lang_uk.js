@@ -1443,6 +1443,17 @@ MOST BUTTONS, THE SHIP WHEEL AND EMOTES GO THROUGH THE GAME: TURN ON GAME TELEME
 THE REST PRESS YOUR OWN KEYBINDS, ONLY WITH PRESSES INTO THE GAME ON (SETTINGS › GENERAL) AND STAR CITIZEN IN FRONT. SETTINGS › GAME › DASH BUTTON KEYS SHOWS WHAT IT CAN PRESS.|РЕШТА НАТИСКАЄ ТВОЇ КЛАВІШІ, ЛИШЕ КОЛИ УВІМКНЕНО «НАТИСКАННЯ В ГРІ» (НАЛАШТУВАННЯ › ЗАГАЛЬНЕ), А STAR CITIZEN НА ПЕРЕДНЬОМУ ПЛАНІ. НАЛАШТУВАННЯ › ГРА › КЛАВІШІ КНОПОК ДАШБОРДА ПОКАЗУЄ, ЩО МОЖНА НАТИСНУТИ.
 TURN THEM ON OR OFF IN SETTINGS › GAME OVERLAY.|ВМИКАЙ І ВИМИКАЙ ЇХ У НАЛАШТУВАННЯ › ІГРОВИЙ ОВЕРЛЕЙ.
 A PLACE IS MISSING FROM THE MAP|НА КАРТІ БРАКУЄ МІСЦЯ
+DOES THE APP TRACK WHERE I AM?|ЧИ ВІДСТЕЖУЄ ЗАСТОСУНОК, ДЕ Я ПЕРЕБУВАЮ?
+NO. SPOONER SYSTEMS DOESN'T COLLECT YOUR LOCATION. THE MAP WORKS IT OUT ON YOUR OWN PC, FROM THE GAME.|НІ. SPOONER SYSTEMS НЕ ЗБИРАЄ ВАШЕ МІСЦЕПЕРЕБУВАННЯ. КАРТА ВИЗНАЧАЄ ЙОГО НА ВАШОМУ ПК, ЗА ДАНИМИ ГРИ.
+IT'S ONLY SHARED WITH PEOPLE YOU PARTY WITH OR SEND A MARKER TO.|ЙОГО БАЧАТЬ ЛИШЕ ТІ, З КИМ ВИ В ГРУПІ, АБО ТІ, КОМУ ВИ НАДІСЛАЛИ МІТКУ.
+A REPORT YOU SEND YOURSELF (MISSING LOCATION, REPORT DANGER, A BEACON, A MAP PROBLEM) INCLUDES THE PLACE. NOTHING IS SENT UNTIL YOU PRESS ITS BUTTON.|ПОВІДОМЛЕННЯ, ЯКЕ ВИ НАДСИЛАЄТЕ САМІ (НЕМАЄ МІСЦЯ НА КАРТІ, ПОЗНАЧИТИ НЕБЕЗПЕКУ, СИГНАЛ SOS, ПРОБЛЕМА З КАРТОЮ), МІСТИТЬ МІСЦЕ. НІЧОГО НЕ НАДСИЛАЄТЬСЯ, ДОКИ ВИ НЕ НАТИСНЕТЕ КНОПКУ.
+THE MAP DOESN'T SHOW WHERE I AM|КАРТА НЕ ПОКАЗУЄ, ДЕ Я
+IT FOLLOWS YOU FROM THE GAME'S TELEMETRY, SO THE BADGE AT THE TOP HAS TO SAY LIVE. FIND ME BRINGS THE MAP BACK TO YOU.|ВОНА СТЕЖИТЬ ЗА ВАМИ ЗА ТЕЛЕМЕТРІЄЮ ГРИ, ТОЖ ЗНАЧОК УГОРІ МАЄ ПОКАЗУВАТИ LIVE. ЗНАЙТИ МЕНЕ ПОВЕРТАЄ КАРТУ ДО ВАС.
+FOR AN EXACT SPOT, TYPE /SHOWLOCATION IN THE GAME'S CHAT: IT'S SAVED AS A MARKER BY ITSELF.|ДЛЯ ТОЧНОЇ ТОЧКИ ВВЕДІТЬ /SHOWLOCATION У ЧАТІ ГРИ: ВОНА САМА ЗБЕРЕЖЕТЬСЯ ЯК МІТКА.
+HOW DO MARKERS, DANGER REPORTS AND BEACONS WORK?|ЯК ПРАЦЮЮТЬ МІТКИ, ПОВІДОМЛЕННЯ ПРО НЕБЕЗПЕКУ ТА СИГНАЛИ SOS?
+MAP › MARKERS: SAVE A SPOT, PRESS GUIDE ME TO GET BACK TO IT, OR SEND TO SHARE IT. CODE COPIES A SHORT CODE ANYONE CAN PASTE IN.|КАРТА › МІТКИ: ЗБЕРЕЖІТЬ ТОЧКУ, НАТИСНІТЬ ВЕСТИ, ЩОБ ПОВЕРНУТИСЯ ДО НЕЇ, АБО НАДІСЛ., ЩОБ ПОДІЛИТИСЯ. КОД КОПІЮЄ КОРОТКИЙ КОД, ЯКИЙ МОЖЕ ВСТАВИТИ БУДЬ-ХТО.
+REPORT DANGER WARNS PILOTS ON YOUR GAME SERVER FOR AN HOUR. A BEACON ASKS FOR HELP, AND YOU CHOOSE WHOSE OFFER TO ACCEPT.|ПОЗНАЧИТИ НЕБЕЗПЕКУ ПОПЕРЕДЖАЄ ПІЛОТІВ НА ВАШОМУ ІГРОВОМУ СЕРВЕРІ ПРОТЯГОМ ГОДИНИ. СИГНАЛ SOS ПРОСИТЬ ПРО ДОПОМОГУ, І ВИ ОБИРАЄТЕ, ЧИЮ ПРОПОЗИЦІЮ ПРИЙНЯТИ.
+SIGNED IN, IT ASKS BEFORE SENDING THE PLACE TO SPOONER SYSTEMS, WITH YOUR SIGN-IN NAME. CHECKED PLACES COME TO EVERYONE IN A LATER UPDATE.|ЯКЩО ВИ ВВІЙШЛИ В АКАУНТ, ЗАСТОСУНОК ЗАПИТАЄ, ПЕРШ НІЖ НАДІСЛАТИ МІСЦЕ ДО SPOONER SYSTEMS, З ВАШИМ ІМЕНЕМ ДЛЯ ВХОДУ. ПЕРЕВІРЕНІ МІСЦЯ З'ЯВЛЯТЬСЯ В УСІХ В ОДНОМУ З НАСТУПНИХ ОНОВЛЕНЬ.
 STAND THERE, OPEN MAP AND PRESS MISSING LOCATION. IT TAKES YOUR POSITION, YOU NAME THE PLACE, AND IT GOES ON YOUR MAP AT ONCE.|СТАНЬ ТАМ, ВІДКРИЙ КАРТУ Й НАТИСНИ «НЕМАЄ МІСЦЯ НА КАРТІ». ВОНА ВІЗЬМЕ ТВОЮ ПОЗИЦІЮ, ТИ НАЗВЕШ МІСЦЕ, І ВОНО ОДРАЗУ З'ЯВИТЬСЯ НА ТВОЇЙ КАРТІ.
 SIGNED IN WITH DISCORD OR TWITCH, IT IS SENT TO SPOONER TOO, WITH THE NAME YOU SIGNED IN WITH. CHECKED PLACES COME TO EVERYONE IN A LATER UPDATE.|ЯКЩО ТИ УВІЙШОВ ЧЕРЕЗ DISCORD АБО TWITCH, МІСЦЕ ТАКОЖ НАДСИЛАЄТЬСЯ SPOONER З ІМ'ЯМ ТВОГО АКАУНТА. ПЕРЕВІРЕНІ МІСЦЯ ОТРИМАЮТЬ УСІ В ОДНОМУ З НАСТУПНИХ ОНОВЛЕНЬ.
 THE APP FROZE OR WENT BLANK|ЗАСТОСУНОК ЗАВИС АБО ПОРОЖНІЙ
