@@ -427,6 +427,9 @@ GOOD IS HARD TO SEE ON YOUR PANELS|КОЛІР НОРМИ ПОГАНО ВИДНО
 WARNINGS LOOK LIKE YOUR COLOUR|ПОПЕРЕДЖЕННЯ СХОЖІ НА ТВІЙ КОЛІР
 DANGER LOOKS LIKE YOUR COLOUR|НЕБЕЗПЕКА СХОЖА НА ТВІЙ КОЛІР
 WARNINGS AND DANGER LOOK ALIKE|ПОПЕРЕДЖЕННЯ Й НЕБЕЗПЕКА СХОЖІ
+DOWNLOAD IT IN YOUR BROWSER|ЗАВАНТАЖИТИ В БРАУЗЕРІ
+PATCH NOTES:|ЩО НОВОГО:
+THE SECURE CONNECTION TO GITHUB FAILED: CHECK YOUR PC'S DATE AND TIME, RUN WINDOWS UPDATE, THEN PRESS CHECK NOW|НЕ ВДАЛОСЯ ВСТАНОВИТИ ЗАХИЩЕНЕ З'ЄДНАННЯ З GITHUB: ПЕРЕВІРТЕ ДАТУ Й ЧАС НА ПК, ЗАПУСТІТЬ WINDOWS UPDATE, А ПОТІМ НАТИСНІТЬ ПЕРЕВІРИТИ
 YOUR SOUND|ВАШ ЗВУК
 REMOVE YOURS|ПРИБРАТИ СВІЙ
 YOUR SOUND PLAYS IN PLACE OF THE VOICE'S LINE. THE FILE STAYS ON THIS PC: MP3, WAV OR OGG, UP TO 10 SECONDS. ON DANGER REPORTS IT PLAYS FOR EVERY KIND OF REPORT.|ВАШ ЗВУК ГРАЄ ЗАМІСТЬ ФРАЗИ ГОЛОСУ. ФАЙЛ ЗАЛИШАЄТЬСЯ НА ЦЬОМУ ПК: MP3, WAV АБО OGG, ДО 10 СЕКУНД. ДЛЯ ПОВІДОМЛЕНЬ ПРО НЕБЕЗПЕКУ ВІН ГРАЄ ДЛЯ БУДЬ-ЯКОГО ВИДУ ПОВІДОМЛЕННЯ.
