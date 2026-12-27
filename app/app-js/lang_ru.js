@@ -337,6 +337,19 @@ LESS OFTEN|РЕЖЕ
 STEADY|РОВНО
 MORE OFTEN|ЧАЩЕ
 VOLUME|ГРОМКОСТЬ
+YOUR SOUND|ВАШ ЗВУК
+REMOVE YOURS|УБРАТЬ СВОЙ
+YOUR SOUND PLAYS IN PLACE OF THE VOICE'S LINE. THE FILE STAYS ON THIS PC: MP3, WAV OR OGG, UP TO 10 SECONDS. ON DANGER REPORTS IT PLAYS FOR EVERY KIND OF REPORT.|ВАШ ЗВУК ИГРАЕТ ВМЕСТО ФРАЗЫ ГОЛОСА. ФАЙЛ ОСТАЁТСЯ НА ЭТОМ ПК: MP3, WAV ИЛИ OGG, ДО 10 СЕКУНД. ДЛЯ СООБЩЕНИЙ ОБ ОПАСНОСТИ ОН ИГРАЕТ ПРИ ЛЮБОМ ВИДЕ СООБЩЕНИЯ.
+THAT FILE IS TOO BIG: 3 MB AT MOST|ФАЙЛ СЛИШКОМ БОЛЬШОЙ: НЕ БОЛЕЕ 3 МБ
+THE APP CAN'T PLAY THAT FILE. TRY AN MP3, WAV OR OGG|ПРИЛОЖЕНИЕ НЕ МОЖЕТ ВОСПРОИЗВЕСТИ ЭТОТ ФАЙЛ. ПОПРОБУЙТЕ MP3, WAV ИЛИ OGG
+THAT SOUND IS TOO LONG: 10 SECONDS AT MOST|ЗВУК СЛИШКОМ ДЛИННЫЙ: НЕ БОЛЕЕ 10 СЕКУНД
+COULDN'T SAVE THAT SOUND ON THIS PC|НЕ УДАЛОСЬ СОХРАНИТЬ ЗВУК НА ЭТОМ ПК
+SOUND OUTPUT|ВЫВОД ЗВУКА
+WHERE THE APP'S VOICE AND BEEPS PLAY · ONLY THIS APP CHANGES|ГДЕ ЗВУЧАТ ГОЛОС И СИГНАЛЫ ПРИЛОЖЕНИЯ · МЕНЯЕТСЯ ТОЛЬКО ЭТО ПРИЛОЖЕНИЕ
+WINDOWS DEFAULT|ПО УМОЛЧАНИЮ WINDOWS
+NOT CONNECTED: PLAYING ON THE WINDOWS DEFAULT|НЕ ПОДКЛЮЧЕНО: ЗВУК ИДЁТ НА УСТРОЙСТВО WINDOWS ПО УМОЛЧАНИЮ
+TOTAL PLAYTIME|ОБЩЕЕ ВРЕМЯ ИГРЫ
+TIME IN THE GAME WITH THE APP OPEN · ONLY YOU SEE IT|ВРЕМЯ В ИГРЕ С ОТКРЫТЫМ ПРИЛОЖЕНИЕМ · ВИДИТЕ ТОЛЬКО ВЫ
 SCREEN SHAPE|ФОРМА ЭКРАНА
 AUTO GOES BY THE WINDOW|АВТО ПОДСТРАИВАЕТСЯ ПОД ОКНО
 VERTICAL MAKES THE WINDOW TALL|ВЕРТИКАЛЬНО ДЕЛАЕТ ОКНО ВЫСОКИМ

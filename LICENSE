@@ -95,6 +95,15 @@ What Spooner Systems does with the game, so you can judge for yourself:
 
 6. WHAT LEAVES YOUR PC
 
+IN SHORT. The app runs on your PC. Live game data (your ship, health and where
+you are) is only passed on to the people you party with, and is never saved.
+The party server saves what the social features need: your player name and
+friend code and, if you sign in with Twitch or Discord, your friends list, your
+org and your player card. Mining or map details reach the developer only when
+you choose to send a report or share them. Friends, parties and orgs exist only
+inside Spooner Systems: they are not Star Citizen's own, and nothing is added to
+your game account. Everything else stays on your PC. The full list follows.
+
 Spooner Systems works on your own PC, and its page is only served to this PC,
 unless you switch on USE ON ANOTHER DEVICE (the first case below).
 It only sends something in these cases:
@@ -241,8 +250,27 @@ It only sends something in these cases:
   uexcorp.space, a players' site, for its lists. The request says nothing about
   you, but like any website it can see your internet address. Nothing is asked
   until you press one of them; after that they're refreshed about once a day.
+- Your player card (signed in): your profile picture is the one from your
+  Twitch or Discord account, fetched by the party server and kept there (or a
+  plain colour if you choose that); the app never sends a picture file of yours
+  for it. A bio you write is kept with your account. Both are shown to anyone
+  who opens your card. An org's banner and rank icons that its leaders add are
+  kept on the party server too, with anything hidden in the file taken out.
+- Thumbs up and down: after a beacon, you and the person who came can rate each
+  other. The party server keeps each rating for 180 days against the friend
+  code of the person rated, and player cards show the totals and the last few,
+  never who gave them.
+- Your own alert sounds (Settings > VOICE ALERTS > YOUR SOUND): this sends
+  nothing. The sound file you pick is kept on this PC only.
+- Total playtime (Settings > SOCIAL AND ACCOUNT): this sends nothing. It is
+  counted and kept on this PC only.
+- Sound output (Settings > VOICE ALERTS): this sends nothing. To list your sound
+  devices by name, the app's own window is allowed to see them, which Windows'
+  web engine treats as the same permission as a microphone. The app never opens
+  or listens to a microphone.
 Apart from what is listed above (player names and friend codes, shared scan
-numbers, signed-in accounts, waiting friend requests, who is in a party, looking-for-group groups,
+numbers, signed-in accounts with their player cards, ratings, places you add, Community Rep,
+waiting friend requests, who is in a party, looking-for-group groups,
 orgs, blocks and the counts), the party server saves nothing. It backs up what
 it saves at every restart and once a day, and keeps the newest 40 backups, so
 something deleted can stay in those for a while. The developer runs the party

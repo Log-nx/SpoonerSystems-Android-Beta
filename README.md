@@ -10,7 +10,7 @@ flight data, contracts and your own vitals on a second screen or in a floating
 window, so you can hide the in-game HUD and still see everything. Tap its
 buttons to press your own keybinds in the game.
 
-**Beta 0.2 (0.2.1): one version for everyone. The app updates itself to it, whichever version you were on.**
+**Beta 0.2 (0.2.2): one version for everyone. The app updates itself to it, whichever version you were on.**
 
 Unofficial and fan-made: not affiliated with, endorsed or supported by Cloud
 Imperium or Corsair (please don't ask CIG support about it). Star Citizen(R),
@@ -389,6 +389,13 @@ it and restarts. Your settings are kept.
 
 ## Good to know
 
+- **In short, what happens to your data:** the app runs on your PC. Live game data (your ship,
+  health and where you are) is only passed on to the people you party with, and is never saved.
+  The party server saves what the social features need: your player name and friend code and,
+  if you sign in with Twitch or Discord, your friends list, your org and your player card.
+  Mining or map details reach us only when you choose to send a report or share them. Friends,
+  parties and orgs exist only inside Spooner Systems. Everything else, including your own alert
+  sounds and your total playtime, stays on your PC. The full list is in LICENSE (section 6).
 - Everything runs on your PC, and the dash's own page is only served to this PC, plus the devices you add
   yourself with **USE ON ANOTHER DEVICE** (off until you switch it on).
   What does leave it is listed in LICENSE (section 6). Once a day the app tells

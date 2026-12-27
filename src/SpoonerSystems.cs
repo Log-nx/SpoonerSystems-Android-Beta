@@ -5869,6 +5869,11 @@ class DashForm : Form
         if (ServiceUp())
         {
             shown = "";
+            // (27 Dec) SOUND OUTPUT in VOICE ALERTS (js/audioout.js): the page lists the sound devices to play its voice on. The
+            // web engine only gives their NAMES to a page allowed the microphone - one switch for both. Nothing is opened by this,
+            // and the page never asks for a microphone (no getUserMedia anywhere in it). Our own page only: this origin.
+            try { core.Profile.SetPermissionStateAsync(CoreWebView2PermissionKind.Microphone, PageUrl.TrimEnd('/'), CoreWebView2PermissionState.Allow); }
+            catch (Exception ex) { Log("sound device names: not allowed (" + ex.Message + ")"); }
             core.Navigate(PageUrl + (IsGroupWin(solo) ? "group.html?host=window" : Solo ? "?solo=" + SoloQuery(solo) + "&host=window" : Windowed ? "?host=window" : ""));
             return;
         }
