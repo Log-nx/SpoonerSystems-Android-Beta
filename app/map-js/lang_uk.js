@@ -337,6 +337,76 @@ LESS OFTEN|РІДШЕ
 STEADY|РІВНОМІРНО
 MORE OFTEN|ЧАСТІШЕ
 VOLUME|ГУЧНІСТЬ
+THEME|ТЕМА
+THE COLOURS OF THE WHOLE APP · TAP ONE TO USE IT|КОЛЬОРИ ВСЬОГО ЗАСТОСУНКУ · НАТИСНИ, ЩОБ ЗАСТОСУВАТИ
+MAKE A THEME|СТВОРИТИ ТЕМУ
+BACK TO SPOONER|НАЗАД ДО SPOONER
+USE THIS CODE|ЗАСТОСУВАТИ ЦЕЙ КОД
+CHOOSE A FILE|ВИБРАТИ ФАЙЛ
+PASTE A THEME CODE, OR CHOOSE A THEME FILE. YOU SEE IT ON YOUR DASH BEFORE YOU KEEP IT.|ВСТАВ КОД ТЕМИ АБО ВИБЕРИ ФАЙЛ ТЕМИ. ТИ ПОБАЧИШ ЇЇ НА СВОЄМУ ДАШБОРДІ, ПЕРШ НІЖ ЗАЛИШИТИ.
+USE|ЗАСТОСУВАТИ
+MAKE A COPY|ЗРОБИТИ КОПІЮ
+RENAME|ПЕРЕЙМЕНУВАТИ
+COPY CODE|КОПІЮВАТИ КОД
+TAP AGAIN TO DELETE|НАТИСНИ ЩЕ РАЗ, ЩОБ ВИДАЛИТИ
+A THEME IS ONLY COLOURS AND ONE OF THE APP'S OWN BACKGROUNDS: IT CAN'T CARRY CODE, LINKS OR PICTURES. YOUR OWN PICTURE STAYS ON THIS PC AND IS NEVER PART OF A THEME YOU SHARE.|ТЕМА — ЦЕ ЛИШЕ КОЛЬОРИ ТА ОДИН ІЗ ФОНІВ ЗАСТОСУНКУ: У НІЙ НЕ МОЖЕ БУТИ КОДУ, ПОСИЛАНЬ ЧИ ЗОБРАЖЕНЬ. ТВОЄ ЗОБРАЖЕННЯ ЗАЛИШАЄТЬСЯ НА ЦЬОМУ PC І НІКОЛИ НЕ ПОТРАПЛЯЄ В ТЕМУ, ЯКОЮ ТИ ДІЛИШСЯ.
+BACK TO THE SPOONER THEME|НАЗАД ДО ТЕМИ SPOONER
+CODE COPIED|КОД СКОПІЙОВАНО
+CODE COPIED · YOUR PICTURE ISN'T IN IT|КОД СКОПІЙОВАНО · ТВОГО ЗОБРАЖЕННЯ В НЬОМУ НЕМАЄ
+THE CODE COULDN'T BE COPIED|НЕ ВДАЛОСЯ СКОПІЮВАТИ КОД
+THAT'S TOO BIG TO BE A THEME|ЦЕ ЗАВЕЛИКЕ ДЛЯ ТЕМИ
+THAT THEME IS FOR A NEWER APP: UPDATE FIRST|ЦЯ ТЕМА ДЛЯ НОВІШОЇ ВЕРСІЇ: СПЕРШУ ОНОВИСЬ
+THAT ISN'T A SPOONER SYSTEMS THEME|ЦЕ НЕ ТЕМА SPOONER SYSTEMS
+THAT FILE COULDN'T BE READ|НЕ ВДАЛОСЯ ПРОЧИТАТИ ФАЙЛ
+YOUR PICTURE ISN'T IN THE FILE|ТВОГО ЗОБРАЖЕННЯ НЕМАЄ У ФАЙЛІ
+GIVE YOUR THEME A NAME|ДАЙ ТЕМІ НАЗВУ
+THAT THEME COULDN'T BE SAVED|НЕ ВДАЛОСЯ ЗБЕРЕГТИ ТЕМУ
+YOU HAVE 24 THEMES: DELETE ONE FIRST|У ТЕБЕ 24 ТЕМИ: СПЕРШУ ВИДАЛИ ОДНУ
+THEME KEPT|ТЕМУ ЗАЛИШЕНО
+THEME SAVED|ТЕМУ ЗБЕРЕЖЕНО
+USE A PNG, JPG OR WEBP PICTURE|ВИКОРИСТАЙ ЗОБРАЖЕННЯ PNG, JPG АБО WEBP
+THAT PICTURE COULDN'T BE OPENED|НЕ ВДАЛОСЯ ВІДКРИТИ ЗОБРАЖЕННЯ
+THAT PICTURE COULDN'T BE KEPT|НЕ ВДАЛОСЯ ЗАЛИШИТИ ЗОБРАЖЕННЯ
+AS IT IS NOW|ЯК ЗАРАЗ
+FIX IT|ВИПРАВИТИ
+EASY TO READ|ЛЕГКО ЧИТАТИ
+TRY IT ON|ПРИМІРЯТИ
+A THEME TO TRY|ТЕМА НА ПРОБУ
+THIS IS HOW IT LOOKS ON YOUR DASH. NOTHING IS KEPT UNTIL YOU PRESS KEEP.|ТАК ЦЕ ВИГЛЯДАЄ НА ТВОЄМУ ДАШБОРДІ. НІЧОГО НЕ ЗБЕРЕЖЕТЬСЯ, ДОКИ НЕ НАТИСНЕШ ЗАЛИШИТИ.
+KEEP|ЗАЛИШИТИ
+YOUR COLOUR|ТВІЙ КОЛІР
+PICK ONE AND THE APP WORKS OUT THE REST.|ВИБЕРИ ОДИН, А ЗАСТОСУНОК ДОБЕРЕ РЕШТУ.
+DARKER|ТЕМНІШЕ
+LIGHTER|СВІТЛІШЕ
+SUBTLE|М'ЯКО
+BOLD|ЯСКРАВО
+BACKGROUND|ФОН
+MY PICTURE|МОЄ ЗОБРАЖЕННЯ
+USE MY OWN PICTURE|ВЗЯТИ СВОЄ ЗОБРАЖЕННЯ
+YOUR PICTURE IS CROPPED TO FIT AND DIMMED SO THE NUMBERS STAY READABLE. IT STAYS ON THIS PC.|ТВОЄ ЗОБРАЖЕННЯ ОБРІЗАЄТЬСЯ ЗА РОЗМІРОМ І ЗАТЕМНЮЄТЬСЯ, ЩОБ ЦИФРИ ЧИТАЛИСЯ. ВОНО ЗАЛИШАЄТЬСЯ НА ЦЬОМУ PC.
+SOLID PANELS|ЩІЛЬНІ ПАНЕЛІ
+MORE OPTIONS|БІЛЬШЕ НАЛАШТУВАНЬ
+NAME|НАЗВА
+MADE BY (IF YOU LIKE)|АВТОР (ЯКЩО ХОЧЕШ)
+UNDO|ПОВЕРНУТИ
+PLAIN|БЕЗ ВІЗЕРУНКА
+HIVE|СТІЛЬНИКИ
+GRID|СІТКА
+LINES|ЛІНІЇ
+WAVES|ХВИЛІ
+STARS|ЗІРКИ
+HEARTS|СЕРЦЯ
+ARROWS|СТРІЛКИ
+TEXT|ТЕКСТ
+TEXT IS HARD TO READ ON YOUR PANELS|ТЕКСТ ВАЖКО ЧИТАТИ НА ТВОЇХ ПАНЕЛЯХ
+SMALL LABELS ARE HARD TO READ ON YOUR PANELS|ДРІБНІ ПІДПИСИ ВАЖКО ЧИТАТИ НА ТВОЇХ ПАНЕЛЯХ
+YOUR COLOUR IS HARD TO SEE ON YOUR PANELS|ТВІЙ КОЛІР ПОГАНО ВИДНО НА ТВОЇХ ПАНЕЛЯХ
+WARNINGS ARE HARD TO SEE ON YOUR PANELS|ПОПЕРЕДЖЕННЯ ПОГАНО ВИДНО НА ТВОЇХ ПАНЕЛЯХ
+DANGER IS HARD TO SEE ON YOUR PANELS|НЕБЕЗПЕКУ ПОГАНО ВИДНО НА ТВОЇХ ПАНЕЛЯХ
+GOOD IS HARD TO SEE ON YOUR PANELS|КОЛІР НОРМИ ПОГАНО ВИДНО НА ТВОЇХ ПАНЕЛЯХ
+WARNINGS LOOK LIKE YOUR COLOUR|ПОПЕРЕДЖЕННЯ СХОЖІ НА ТВІЙ КОЛІР
+DANGER LOOKS LIKE YOUR COLOUR|НЕБЕЗПЕКА СХОЖА НА ТВІЙ КОЛІР
+WARNINGS AND DANGER LOOK ALIKE|ПОПЕРЕДЖЕННЯ Й НЕБЕЗПЕКА СХОЖІ
 YOUR SOUND|ВАШ ЗВУК
 REMOVE YOURS|ПРИБРАТИ СВІЙ
 YOUR SOUND PLAYS IN PLACE OF THE VOICE'S LINE. THE FILE STAYS ON THIS PC: MP3, WAV OR OGG, UP TO 10 SECONDS. ON DANGER REPORTS IT PLAYS FOR EVERY KIND OF REPORT.|ВАШ ЗВУК ГРАЄ ЗАМІСТЬ ФРАЗИ ГОЛОСУ. ФАЙЛ ЗАЛИШАЄТЬСЯ НА ЦЬОМУ ПК: MP3, WAV АБО OGG, ДО 10 СЕКУНД. ДЛЯ ПОВІДОМЛЕНЬ ПРО НЕБЕЗПЕКУ ВІН ГРАЄ ДЛЯ БУДЬ-ЯКОГО ВИДУ ПОВІДОМЛЕННЯ.

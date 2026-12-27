@@ -337,6 +337,76 @@ LESS OFTEN|РЕЖЕ
 STEADY|РОВНО
 MORE OFTEN|ЧАЩЕ
 VOLUME|ГРОМКОСТЬ
+THEME|ТЕМА
+THE COLOURS OF THE WHOLE APP · TAP ONE TO USE IT|ЦВЕТА ВСЕГО ПРИЛОЖЕНИЯ · НАЖМИ, ЧТОБЫ ПРИМЕНИТЬ
+MAKE A THEME|СОЗДАТЬ ТЕМУ
+BACK TO SPOONER|ВЕРНУТЬСЯ К SPOONER
+USE THIS CODE|ПРИМЕНИТЬ ЭТОТ КОД
+CHOOSE A FILE|ВЫБРАТЬ ФАЙЛ
+PASTE A THEME CODE, OR CHOOSE A THEME FILE. YOU SEE IT ON YOUR DASH BEFORE YOU KEEP IT.|ВСТАВЬ КОД ТЕМЫ ИЛИ ВЫБЕРИ ФАЙЛ ТЕМЫ. ТЫ УВИДИШЬ ЕЁ НА СВОЁМ ДАШБОРДЕ, ПРЕЖДЕ ЧЕМ ОСТАВИТЬ.
+USE|ПРИМЕНИТЬ
+MAKE A COPY|СДЕЛАТЬ КОПИЮ
+RENAME|ПЕРЕИМЕНОВАТЬ
+COPY CODE|КОПИРОВАТЬ КОД
+TAP AGAIN TO DELETE|НАЖМИ ЕЩЁ РАЗ, ЧТОБЫ УДАЛИТЬ
+A THEME IS ONLY COLOURS AND ONE OF THE APP'S OWN BACKGROUNDS: IT CAN'T CARRY CODE, LINKS OR PICTURES. YOUR OWN PICTURE STAYS ON THIS PC AND IS NEVER PART OF A THEME YOU SHARE.|ТЕМА — ЭТО ТОЛЬКО ЦВЕТА И ОДИН ИЗ ФОНОВ ПРИЛОЖЕНИЯ: В НЕЙ НЕ МОЖЕТ БЫТЬ КОДА, ССЫЛОК ИЛИ КАРТИНОК. ТВОЯ КАРТИНКА ОСТАЁТСЯ НА ЭТОМ PC И НИКОГДА НЕ ПОПАДАЕТ В ТЕМУ, КОТОРОЙ ТЫ ДЕЛИШЬСЯ.
+BACK TO THE SPOONER THEME|ВЕРНУТЬСЯ К ТЕМЕ SPOONER
+CODE COPIED|КОД СКОПИРОВАН
+CODE COPIED · YOUR PICTURE ISN'T IN IT|КОД СКОПИРОВАН · ТВОЕЙ КАРТИНКИ В НЁМ НЕТ
+THE CODE COULDN'T BE COPIED|НЕ УДАЛОСЬ СКОПИРОВАТЬ КОД
+THAT'S TOO BIG TO BE A THEME|СЛИШКОМ БОЛЬШОЕ ДЛЯ ТЕМЫ
+THAT THEME IS FOR A NEWER APP: UPDATE FIRST|ЭТА ТЕМА ДЛЯ БОЛЕЕ НОВОЙ ВЕРСИИ: СНАЧАЛА ОБНОВИСЬ
+THAT ISN'T A SPOONER SYSTEMS THEME|ЭТО НЕ ТЕМА SPOONER SYSTEMS
+THAT FILE COULDN'T BE READ|НЕ УДАЛОСЬ ПРОЧИТАТЬ ФАЙЛ
+YOUR PICTURE ISN'T IN THE FILE|ТВОЕЙ КАРТИНКИ НЕТ В ФАЙЛЕ
+GIVE YOUR THEME A NAME|ДАЙ ТЕМЕ НАЗВАНИЕ
+THAT THEME COULDN'T BE SAVED|НЕ УДАЛОСЬ СОХРАНИТЬ ТЕМУ
+YOU HAVE 24 THEMES: DELETE ONE FIRST|У ТЕБЯ 24 ТЕМЫ: СНАЧАЛА УДАЛИ ОДНУ
+THEME KEPT|ТЕМА ОСТАВЛЕНА
+THEME SAVED|ТЕМА СОХРАНЕНА
+USE A PNG, JPG OR WEBP PICTURE|ИСПОЛЬЗУЙ КАРТИНКУ PNG, JPG ИЛИ WEBP
+THAT PICTURE COULDN'T BE OPENED|НЕ УДАЛОСЬ ОТКРЫТЬ КАРТИНКУ
+THAT PICTURE COULDN'T BE KEPT|НЕ УДАЛОСЬ ОСТАВИТЬ КАРТИНКУ
+AS IT IS NOW|КАК СЕЙЧАС
+FIX IT|ИСПРАВИТЬ
+EASY TO READ|ЛЕГКО ЧИТАТЬ
+TRY IT ON|ПРИМЕРИТЬ
+A THEME TO TRY|ТЕМА НА ПРОБУ
+THIS IS HOW IT LOOKS ON YOUR DASH. NOTHING IS KEPT UNTIL YOU PRESS KEEP.|ТАК ЭТО ВЫГЛЯДИТ НА ТВОЁМ ДАШБОРДЕ. НИЧЕГО НЕ СОХРАНИТСЯ, ПОКА НЕ НАЖМЁШЬ ОСТАВИТЬ.
+KEEP|ОСТАВИТЬ
+YOUR COLOUR|ТВОЙ ЦВЕТ
+PICK ONE AND THE APP WORKS OUT THE REST.|ВЫБЕРИ ОДИН, А ПРИЛОЖЕНИЕ ПОДБЕРЁТ ОСТАЛЬНОЕ.
+DARKER|ТЕМНЕЕ
+LIGHTER|СВЕТЛЕЕ
+SUBTLE|МЯГКО
+BOLD|ЯРКО
+BACKGROUND|ФОН
+MY PICTURE|МОЯ КАРТИНКА
+USE MY OWN PICTURE|ВЗЯТЬ СВОЮ КАРТИНКУ
+YOUR PICTURE IS CROPPED TO FIT AND DIMMED SO THE NUMBERS STAY READABLE. IT STAYS ON THIS PC.|ТВОЯ КАРТИНКА ОБРЕЗАЕТСЯ ПО РАЗМЕРУ И ЗАТЕМНЯЕТСЯ, ЧТОБЫ ЦИФРЫ ЧИТАЛИСЬ. ОНА ОСТАЁТСЯ НА ЭТОМ PC.
+SOLID PANELS|ПЛОТНЫЕ ПАНЕЛИ
+MORE OPTIONS|ЕЩЁ НАСТРОЙКИ
+NAME|НАЗВАНИЕ
+MADE BY (IF YOU LIKE)|АВТОР (ЕСЛИ ХОЧЕШЬ)
+UNDO|ОТМЕНИТЬ
+PLAIN|БЕЗ УЗОРА
+HIVE|СОТЫ
+GRID|СЕТКА
+LINES|ЛИНИИ
+WAVES|ВОЛНЫ
+STARS|ЗВЁЗДЫ
+HEARTS|СЕРДЦА
+ARROWS|СТРЕЛКИ
+TEXT|ТЕКСТ
+TEXT IS HARD TO READ ON YOUR PANELS|ТЕКСТ ПЛОХО ЧИТАЕТСЯ НА ТВОИХ ПАНЕЛЯХ
+SMALL LABELS ARE HARD TO READ ON YOUR PANELS|МЕЛКИЕ ПОДПИСИ ПЛОХО ЧИТАЮТСЯ НА ТВОИХ ПАНЕЛЯХ
+YOUR COLOUR IS HARD TO SEE ON YOUR PANELS|ТВОЙ ЦВЕТ ПЛОХО ВИДЕН НА ТВОИХ ПАНЕЛЯХ
+WARNINGS ARE HARD TO SEE ON YOUR PANELS|ПРЕДУПРЕЖДЕНИЯ ПЛОХО ВИДНЫ НА ТВОИХ ПАНЕЛЯХ
+DANGER IS HARD TO SEE ON YOUR PANELS|ОПАСНОСТЬ ПЛОХО ВИДНА НА ТВОИХ ПАНЕЛЯХ
+GOOD IS HARD TO SEE ON YOUR PANELS|ЦВЕТ НОРМЫ ПЛОХО ВИДЕН НА ТВОИХ ПАНЕЛЯХ
+WARNINGS LOOK LIKE YOUR COLOUR|ПРЕДУПРЕЖДЕНИЯ ПОХОЖИ НА ТВОЙ ЦВЕТ
+DANGER LOOKS LIKE YOUR COLOUR|ОПАСНОСТЬ ПОХОЖА НА ТВОЙ ЦВЕТ
+WARNINGS AND DANGER LOOK ALIKE|ПРЕДУПРЕЖДЕНИЯ И ОПАСНОСТЬ ПОХОЖИ
 YOUR SOUND|ВАШ ЗВУК
 REMOVE YOURS|УБРАТЬ СВОЙ
 YOUR SOUND PLAYS IN PLACE OF THE VOICE'S LINE. THE FILE STAYS ON THIS PC: MP3, WAV OR OGG, UP TO 10 SECONDS. ON DANGER REPORTS IT PLAYS FOR EVERY KIND OF REPORT.|ВАШ ЗВУК ИГРАЕТ ВМЕСТО ФРАЗЫ ГОЛОСА. ФАЙЛ ОСТАЁТСЯ НА ЭТОМ ПК: MP3, WAV ИЛИ OGG, ДО 10 СЕКУНД. ДЛЯ СООБЩЕНИЙ ОБ ОПАСНОСТИ ОН ИГРАЕТ ПРИ ЛЮБОМ ВИДЕ СООБЩЕНИЯ.
