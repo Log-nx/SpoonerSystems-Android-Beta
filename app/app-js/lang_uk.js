@@ -425,6 +425,23 @@ GOOD IS HARD TO SEE ON YOUR PANELS|КОЛІР НОРМИ ПОГАНО ВИДНО
 WARNINGS LOOK LIKE YOUR COLOUR|ПОПЕРЕДЖЕННЯ СХОЖІ НА ТВІЙ КОЛІР
 DANGER LOOKS LIKE YOUR COLOUR|НЕБЕЗПЕКА СХОЖА НА ТВІЙ КОЛІР
 WARNINGS AND DANGER LOOK ALIKE|ПОПЕРЕДЖЕННЯ Й НЕБЕЗПЕКА СХОЖІ
+PEOPLE ANSWERED|ВІДГУКНУЛИСЯ
+REINFORCED|ПІДКРІПЛЕННЯ ПРИБУЛО
+REFUELLED|ЗАПРАВЛЕНО
+MINERS HELPED|ДОПОМОГА ШАХТАРЯМ
+HAULS HELPED|ДОПОМОГА З ВАНТАЖЕМ
+TAXI RIDES|ПОЇЗДКИ НА ТАКСІ
+LFG MADE|СТВОРЕНО LFG
+THE DANGER REPORT|ЗВЕДЕННЯ НЕБЕЗПЕК
+DANGER REPORTS THIS WEEK SO FAR|ПОВІДОМЛЕНЬ ПРО НЕБЕЗПЕКУ ЦЬОГО ТИЖНЯ
+ALL QUIET THIS WEEK. SUSPICIOUSLY QUIET.|ЦЬОГО ТИЖНЯ ТИХО. ПІДОЗРІЛО ТИХО.
+HOTTEST SPOT THIS WEEK · MAYBE TAKE THE SCENIC ROUTE|НАЙГАРЯЧІШЕ МІСЦЕ ТИЖНЯ · МОЖЕ, КРАЩЕ В ОБ'ЇЗД
+OPEN RIGHT NOW|ВІДКРИТО ЗАРАЗ
+PROCESSOR (CPU)|ПРОЦЕСОР (CPU)
+GRAPHICS CARD (GPU)|ВІДЕОКАРТА (GPU)
+MEMORY (RAM)|ПАМ'ЯТЬ (RAM)
+NUMBER SIZE|РОЗМІР ЧИСЕЛ
+THE BIG NUMBERS IN PANELS · SMALLER LEAVES MORE ROOM AROUND THEM|ВЕЛИКІ ЧИСЛА НА ПАНЕЛЯХ · МЕНШЕ — БІЛЬШЕ МІСЦЯ НАВКОЛО
 HAULING BEACON|СИГНАЛ ВАНТАЖОПЕРЕВЕЗЕННЯ
 NEED HAULING HELP|ДОПОМОГА З ВАНТАЖЕМ
 TAXI BEACON|СИГНАЛ ТАКСІ
