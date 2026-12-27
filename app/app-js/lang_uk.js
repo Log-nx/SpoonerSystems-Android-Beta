@@ -337,6 +337,26 @@ LESS OFTEN|РІДШЕ
 STEADY|РІВНОМІРНО
 MORE OFTEN|ЧАСТІШЕ
 VOLUME|ГУЧНІСТЬ
+FONT|ШРИФТ
+THE LETTERS ACROSS THE APP · FITTED TO THE PANELS FOR YOU|ЛІТЕРИ В УСЬОМУ ЗАСТОСУНКУ · ПІДІГНАНІ ПІД ПАНЕЛІ ЗА ВАС
+USE MY OWN FONT|ВИКОРИСТАТИ ВЛАСНИЙ ШРИФТ
+MY FONT|МІЙ ШРИФТ
+YOUR MIX|ВАШ НАБІР
+FONT SIZE|РОЗМІР ШРИФТУ
+IF YOUR FONT RUNS BIG OR SMALL|ЯКЩО ВАШ ШРИФТ ЗАВЕЛИКИЙ АБО ЗАМАЛИЙ
+MORE FONT OPTIONS|БІЛЬШЕ НАЛАШТУВАНЬ ШРИФТУ
+LABELS AND TITLES|ПІДПИСИ ТА ЗАГОЛОВКИ
+TABS, PANEL TITLES, BUTTONS, SETTINGS|ВКЛАДКИ, ЗАГОЛОВКИ ПАНЕЛЕЙ, КНОПКИ, НАЛАШТУВАННЯ
+NUMBERS AND TEXT|ЧИСЛА ТА ТЕКСТ
+THE BIG NUMBERS, NAMES, SENTENCES|ВЕЛИКІ ЧИСЛА, ІМЕНА, РЕЧЕННЯ
+CODES AND READOUTS|КОДИ ТА ПОКАЗНИКИ
+TIMES, THE EVENT LOG|ЧАС, ЖУРНАЛ ПОДІЙ
+NUMBERS IN YOUR FONT|ЧИСЛА ВАШИМ ШРИФТОМ
+OFF KEEPS THE BIG NUMBERS STEADY AS THEY CHANGE|ВИМК: ВЕЛИКІ ЧИСЛА НЕ СМИКАЮТЬСЯ, КОЛИ ЗМІНЮЮТЬСЯ
+YOUR OWN FONT STAYS ON THIS PC AND MAY NOT FIT EVERYWHERE. FONT SIZE HELPS, AND BACK TO SPOONER PUTS IT ALL BACK.|ВАШ ШРИФТ ЗАЛИШАЄТЬСЯ НА ЦЬОМУ PC І МОЖЕ ПІДІЙТИ НЕ ВСЮДИ. РОЗМІР ШРИФТУ ДОПОМОЖЕ, А НАЗАД ДО SPOONER ПОВЕРНЕ ВСЕ ЯК БУЛО.
+USE A TTF, OTF OR WOFF FONT FILE|ВИБЕРІТЬ ФАЙЛ ШРИФТУ TTF, OTF АБО WOFF
+THAT FONT COULDN'T BE OPENED|НЕ ВДАЛОСЯ ВІДКРИТИ ЦЕЙ ШРИФТ
+REMOVE MY FONT|ВИДАЛИТИ МІЙ ШРИФТ
 THEME|ТЕМА
 THE COLOURS OF THE WHOLE APP · TAP ONE TO USE IT|КОЛЬОРИ ВСЬОГО ЗАСТОСУНКУ · НАТИСНИ, ЩОБ ЗАСТОСУВАТИ
 MAKE A THEME|СТВОРИТИ ТЕМУ
