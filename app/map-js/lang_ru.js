@@ -366,9 +366,7 @@ CHOOSE A FILE|ВЫБРАТЬ ФАЙЛ
 PASTE A THEME CODE, OR CHOOSE A THEME FILE. YOU SEE IT ON YOUR DASH BEFORE YOU KEEP IT.|ВСТАВЬ КОД ТЕМЫ ИЛИ ВЫБЕРИ ФАЙЛ ТЕМЫ. ТЫ УВИДИШЬ ЕЁ НА СВОЁМ ДАШБОРДЕ, ПРЕЖДЕ ЧЕМ ОСТАВИТЬ.
 USE|ПРИМЕНИТЬ
 MAKE A COPY|СДЕЛАТЬ КОПИЮ
-RENAME|ПЕРЕИМЕНОВАТЬ
 COPY CODE|КОПИРОВАТЬ КОД
-TAP AGAIN TO DELETE|НАЖМИ ЕЩЁ РАЗ, ЧТОБЫ УДАЛИТЬ
 A THEME IS ONLY COLOURS AND ONE OF THE APP'S OWN BACKGROUNDS: IT CAN'T CARRY CODE, LINKS OR PICTURES. YOUR OWN PICTURE STAYS ON THIS PC AND IS NEVER PART OF A THEME YOU SHARE.|ТЕМА — ЭТО ТОЛЬКО ЦВЕТА И ОДИН ИЗ ФОНОВ ПРИЛОЖЕНИЯ: В НЕЙ НЕ МОЖЕТ БЫТЬ КОДА, ССЫЛОК ИЛИ КАРТИНОК. ТВОЯ КАРТИНКА ОСТАЁТСЯ НА ЭТОМ PC И НИКОГДА НЕ ПОПАДАЕТ В ТЕМУ, КОТОРОЙ ТЫ ДЕЛИШЬСЯ.
 BACK TO THE SPOONER THEME|ВЕРНУТЬСЯ К ТЕМЕ SPOONER
 CODE COPIED|КОД СКОПИРОВАН
@@ -427,9 +425,98 @@ GOOD IS HARD TO SEE ON YOUR PANELS|ЦВЕТ НОРМЫ ПЛОХО ВИДЕН Н�
 WARNINGS LOOK LIKE YOUR COLOUR|ПРЕДУПРЕЖДЕНИЯ ПОХОЖИ НА ТВОЙ ЦВЕТ
 DANGER LOOKS LIKE YOUR COLOUR|ОПАСНОСТЬ ПОХОЖА НА ТВОЙ ЦВЕТ
 WARNINGS AND DANGER LOOK ALIKE|ПРЕДУПРЕЖДЕНИЯ И ОПАСНОСТЬ ПОХОЖИ
+SHOW THEM OVER THE GAME|ПОКАЗЫВАТЬ ПОВЕРХ ИГРЫ
+AT THE TOP OF YOUR MAIN SCREEN|ВВЕРХУ ГЛАВНОГО ЭКРАНА
+REFINERY ORDERS|ЗАКАЗЫ ПЕРЕРАБОТКИ
+WHEN AN ORDER IS READY TO COLLECT|КОГДА ЗАКАЗ ГОТОВ К ВЫДАЧЕ
+SEE WHAT ONE LOOKS LIKE|ПОСМОТРЕТЬ, КАК ОНО ВЫГЛЯДИТ
+WARNINGS FROM OTHER PILOTS, AND WHAT THE APP ASKS YOU|ПРЕДУПРЕЖДЕНИЯ ОТ ДРУГИХ ПИЛОТОВ И ВОПРОСЫ ПРИЛОЖЕНИЯ
+ALL DANGER REPORTS|ВСЕ СООБЩЕНИЯ ОБ ОПАСНОСТИ
+OFF: NO WARNINGS AND NO QUESTIONS, ON ANY PAGE|ВЫКЛ: НИКАКИХ ПРЕДУПРЕЖДЕНИЙ И ВОПРОСОВ, НИ НА ОДНОЙ СТРАНИЦЕ
+DANGER AHEAD OR NEAR YOU|УГРОЗА ВПЕРЕДИ ИЛИ РЯДОМ
+A WARNING WHEN SOMEONE HAS REPORTED DANGER ON YOUR WAY, OR WHERE YOU ARE|ПРЕДУПРЕЖДЕНИЕ, КОГДА КТО-ТО СООБЩИЛ ОБ ОПАСНОСТИ НА ВАШЕМ ПУТИ ИЛИ ТАМ, ГДЕ ВЫ НАХОДИТЕСЬ
+STILL THERE?|ВСЁ ЕЩЁ ТАМ?
+ONCE YOU'RE THROUGH, ASKS IF THE DANGER IS STILL THERE|КОГДА ВЫ ПРОЙДЁТЕ, СПРОСИТ, ОСТАЛАСЬ ЛИ ОПАСНОСТЬ
+DEATH REPORT|СООБЩЕНИЕ О ГИБЕЛИ
+WHEN YOU GO DOWN, ASKS IF YOU WANT TO REPORT WHAT HAPPENED. NOTHING IS SENT UNLESS YOU SAY SO|ЕСЛИ ВАС ВЫВЕЛИ ИЗ СТРОЯ, СПРОСИТ, ХОТИТЕ ЛИ ВЫ СООБЩИТЬ О СЛУЧИВШЕМСЯ. БЕЗ ВАШЕГО СОГЛАСИЯ НИЧЕГО НЕ ОТПРАВЛЯЕТСЯ
+OFF: THEY ONLY SHOW IN THE APP|ВЫКЛ: ПОКАЗЫВАЮТСЯ ТОЛЬКО В ПРИЛОЖЕНИИ
+THIS IS A TEST|ЭТО ТЕСТ
+Danger reports look like this.|Так выглядят сообщения об опасности.
+GAME SERVER|ИГРОВОЙ СЕРВЕР
+LAST 10 MINUTES|ПОСЛЕДНИЕ 10 МИНУТ
+SERVER FRAME RATE|ЧАСТОТА КАДРОВ СЕРВЕРА
+YOUR FRAME RATE|ВАША ЧАСТОТА КАДРОВ
+BEST FRAME|ЛУЧШИЙ КАДР
+WORST FRAME|ХУДШИЙ КАДР
+HITCHES|ПОДВИСАНИЯ
+UNIVERSE TIME|ВРЕМЯ ВСЕЛЕННОЙ
+YOUR CONNECTION|ВАШЕ СОЕДИНЕНИЕ
+PACKET LOSS|ПОТЕРЯ ПАКЕТОВ
+DOWNLOAD|ЗАГРУЗКА
+UPLOAD|ОТДАЧА
+YOUR PC|ВАШ PC
+FRAME|КАДР
+GRAPHICS CARD|ВИДЕОКАРТА
+MAIN THREAD|ГЛАВНЫЙ ПОТОК
+RENDER THREAD|ПОТОК РЕНДЕРА
+VIDEO MEMORY|ВИДЕОПАМЯТЬ
+THIS SERVER, THIS SESSION|ЭТОТ СЕРВЕР, ЭТА СЕССИЯ
+TIME ON THIS SERVER|ВРЕМЯ НА ЭТОМ СЕРВЕРЕ
+SERVER FRAME RATE, AVERAGE|ЧАСТОТА КАДРОВ СЕРВЕРА, СРЕДНЯЯ
+SERVER FRAME RATE, LOWEST|ЧАСТОТА КАДРОВ СЕРВЕРА, МИНИМУМ
+TIME STRUGGLING|ВРЕМЯ С ПРОСАДКАМИ
+WORST HITCH|ХУДШЕЕ ПОДВИСАНИЕ
+PING, AVERAGE|ПИНГ, СРЕДНИЙ
+PING, HIGHEST|ПИНГ, МАКСИМУМ
+SERVERS THIS SESSION|СЕРВЕРОВ ЗА СЕССИЮ
+RUNNING SMOOTHLY|РАБОТАЕТ ПЛАВНО
+A LITTLE SLOW|НЕМНОГО ТОРМОЗИТ
+STRUGGLING|ЕЛЕ СПРАВЛЯЕТСЯ
+BARELY MOVING|ПОЧТИ СТОИТ
+LOOKS HEALTHY|ВСЁ В ПОРЯДКЕ
+A BIT SLOW|МЕДЛЕННОВАТО
+LAGGY|ЛАГАЕТ
+LOSING PACKETS|ТЕРЯЕТ ПАКЕТЫ
+HELD BACK BY THE GRAPHICS CARD|УПИРАЕТСЯ В ВИДЕОКАРТУ
+HELD BACK BY THE PROCESSOR|УПИРАЕТСЯ В ПРОЦЕССОР
+NO SERVER DATA YET|ДАННЫХ СЕРВЕРА ПОКА НЕТ
+DEMO NUMBERS|ДЕМО-ЦИФРЫ
 DOWNLOAD IT IN YOUR BROWSER|СКАЧАТЬ В БРАУЗЕРЕ
 PATCH NOTES:|ЧТО НОВОГО:
 THE SECURE CONNECTION TO GITHUB FAILED: CHECK YOUR PC'S DATE AND TIME, RUN WINDOWS UPDATE, THEN PRESS CHECK NOW|НЕ УДАЛОСЬ УСТАНОВИТЬ ЗАЩИЩЁННОЕ СОЕДИНЕНИЕ С GITHUB: ПРОВЕРЬТЕ ДАТУ И ВРЕМЯ НА ПК, ЗАПУСТИТЕ ЦЕНТР ОБНОВЛЕНИЯ WINDOWS, ЗАТЕМ НАЖМИТЕ ПРОВЕРИТЬ
+YOUR SOUNDS|ВАШИ ЗВУКИ
+SOUNDS ON THIS PC: {#}|ЗВУКИ НА ЭТОМ PC: {#}
+NONE YET. ADD SOME, THEN PICK ONE ON ANY ALERT BELOW|ПОКА НИЧЕГО НЕТ. ДОБАВЬТЕ ЗВУКИ, ЗАТЕМ ВЫБЕРИТЕ ОДИН ДЛЯ ЛЮБОГО ОПОВЕЩЕНИЯ НИЖЕ
+ADD SOUNDS|ДОБАВИТЬ ЗВУКИ
+SHOW THEM|ПОКАЗАТЬ
+HIDE THEM|СКРЫТЬ
+ALERTS USING IT: {#}|ОПОВЕЩЕНИЙ С НИМ: {#}
+NOT USED|НЕ ИСПОЛЬЗУЕТСЯ
+PLAY|ПРОСЛУШАТЬ
+SOUND LOADOUT|НАБОР ЗВУКОВ
+WHICH SOUND IS ON WHICH ALERT, SAVED UNDER A NAME|КАКОЙ ЗВУК НА КАКОМ ОПОВЕЩЕНИИ, СОХРАНЕНО ПОД ИМЕНЕМ
+MY SOUNDS|МОИ ЗВУКИ
+SAVE AS NEW|СОХРАНИТЬ КАК НОВЫЙ
+RENAME|ПЕРЕИМЕНОВАТЬ
+TAP AGAIN TO DELETE|НАЖМИ ЕЩЁ РАЗ, ЧТОБЫ УДАЛИТЬ
+THE VOICE'S LINE|ФРАЗА ГОЛОСА
++ ADD A SOUND|+ ДОБАВИТЬ ЗВУК
+SOUNDS ADDED: {#}|ДОБАВЛЕНО ЗВУКОВ: {#}
+SOUNDS ADDED: {#}. NOT ADDED: {#} (TOO BIG, TOO LONG, OR NOT A SOUND THE APP CAN PLAY)|ДОБАВЛЕНО ЗВУКОВ: {#}. НЕ ДОБАВЛЕНО: {#} (СЛИШКОМ БОЛЬШИЕ, СЛИШКОМ ДЛИННЫЕ ИЛИ ПРИЛОЖЕНИЕ НЕ МОЖЕТ ИХ ВОСПРОИЗВЕСТИ)
+ALREADY IN YOUR SOUNDS|УЖЕ ЕСТЬ В ВАШИХ ЗВУКАХ
+GIVE IT A NAME FIRST|СНАЧАЛА ДАЙТЕ ЕМУ ИМЯ
+LOADOUT SAVED|НАБОР СОХРАНЁН
+THAT'S AS MANY LOADOUTS AS IT KEEPS|БОЛЬШЕ НАБОРОВ СОХРАНИТЬ НЕЛЬЗЯ
+YOUR SOUNDS STAY ON THIS DEVICE AND ARE NEVER UPLOADED. MP3, WAV OR OGG, UP TO 10 SECONDS AND 3 MB EACH, AS MANY AS YOU LIKE. A SOUND YOU PICK PLAYS IN PLACE OF THE VOICE'S LINE. ON DANGER REPORTS IT PLAYS FOR EVERY KIND OF REPORT.|ВАШИ ЗВУКИ ОСТАЮТСЯ НА ЭТОМ УСТРОЙСТВЕ И НИКУДА НЕ ЗАГРУЖАЮТСЯ. MP3, WAV ИЛИ OGG, КАЖДЫЙ ДО 10 СЕКУНД И 3 MB, СКОЛЬКО УГОДНО. ВЫБРАННЫЙ ЗВУК ИГРАЕТ ВМЕСТО ФРАЗЫ ГОЛОСА. ДЛЯ СООБЩЕНИЙ ОБ ОПАСНОСТИ ОН ИГРАЕТ ПРИ ЛЮБОМ ВИДЕ СООБЩЕНИЯ.
+NEW CONTRACT|НОВЫЙ КОНТРАКТ
+ADD A FOLDER|ДОБАВИТЬ ПАПКУ
+THE FOLDER'S NAME BECOMES THE LOADOUT. EACH FILE GOES ON THE ALERT IT'S NAMED AFTER|ИМЯ ПАПКИ СТАНОВИТСЯ ИМЕНЕМ НАБОРА. КАЖДЫЙ ФАЙЛ СТАВИТСЯ НА ОПОВЕЩЕНИЕ, ИМЕНЕМ КОТОРОГО ОН НАЗВАН
+LOADOUT SAVED. ALERTS MATCHED: {#}|НАБОР СОХРАНЁН. ПОДОБРАНО ОПОВЕЩЕНИЙ: {#}
+NO ALERT FOUND FOR:|НЕ НАЙДЕНО ОПОВЕЩЕНИЕ ДЛЯ:
+NAME EACH FILE AFTER ITS ALERT (LIKE PULL UP), OR ADD IT ON THE ALERT ITSELF|НАЗОВИТЕ КАЖДЫЙ ФАЙЛ ИМЕНЕМ ЕГО ОПОВЕЩЕНИЯ (НАПРИМЕР, ТЯНИ ВВЕРХ) ИЛИ ДОБАВЬТЕ ЕГО ПРЯМО В САМОМ ОПОВЕЩЕНИИ
+NO SOUND FILES IN THAT FOLDER|В ЭТОЙ ПАПКЕ НЕТ ЗВУКОВЫХ ФАЙЛОВ
+NOT ADDED (TOO BIG, TOO LONG, OR NOT A SOUND THE APP CAN PLAY): {#}|НЕ ДОБАВЛЕНО (СЛИШКОМ БОЛЬШИЕ, СЛИШКОМ ДЛИННЫЕ ИЛИ ПРИЛОЖЕНИЕ НЕ МОЖЕТ ИХ ВОСПРОИЗВЕСТИ): {#}
+YOUR SOUNDS STAY ON THIS DEVICE AND ARE NEVER UPLOADED. MP3, WAV OR OGG, UP TO 10 SECONDS AND 3 MB EACH. A SOUND YOU PICK PLAYS IN PLACE OF THE VOICE'S LINE. ON DANGER REPORTS IT PLAYS FOR EVERY KIND OF REPORT.|ВАШИ ЗВУКИ ОСТАЮТСЯ НА ЭТОМ УСТРОЙСТВЕ И НИКУДА НЕ ЗАГРУЖАЮТСЯ. MP3, WAV ИЛИ OGG, КАЖДЫЙ ДО 10 СЕКУНД И 3 MB. ВЫБРАННЫЙ ЗВУК ИГРАЕТ ВМЕСТО ФРАЗЫ ГОЛОСА. ДЛЯ СООБЩЕНИЙ ОБ ОПАСНОСТИ ОН ИГРАЕТ ПРИ ЛЮБОМ ВИДЕ СООБЩЕНИЯ.
 YOUR SOUND|ВАШ ЗВУК
 REMOVE YOURS|УБРАТЬ СВОЙ
 YOUR SOUND PLAYS IN PLACE OF THE VOICE'S LINE. THE FILE STAYS ON THIS PC: MP3, WAV OR OGG, UP TO 10 SECONDS. ON DANGER REPORTS IT PLAYS FOR EVERY KIND OF REPORT.|ВАШ ЗВУК ИГРАЕТ ВМЕСТО ФРАЗЫ ГОЛОСА. ФАЙЛ ОСТАЁТСЯ НА ЭТОМ ПК: MP3, WAV ИЛИ OGG, ДО 10 СЕКУНД. ДЛЯ СООБЩЕНИЙ ОБ ОПАСНОСТИ ОН ИГРАЕТ ПРИ ЛЮБОМ ВИДЕ СООБЩЕНИЯ.

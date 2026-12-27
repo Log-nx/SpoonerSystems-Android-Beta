@@ -764,7 +764,9 @@ sealed class MiningScanner
     public volatile string Miss = "";               // the nearest miss of the last read with no number
     string spellMiss = "";
     readonly Action<string> log;
-    Windows.Media.Ocr.OcrEngine eng;
+    // Windows' own text reader, kept as a plain object (28 Dec): on a PC without it (Wine, a cut-down Windows) naming its type
+    // here stopped the whole app opening ("Could not load type of field 'MiningScanner:eng'"). Now only AUTO-READ goes without.
+    object eng;
     Thread th;
     Rectangle box = Rectangle.Empty;                // the number, where it was last read (screen pixels)
     int misses, candidate, candCount, idle, lastFull = Environment.TickCount - 100000, lastMid = Environment.TickCount - 100000;
@@ -822,13 +824,21 @@ sealed class MiningScanner
         if (eng != null) return true;
         try
         {
-            eng = Windows.Media.Ocr.OcrEngine.TryCreateFromUserProfileLanguages();
-            if (eng == null)
-                foreach (var l in Windows.Media.Ocr.OcrEngine.AvailableRecognizerLanguages) { eng = Windows.Media.Ocr.OcrEngine.TryCreateFromLanguage(l); if (eng != null) break; }
+            eng = MakeEngine();
         }
         catch (Exception e) { log("mining scanner: Windows OCR isn't available (" + e.Message + ")"); }
         if (eng == null) log("mining scanner: Windows has no OCR language installed");
         return eng != null;
+    }
+
+    // by itself, so a PC without Windows' text reader fails here, inside Ready's try, and nowhere else
+    [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.NoInlining)]
+    static object MakeEngine()
+    {
+        Windows.Media.Ocr.OcrEngine e = Windows.Media.Ocr.OcrEngine.TryCreateFromUserProfileLanguages();
+        if (e == null)
+            foreach (var l in Windows.Media.Ocr.OcrEngine.AvailableRecognizerLanguages) { e = Windows.Media.Ocr.OcrEngine.TryCreateFromLanguage(l); if (e != null) break; }
+        return e;
     }
 
     public void Start()
@@ -1054,7 +1064,7 @@ sealed class MiningScanner
     {
         using (var sb = Windows.Graphics.Imaging.SoftwareBitmap.CreateCopyFromBuffer(
             Windows.Security.Cryptography.CryptographicBuffer.CreateFromByteArray(o8), Windows.Graphics.Imaging.BitmapPixelFormat.Gray8, W, H))
-            return Wait(eng.RecognizeAsync(sb));
+            return Wait(((Windows.Media.Ocr.OcrEngine)eng).RecognizeAsync(sb));
     }
     // a picture of (part of) the SCAN RESULTS panel's screen -> the rock. Public for testing on screenshots
     public RockReader.Rock ReadRock(Bitmap bmp, Point origin, int screenH) { if (rr == null) rr = new RockReader(Ocr); return rr.Read(bmp, origin, screenH); }
