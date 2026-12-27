@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { createDirectTelemetryProjector, projectDirectTelemetry } from '../web/js/direct-telemetry.js';
-import { fromLive, suggestedProfile } from '../../app/js/model.js';
+import { fromLive, suggestedProfile } from '../../app/app-js/model.js';
 
 test('ships, instruments, vitals and weapons are readable by the existing dashboard', () => {
   const frame = projectDirectTelemetry({

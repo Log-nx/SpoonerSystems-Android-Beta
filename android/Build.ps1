@@ -49,12 +49,6 @@ $libraryFolder = Join-Path $run 'lib'
 $dependencies = @(Get-ChildItem -LiteralPath $libraryFolder -Filter '*.jar' | ForEach-Object FullName)
 if (-not $dependencies) { throw 'gRPC dependencies did not resolve.' }
 
-$three = Join-Path $cache 'package'
-if (-not (Test-Path -LiteralPath (Join-Path $three 'examples/jsm/loaders/GLTFLoader.js'))) {
-    $threeTar = Join-Path $cache 'three-0.160.0.tgz'
-    curl.exe --fail --silent --show-error --location --output $threeTar https://registry.npmjs.org/three/-/three-0.160.0.tgz
-    tar.exe -xzf $threeTar -C $cache package/build/three.module.js package/examples/jsm package/LICENSE
-}
 $source = Join-Path $PSScriptRoot 'src/com/spoonersystems/androidbeta'
 & javac --release 8 -classpath ((@($systemJar) + $dependencies) -join ';') -d $classes `
     (Join-Path $source 'StandaloneActivity.java') (Join-Path $source 'DirectTelemetryClient.java') (Join-Path $source 'GameConnectionStore.java')
@@ -68,15 +62,6 @@ foreach ($overlay in Get-ChildItem -LiteralPath (Join-Path $PSScriptRoot 'web'))
     Copy-Item -LiteralPath $overlay.FullName -Destination $web -Recurse -Force
 }
 & (Join-Path $PSScriptRoot 'PrepareDashboard.ps1') -WebRoot $web
-$vendor = Join-Path $web 'vendor/three'
-if (-not (Test-Path -LiteralPath (Join-Path $vendor 'build/three.module.js'))) {
-    [IO.Directory]::CreateDirectory($vendor) | Out-Null
-    foreach ($part in @('build', 'examples', 'LICENSE')) { Copy-Item -LiteralPath (Join-Path $three $part) -Destination $vendor -Recurse }
-}
-foreach ($page in @('index.html', 'hangar.html')) {
-    $file = Join-Path $web $page
-    [IO.File]::WriteAllText($file, [IO.File]::ReadAllText($file).Replace('https://cdn.jsdelivr.net/npm/three@0.160.0/', './vendor/three/'))
-}
 Copy-Item -LiteralPath (Join-Path $root 'server/telemetry_schema.bin') -Destination $assets
 Copy-Item -LiteralPath (Join-Path $root 'LICENSE'), (Join-Path $root 'THIRD-PARTY.txt') -Destination $assets
 $notices = Join-Path $assets 'dependency-notices'
@@ -108,7 +93,7 @@ if ($Beta) {
 & jar --update --file $unsigned -C $run assets -C $dex .
 $archive = [IO.Compression.ZipFile]::OpenRead($unsigned)
 try {
-    foreach ($asset in @('assets/www/index.html', 'assets/www/js/main.js', 'assets/www/js/direct-bridge.js', 'assets/www/js/game-actions-panel.js')) {
+    foreach ($asset in @('assets/www/index.html', 'assets/www/js/main.js', 'assets/www/js/direct-bridge.js', 'assets/www/js/game-actions-panel.js', 'assets/www/lib/three/three.module.js')) {
         if (-not $archive.GetEntry($asset)) { throw "APK is missing $asset." }
     }
 } finally { $archive.Dispose() }

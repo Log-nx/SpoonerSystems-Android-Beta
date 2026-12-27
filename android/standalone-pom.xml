@@ -8,6 +8,8 @@
     <dependency><groupId>io.grpc</groupId><artifactId>grpc-okhttp</artifactId><version>1.71.0</version></dependency>
     <dependency><groupId>io.grpc</groupId><artifactId>grpc-stub</artifactId><version>1.71.0</version></dependency>
     <dependency><groupId>io.grpc</groupId><artifactId>grpc-protobuf</artifactId><version>1.71.0</version></dependency>
+    <!-- Override gRPC's transitive version to include the CVE-2026-102554 fix. -->
+    <dependency><groupId>com.google.guava</groupId><artifactId>guava</artifactId><version>33.7.2-android</version></dependency>
     <dependency><groupId>com.google.protobuf</groupId><artifactId>protobuf-java</artifactId><version>4.30.2</version></dependency>
     <dependency><groupId>com.google.protobuf</groupId><artifactId>protobuf-java-util</artifactId><version>4.30.2</version></dependency>
   </dependencies>

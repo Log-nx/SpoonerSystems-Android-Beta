@@ -2,8 +2,6 @@ package com.spoonersystems.androidbeta;
 
 import android.app.Activity;
 import android.app.AlertDialog;
-import android.content.ActivityNotFoundException;
-import android.content.Intent;
 import android.graphics.Color;
 import android.net.Uri;
 import android.os.Build;
@@ -25,7 +23,6 @@ import android.widget.EditText;
 import android.widget.LinearLayout;
 import android.widget.ScrollView;
 import android.widget.TextView;
-import android.widget.Toast;
 import android.window.OnBackInvokedDispatcher;
 
 import org.json.JSONArray;
@@ -207,21 +204,15 @@ public final class StandaloneActivity extends Activity {
         dashboard.setWebViewClient(new WebViewClient() {
             @Override public boolean shouldOverrideUrlLoading(WebView view, WebResourceRequest request) {
                 Uri url = request.getUrl();
-                if (request.isForMainFrame() && request.hasGesture() && isSocialSignIn(url)) {
-                    try { startActivity(new Intent(Intent.ACTION_VIEW, url).addCategory(Intent.CATEGORY_BROWSABLE)); }
-                    catch (ActivityNotFoundException unavailable) {
-                        Toast.makeText(StandaloneActivity.this, "Install a browser to sign in.", Toast.LENGTH_LONG).show();
-                    }
-                    return true;
-                }
-                return !isAppAsset(url);
+                return !isAppOrigin(url) || !url.getPath().startsWith(PATH);
             }
 
             @Override public WebResourceResponse shouldInterceptRequest(WebView view, WebResourceRequest request) {
                 Uri url = request.getUrl();
-                if (!isAppAsset(url)) return null;
+                if (!isAppOrigin(url)) return missing(403);
                 if (!"GET".equals(request.getMethod())) return missing(405);
-                return loadAsset(url.getPath().substring(PATH.length()));
+                String path = url.getPath();
+                return loadAsset(path.substring(path.startsWith(PATH) ? PATH.length() : 1));
             }
 
             @Override public void onPageFinished(WebView view, String url) {
@@ -316,18 +307,9 @@ public final class StandaloneActivity extends Activity {
         catch (JSONException invalid) { return null; }
     }
 
-    private static boolean isAppAsset(Uri url) {
+    private static boolean isAppOrigin(Uri url) {
         return "https".equals(url.getScheme()) && HOST.equals(url.getHost()) && url.getPort() == -1
-                && url.getPath() != null && url.getPath().startsWith(PATH);
-    }
-
-    private static boolean isSocialSignIn(Uri url) {
-        if (!"https".equals(url.getScheme()) || url.getUserInfo() != null || url.getPort() != -1) return false;
-        String host = url.getHost(), path = url.getPath();
-        if (path == null) return false;
-        if ("party.citizenspooner.com".equals(host)) return path.startsWith("/auth/");
-        if ("id.twitch.tv".equals(host)) return path.equals("/oauth2/authorize");
-        return "discord.com".equals(host) && (path.equals("/oauth2/authorize") || path.equals("/api/oauth2/authorize"));
+                && url.getUserInfo() == null && url.getPath() != null && url.getPath().startsWith("/");
     }
 
     private WebResourceResponse loadAsset(String name) {
@@ -340,9 +322,8 @@ public final class StandaloneActivity extends Activity {
             } catch (IOException | JSONException invalid) { return missing(404); }
         }
         if (name.isEmpty()) return loadDocument("index.html");
-        if (name.equals("hangar")) return loadDocument("hangar.html");
         if (!ASSET.matcher(name).matches()) return missing(404);
-        if (name.equals("index.html") || name.equals("hangar.html")) return loadDocument(name);
+        if (name.equals("index.html")) return loadDocument(name);
         String mime = mime(name);
         if (mime == null) return missing(404);
         try {
@@ -359,18 +340,16 @@ public final class StandaloneActivity extends Activity {
             String html = new String(data.toByteArray(), StandardCharsets.UTF_8).replace("\r\n", "\n");
             if ("index.html".equals(name)) {
                 html = html.replace("<html ", "<html data-tablet-dashboard data-direct-dashboard " + (allowActions ? "data-game-actions " : ""))
-                        .replace("</head>", "<link rel=\"stylesheet\" href=\"tablet-layout.css\">\n</head>")
-                        .replace("<div id=\"root\">", "<div id=\"tablet-stage\"><div id=\"root\">")
-                        .replace("<script type=\"module\" src=\"js/main.js\">", "</div>\n<script type=\"module\" src=\"js/main.js\">");
+                        .replace("</head>", "<link rel=\"stylesheet\" href=\"tablet-layout.css\">\n</head>");
             }
             Matcher match = INLINE_SCRIPT.matcher(html);
             StringBuilder hashes = new StringBuilder();
             while (match.find()) hashes.append(" 'sha256-").append(Base64.getEncoder().encodeToString(
                     MessageDigest.getInstance("SHA-256").digest(match.group(1).getBytes(StandardCharsets.UTF_8)))).append("'");
             Map<String, String> headers = new HashMap<>();
-            headers.put("Content-Security-Policy", "default-src 'none'; script-src 'self' 'wasm-unsafe-eval' https://cdn.jsdelivr.net" + hashes
+            headers.put("Content-Security-Policy", "default-src 'none'; script-src 'self' 'wasm-unsafe-eval'" + hashes
                     + "; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; media-src 'self' blob:;"
-                    + " connect-src 'self' https://cdn.jsdelivr.net https://party.citizenspooner.com; worker-src 'self' blob:; frame-ancestors 'none'; form-action 'none'");
+                    + " connect-src 'self'; worker-src 'self' blob:; frame-ancestors 'none'; form-action 'none'");
             return text("text/html", html, headers);
         } catch (IOException | NoSuchAlgorithmException missing) { return missing(404); }
     }
@@ -382,6 +361,8 @@ public final class StandaloneActivity extends Activity {
         if (name.endsWith(".woff2")) return "font/woff2";
         if (name.endsWith(".mp3")) return "audio/mpeg";
         if (name.endsWith(".glb")) return "model/gltf-binary";
+        if (name.endsWith(".webp")) return "image/webp";
+        if (name.endsWith(".png")) return "image/png";
         return null;
     }
 
@@ -390,7 +371,8 @@ public final class StandaloneActivity extends Activity {
     }
 
     private static WebResourceResponse missing(int status) {
-        return new WebResourceResponse("text/plain", "UTF-8", status, status == 404 ? "Not Found" : "Method Not Allowed",
+        String reason = status == 404 ? "Not Found" : status == 403 ? "Forbidden" : "Method Not Allowed";
+        return new WebResourceResponse("text/plain", "UTF-8", status, reason,
                 Collections.emptyMap(), new ByteArrayInputStream(new byte[0]));
     }
 
