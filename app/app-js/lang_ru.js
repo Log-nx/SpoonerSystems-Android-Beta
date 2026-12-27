@@ -425,6 +425,36 @@ GOOD IS HARD TO SEE ON YOUR PANELS|ЦВЕТ НОРМЫ ПЛОХО ВИДЕН Н�
 WARNINGS LOOK LIKE YOUR COLOUR|ПРЕДУПРЕЖДЕНИЯ ПОХОЖИ НА ТВОЙ ЦВЕТ
 DANGER LOOKS LIKE YOUR COLOUR|ОПАСНОСТЬ ПОХОЖА НА ТВОЙ ЦВЕТ
 WARNINGS AND DANGER LOOK ALIKE|ПРЕДУПРЕЖДЕНИЯ И ОПАСНОСТЬ ПОХОЖИ
+HAULING BEACON|СИГНАЛ ГРУЗОПЕРЕВОЗКИ
+NEED HAULING HELP|ПОМОЩЬ С ГРУЗОМ
+TAXI BEACON|СИГНАЛ ТАКСИ
+TAXI|ТАКСИ
+NEED A RIDE|НУЖНО ТАКСИ
+HAULER|ПЕРЕВОЗЧИК
+TRUSTED HAULER|НАДЁЖНЫЙ ПЕРЕВОЗЧИК
+TOP HAULER|ЛУЧШИЙ ПЕРЕВОЗЧИК
+TAXI PILOT|ПИЛОТ ТАКСИ
+TRUSTED TAXI PILOT|НАДЁЖНЫЙ ПИЛОТ ТАКСИ
+TOP TAXI PILOT|ЛУЧШИЙ ПИЛОТ ТАКСИ
+STATS|СТАТИСТИКА
+BEACONS THIS WEEK SO FAR|СИГНАЛЫ С НАЧАЛА НЕДЕЛИ
+ALL TIME|ЗА ВСЁ ВРЕМЯ
+RESCUES|СПАСЕНИЯ
+HELPERS ANSWERED|ОТКЛИКИ ПОМОЩНИКОВ
+GROUPS MADE|СОЗДАНО ГРУПП
+MOST CALLED THIS WEEK|САМЫЙ ЧАСТЫЙ ЗА НЕДЕЛЮ
+UP RIGHT NOW|АКТИВНЫ СЕЙЧАС
+THIS WEEK|ЗА ЭТУ НЕДЕЛЮ
+EVERYONE'S NUMBERS ADDED TOGETHER. NO NAMES|ЦИФРЫ ВСЕХ ИГРОКОВ ВМЕСТЕ. БЕЗ ИМЁН
+COUNTING SINCE|СЧИТАЕМ С
+COUNTING…|СЧИТАЕМ…
+COULD NOT GET THE NUMBERS. TRY AGAIN IN A MINUTE|НЕ УДАЛОСЬ ПОЛУЧИТЬ ЦИФРЫ. ПОПРОБУЙ ЧЕРЕЗ МИНУТУ
+HOW DO I NAME SOUND FILES FOR A SOUND LOADOUT?|КАК НАЗЫВАТЬ ЗВУКОВЫЕ ФАЙЛЫ ДЛЯ НАБОРА ЗВУКОВ?
+PUT YOUR SOUNDS IN ONE FOLDER, THEN SETTINGS › VOICE ALERTS › ADD A FOLDER. THE FOLDER'S NAME BECOMES THE LOADOUT'S NAME.|ПОЛОЖИ СВОИ ЗВУКИ В ОДНУ ПАПКУ, ЗАТЕМ НАСТРОЙКИ › ГОЛОСОВЫЕ ОПОВЕЩЕНИЯ › ДОБАВИТЬ ПАПКУ. ИМЯ ПАПКИ СТАНОВИТСЯ ИМЕНЕМ НАБОРА.
+NAME EACH FILE AFTER ITS ALERT, AS THE ALERT IS WRITTEN IN VOICE ALERTS: PULL UP, NO OXYGEN, MISSILE LOCK AND SO ON. THE ENGLISH NAMES ALWAYS WORK TOO.|НАЗОВИ КАЖДЫЙ ФАЙЛ ИМЕНЕМ ЕГО ОПОВЕЩЕНИЯ, КАК ОНО НАПИСАНО В РАЗДЕЛЕ ГОЛОСОВЫЕ ОПОВЕЩЕНИЯ: ТЯНИ ВВЕРХ, НЕТ КИСЛОРОДА, ЗАХВАТ РАКЕТОЙ И ТАК ДАЛЕЕ. АНГЛИЙСКИЕ НАЗВАНИЯ ТОЖЕ ВСЕГДА РАБОТАЮТ.
+CAPITALS, SPACES, DASHES AND EXTRA WORDS OR NUMBERS DON'T MATTER: "HAL - PULL UP 2" STILL GOES ON PULL UP.|ЗАГЛАВНЫЕ БУКВЫ, ПРОБЕЛЫ, ДЕФИСЫ И ЛИШНИЕ СЛОВА ИЛИ ЦИФРЫ НЕ ВАЖНЫ: "HAL - ТЯНИ ВВЕРХ 2" ВСЁ РАВНО ПОПАДЁТ НА ТЯНИ ВВЕРХ.
+A FILE THAT FITS TWO ALERTS OR NONE IS LEFT OUT AND LISTED UNDER THE LOADOUT. RENAME IT AND ADD THE FOLDER AGAIN, OR PRESS + ADD A SOUND ON THE ALERT.|ФАЙЛ, КОТОРЫЙ ПОДХОДИТ К ДВУМ ОПОВЕЩЕНИЯМ ИЛИ НИ К ОДНОМУ, ПРОПУСКАЕТСЯ И ПОКАЗЫВАЕТСЯ В СПИСКЕ ПОД НАБОРОМ. ПЕРЕИМЕНУЙ ЕГО И ДОБАВЬ ПАПКУ ЕЩЁ РАЗ ИЛИ НАЖМИ + ДОБАВИТЬ ЗВУК НА ОПОВЕЩЕНИИ.
+MP3, WAV OR OGG, UP TO 10 SECONDS AND 3 MB EACH. THEY ARE COPIED INTO THE APP ON THIS DEVICE AND NEVER UPLOADED, SO THE FOLDER CAN BE MOVED OR DELETED AFTERWARDS.|MP3, WAV ИЛИ OGG, ДО 10 СЕКУНД И 3 MB КАЖДЫЙ. ОНИ КОПИРУЮТСЯ В ПРИЛОЖЕНИЕ НА ЭТОМ УСТРОЙСТВЕ И НИКУДА НЕ ЗАГРУЖАЮТСЯ, ПОЭТОМУ ПАПКУ ПОТОМ МОЖНО ПЕРЕМЕСТИТЬ ИЛИ УДАЛИТЬ.
 SHOW THEM OVER THE GAME|ПОКАЗЫВАТЬ ПОВЕРХ ИГРЫ
 AT THE TOP OF YOUR MAIN SCREEN|ВВЕРХУ ГЛАВНОГО ЭКРАНА
 REFINERY ORDERS|ЗАКАЗЫ ПЕРЕРАБОТКИ

@@ -425,6 +425,36 @@ GOOD IS HARD TO SEE ON YOUR PANELS|パネル上で良好色が見えにくいで
 WARNINGS LOOK LIKE YOUR COLOUR|警告色があなたの色に似ています
 DANGER LOOKS LIKE YOUR COLOUR|危険色があなたの色に似ています
 WARNINGS AND DANGER LOOK ALIKE|警告色と危険色が似ています
+HAULING BEACON|貨物輸送ビーコン
+NEED HAULING HELP|輸送の助けが必要
+TAXI BEACON|タクシービーコン
+TAXI|タクシー
+NEED A RIDE|送迎が必要
+HAULER|輸送係
+TRUSTED HAULER|信頼できる輸送係
+TOP HAULER|トップ輸送係
+TAXI PILOT|タクシーパイロット
+TRUSTED TAXI PILOT|信頼できるタクシーパイロット
+TOP TAXI PILOT|トップタクシーパイロット
+STATS|統計
+BEACONS THIS WEEK SO FAR|今週これまでのビーコン
+ALL TIME|累計
+RESCUES|救助
+HELPERS ANSWERED|ヘルパーの応答
+GROUPS MADE|結成されたパーティー
+MOST CALLED THIS WEEK|今週の最多
+UP RIGHT NOW|現在発信中
+THIS WEEK|今週
+EVERYONE'S NUMBERS ADDED TOGETHER. NO NAMES|全員の数字の合計です。名前は出ません
+COUNTING SINCE|集計開始日
+COUNTING…|集計中…
+COULD NOT GET THE NUMBERS. TRY AGAIN IN A MINUTE|数字を取得できませんでした。1分後にもう一度お試しください
+HOW DO I NAME SOUND FILES FOR A SOUND LOADOUT?|音のロードアウト用の音声ファイルには、どんな名前を付ければいいですか？
+PUT YOUR SOUNDS IN ONE FOLDER, THEN SETTINGS › VOICE ALERTS › ADD A FOLDER. THE FOLDER'S NAME BECOMES THE LOADOUT'S NAME.|音をひとつのフォルダーにまとめて、設定 › 音声アラート › フォルダーを追加 を選びます。フォルダー名がロードアウトの名前になります。
+NAME EACH FILE AFTER ITS ALERT, AS THE ALERT IS WRITTEN IN VOICE ALERTS: PULL UP, NO OXYGEN, MISSILE LOCK AND SO ON. THE ENGLISH NAMES ALWAYS WORK TOO.|各ファイルには、音声アラートに表示されているとおりのアラート名を付けます。機首上げ、酸素なし、ミサイルロックなどです。英語の名前もいつでも使えます。
+CAPITALS, SPACES, DASHES AND EXTRA WORDS OR NUMBERS DON'T MATTER: "HAL - PULL UP 2" STILL GOES ON PULL UP.|大文字と小文字、スペース、ハイフン、余分な単語や数字は気にしなくて大丈夫です。"HAL - 機首上げ 2" も 機首上げ に割り当てられます。
+A FILE THAT FITS TWO ALERTS OR NONE IS LEFT OUT AND LISTED UNDER THE LOADOUT. RENAME IT AND ADD THE FOLDER AGAIN, OR PRESS + ADD A SOUND ON THE ALERT.|2つのアラートに当てはまるファイルや、どれにも当てはまらないファイルは割り当てられず、ロードアウトの下に一覧表示されます。名前を変えてフォルダーをもう一度追加するか、アラートで + 音を追加 を押してください。
+MP3, WAV OR OGG, UP TO 10 SECONDS AND 3 MB EACH. THEY ARE COPIED INTO THE APP ON THIS DEVICE AND NEVER UPLOADED, SO THE FOLDER CAN BE MOVED OR DELETED AFTERWARDS.|MP3、WAV、OGG に対応し、1つにつき10秒、3 MB までです。ファイルはこのデバイスのアプリ内にコピーされ、アップロードされることはありません。追加後はフォルダーを移動や削除しても大丈夫です。
 SHOW THEM OVER THE GAME|ゲーム画面の上に表示
 AT THE TOP OF YOUR MAIN SCREEN|メイン画面の上部
 REFINERY ORDERS|製錬の注文

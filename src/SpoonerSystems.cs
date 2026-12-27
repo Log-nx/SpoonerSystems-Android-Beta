@@ -3955,7 +3955,7 @@ class DashForm : Form
     readonly Dictionary<string, DashForm> pops = new Dictionary<string, DashForm>();
     bool closingSolo;                          // closed by the person (not by the app quitting)
     bool Solo { get { return solo.Length > 0; } }
-    static readonly string[] TABS = { "suit", "flight", "ground", "mfd", "fleet", "map", "org", "keys", "mining", "bp", "custom" };   // (14 Dec: "mining" was missing, so its tab never popped out. 24 Dec: "custom", your own page)
+    static readonly string[] TABS = { "suit", "flight", "ground", "mfd", "fleet", "map", "org", "keys", "mining", "bp", "custom", "server" };   // (27 Dec: "server", the SERVER page. 14 Dec: "mining" was missing, so its tab never popped out. 24 Dec: "custom", your own page)
     // one org's page in its own window (5 Dec): solo "org:<id>", opened by a right-click on an org anywhere
     static bool IsOrgWin(string s) { return s != null && s.StartsWith("org:"); }
     // one panel or one MFD page in its own small window: solo "panel:<id>" or "mfd:<page>".
@@ -6364,7 +6364,7 @@ class DashForm : Form
     // ------------------------------------------------------------ tabs in their own windows
     static string TabName(string t)
     {
-        switch (t) { case "suit": return "On Foot"; case "flight": return "Flight"; case "ground": return "Ground"; case "mfd": return "MFD"; case "fleet": return "Social"; case "map": return "Map"; case "org": return "Org"; case "keys": return "Keybinds"; case "mining": return "Mining"; case "bp": return "Blueprints"; case "custom": return "Custom"; }
+        switch (t) { case "suit": return "On Foot"; case "flight": return "Flight"; case "ground": return "Ground"; case "mfd": return "MFD"; case "fleet": return "Social"; case "map": return "Map"; case "org": return "Org"; case "keys": return "Keybinds"; case "mining": return "Mining"; case "bp": return "Blueprints"; case "custom": return "Custom"; case "server": return "Server"; }
         if (IsOrgWin(t)) return "Org";
         if (IsPanelWin(t)) return t.StartsWith("mfd:") ? "MFD" : "Panel";
         if (IsGroupWin(t)) return "Combined";
