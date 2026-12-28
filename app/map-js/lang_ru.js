@@ -425,6 +425,13 @@ GOOD IS HARD TO SEE ON YOUR PANELS|ЦВЕТ НОРМЫ ПЛОХО ВИДЕН Н�
 WARNINGS LOOK LIKE YOUR COLOUR|ПРЕДУПРЕЖДЕНИЯ ПОХОЖИ НА ТВОЙ ЦВЕТ
 DANGER LOOKS LIKE YOUR COLOUR|ОПАСНОСТЬ ПОХОЖА НА ТВОЙ ЦВЕТ
 WARNINGS AND DANGER LOOK ALIKE|ПРЕДУПРЕЖДЕНИЯ И ОПАСНОСТЬ ПОХОЖИ
+THE SCANNER'S GUESS. CHECK IT AGAINST THE PICTURE|ДОГАДКА СКАНЕРА. СВЕРЬ С КАРТИНКОЙ
+ADD PICKUP|ДОБАВИТЬ ПОГРУЗКУ
+SET DROP-OFF|УКАЗАТЬ ДОСТАВКУ
+COLLECT FROM|ЗАБРАТЬ В
+DELIVER TO|ДОСТАВИТЬ В
+THE GAME DOESN'T SAY WHERE TO COLLECT THIS: ADD IT FROM THE CONTRACT|ИГРА НЕ СООБЩАЕТ, ГДЕ ЭТО ЗАБРАТЬ: ДОБАВЬ МЕСТО ИЗ КОНТРАКТА
+THE GAME ONLY GIVES THE SYSTEM: SET THE DROP-OFF FROM THE CONTRACT|ИГРА УКАЗЫВАЕТ ТОЛЬКО СИСТЕМУ: УКАЖИ ДОСТАВКУ ИЗ КОНТРАКТА
 MANIFEST|МАНИФЕСТ
 COMMODITY|ТОВАР
 SPACE LEFT|СВОБОДНО
