@@ -1,7 +1,7 @@
 # Spooner Systems Android Beta
 
 [![Android 11 and newer](https://img.shields.io/badge/Android-11%2B-26734d?style=flat-square&logo=android&logoColor=white&labelColor=202733)](android/README.md#install-and-connect)
-[![Published Android beta 0.2.8](https://img.shields.io/badge/Android%20beta-0.2.8-326c9e?style=flat-square&labelColor=202733)](https://github.com/Log-nx/SpoonerSystems-Android-Beta/releases/tag/v0.2.8-android.15)
+[![Published Android beta 0.2.8](https://img.shields.io/badge/Android%20beta-0.2.8-326c9e?style=flat-square&labelColor=202733)](https://github.com/Log-nx/SpoonerSystems-Android-Beta/releases/tag/v0.2.8-android.16)
 [![Security review notes](https://img.shields.io/badge/Security-review%20notes-694ca8?style=flat-square&labelColor=202733)](android/SECURITY-0.2.6.md)
 [![Original project by CitizenSpooner](https://img.shields.io/badge/Upstream-CitizenSpooner-53677f?style=flat-square&logo=github&logoColor=white&labelColor=202733)](https://github.com/citizenspooner/SpoonerSystems-Beta)
 
@@ -11,10 +11,10 @@ A standalone Android tablet dashboard for Star Citizen, based on [CitizenSpooner
 
 | Version | Availability |
 | --- | --- |
-| **0.2.8 · Android build 15** | [Download the signed APK](https://github.com/Log-nx/SpoonerSystems-Android-Beta/releases/download/v0.2.8-android.15/SpoonerSystems-0.2.8-android.15-Beta.apk) · [Pre-release notes](https://github.com/Log-nx/SpoonerSystems-Android-Beta/releases/tag/v0.2.8-android.15) |
+| **0.2.8 · Android build 16** | [Download the signed APK](https://github.com/Log-nx/SpoonerSystems-Android-Beta/releases/download/v0.2.8-android.16/SpoonerSystems-0.2.8-android.16-Beta.apk) · [Pre-release notes](https://github.com/Log-nx/SpoonerSystems-Android-Beta/releases/tag/v0.2.8-android.16) |
 | **0.1.79 · Android build 9** | [Download the signed APK](https://github.com/Log-nx/SpoonerSystems-Android-Beta/releases/download/v0.1.79-android.9/SpoonerSystems-Android-0.1.79-Beta.apk) · [Pre-release notes](https://github.com/Log-nx/SpoonerSystems-Android-Beta/releases/tag/v0.1.79-android.9) |
 
-To update an earlier signed beta from this fork, open the new APK and tap **Update**. Installing over the existing app keeps your saved settings.
+To update an earlier signed beta from this fork, open the new APK and tap **Update**. Installing over the existing app keeps your saved settings. Starting with build 16, Spooner checks for newer betas automatically. You can also check under **Connection → Check for updates**.
 
 ## Current Android features
 
