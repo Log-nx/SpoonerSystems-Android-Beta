@@ -21,3 +21,15 @@ The Android beta integrates dashboard 0.2.6 from the fork’s `main` at `55be00e
 The signed build passed four telemetry projection tests and a browser smoke test with simulated live frames, no external network access, and cockpit and catalog actions. APK signature verification matched the previous beta’s certificate. Live tablet reconnection with saved credentials, in-game action execution, and tablet map rendering still require a device test.
 
 The audit covered the standalone Android build and its dashboard integration. The merged source history includes the upstream Windows backend as compiled bytecode. The APK includes its telemetry schema and excludes the Windows backend itself. This review does not establish how the upstream Windows backend behaves.
+
+## Social update in Android build 11
+
+The Android dashboard can use Spooner’s party service at `https://party.citizenspooner.com` for Social requests and images. The app validates the service’s TLS certificate against system trust roots. Discord and Twitch sign-in starts from a user tap and opens the tablet’s browser. The WebView still serves the dashboard and scripts from bundled assets. The existing Social switch controls network participation, and an explicit off setting from 0.1.79 is carried forward.
+
+The upstream Social client sends party presence data such as pilot name, ship, and in-game location when participating in a party. It keeps the Social session in the app’s WebView storage. The telemetry passphrase stays in the separate native connection store.
+
+## Market data and mining sessions in Android build 13
+
+The WebView allows three public HTTPS GET endpoints at `api.uexcorp.uk` for terminals, commodities, and commodity prices. Requests omit credentials and referrers, reject redirects, and time out after 15 seconds. The market integration sends no game telemetry or account identifiers. Android trusts system certificates for this host.
+
+The mining log uses the official mining-mode signal and stores time, vehicle, and location locally. It does not read Windows logs, capture the game screen, or upload sessions.

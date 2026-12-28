@@ -11,7 +11,19 @@ The APK includes the dashboard, its visual assets, and an Android gRPC client. I
 
 If the dashboard says **Game unreachable**, check the gaming PC address and the listener in `Game.log`. A firewall rule for the game’s port on the Private profile may be needed if it is listening on the LAN but the tablet still cannot connect. Star Citizen’s telemetry transport is not encrypted. Keep it on a trusted private network. [RSI telemetry setup](https://developers.robertsspaceindustries.com/sc/sdk/5.0.0/telemetry/#enable-the-service)
 
-Rotate the tablet or resize its split-screen window to fit the cockpit layout to the display. Open **Connection** in the dashboard toolbar to edit the saved endpoint. Android Back dismisses open menus and backgrounds the app from the main dashboard. In 0.2.6, standalone Android uses the dashboard’s offline Social view. Online party sign-in requires the desktop app.
+Rotate the tablet or resize its split-screen window to fit the cockpit layout to the display. Swipe the tab strip on wide screens and use the page picker on narrow screens. The narrow layout scrolls to keep lower panels reachable. Open **Connection** in the dashboard toolbar to edit the saved endpoint. Android Back dismisses open menus and backgrounds the app from the main dashboard.
+
+**Keybinds** opens the game actions catalog on Android. Edit physical input bindings in Star Citizen. **Contracts** shows the game’s currently tracked contract.
+
+## Cargo, shops, and mining
+
+- On **Map → Cargo**, choose **Get Prices** to load the latest community-reported prices and estimate cargo routes. The app refreshes prices as you use the map. Reports can lag behind the game’s current inventory.
+- On **Map**, select a location and use **Show Shops** or **Check for Shops**. Prices and shop locations come directly from UEX over HTTPS. [UEX API](https://uexcorp.space/api/documentation/)
+- **Mining → Mining sessions** records the time spent in mining mode, ship, and location when provided by game telemetry. The app keeps the most recent 50 sessions on the tablet. Ore scans, haul quantities, and refinery orders are outside the game telemetry feed. [RSI Telemetry API](https://developers.robertsspaceindustries.com/sc/sdk/5.0.0/api/)
+
+## Social
+
+Open **Settings → Social and Account**, then select **Sign in with Discord** or **Sign in with Twitch**. Finish sign-in in your tablet’s browser and return to Spooner. The **Social** dashboard page provides friends and parties. Social uses Spooner’s online party service directly from the tablet. You can turn it off under **Social and Account**.
 
 ## Build
 
@@ -29,7 +41,7 @@ The build copies the dashboard from `app/`, adds the Android assets from `androi
 
 See the [Android beta release process](RELEASING.md) for upstream sync and signed beta builds, and the [0.2.6 changes and security review](SECURITY-0.2.6.md) for this version.
 
-Run the telemetry projection tests with Node.js 22 or later. To test tablet scaling, Android Back and game actions with simulated telemetry, run the dashboard check against the `assets/www` directory from the current build. The dashboard check uses headless Microsoft Edge by default. Set `SPOONER_TEST_BROWSER` to use another Chromium executable.
+Run the telemetry projection tests with Node.js 22 or later. The dashboard check covers 12 pages at four tablet sizes, the page and panel pickers, Android Back, and simulated telemetry, contracts, game actions, and Social. Run it against the `assets/www` directory from the current build. It uses headless Microsoft Edge by default. Set `SPOONER_TEST_BROWSER` to use another Chromium executable.
 
 ```powershell
 node --test android/tests/direct-telemetry.test.mjs

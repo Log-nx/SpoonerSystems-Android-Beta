@@ -93,7 +93,10 @@ if ($Beta) {
 & jar --update --file $unsigned -C $run assets -C $dex .
 $archive = [IO.Compression.ZipFile]::OpenRead($unsigned)
 try {
-    foreach ($asset in @('assets/www/index.html', 'assets/www/js/main.js', 'assets/www/js/direct-bridge.js', 'assets/www/js/game-actions-panel.js', 'assets/www/lib/three/three.module.js')) {
+    foreach ($asset in @('assets/www/index.html', 'assets/www/js/main.js', 'assets/www/js/direct-bridge.js',
+            'assets/www/js/game-actions-panel.js', 'assets/www/js/pages/social.js', 'assets/www/js/tablet-social.js',
+            'assets/www/app-js/friends.js', 'assets/www/js/direct-market.js', 'assets/www/js/mining-log.js',
+            'assets/www/lib/three/three.module.js')) {
         if (-not $archive.GetEntry($asset)) { throw "APK is missing $asset." }
     }
 } finally { $archive.Dispose() }

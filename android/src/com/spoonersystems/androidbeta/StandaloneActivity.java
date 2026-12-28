@@ -2,6 +2,8 @@ package com.spoonersystems.androidbeta;
 
 import android.app.Activity;
 import android.app.AlertDialog;
+import android.content.ActivityNotFoundException;
+import android.content.Intent;
 import android.graphics.Color;
 import android.net.Uri;
 import android.os.Build;
@@ -23,6 +25,7 @@ import android.widget.EditText;
 import android.widget.LinearLayout;
 import android.widget.ScrollView;
 import android.widget.TextView;
+import android.widget.Toast;
 import android.window.OnBackInvokedDispatcher;
 
 import org.json.JSONArray;
@@ -49,6 +52,10 @@ public final class StandaloneActivity extends Activity {
     private static final String ORIGIN = "https://" + HOST;
     private static final String PATH = "/app/";
     private static final String HOME = ORIGIN + PATH;
+    private static final String SOCIAL_HOST = "party.citizenspooner.com";
+    private static final String SOCIAL_ORIGIN = "https://" + SOCIAL_HOST;
+    private static final String MARKET_HOST = "api.uexcorp.uk";
+    private static final String MARKET_ORIGIN = "https://" + MARKET_HOST;
     private static final String PREFS = "direct-game";
     private static final int BACKGROUND = Color.rgb(12, 20, 28);
     private static final Pattern ASSET = Pattern.compile("[A-Za-z0-9_-]+(?:\\.[A-Za-z0-9_-]+)*(?:/[A-Za-z0-9_-]+(?:\\.[A-Za-z0-9_-]+)*)*");
@@ -204,11 +211,27 @@ public final class StandaloneActivity extends Activity {
         dashboard.setWebViewClient(new WebViewClient() {
             @Override public boolean shouldOverrideUrlLoading(WebView view, WebResourceRequest request) {
                 Uri url = request.getUrl();
+                if (request.isForMainFrame() && request.hasGesture() && isSocialSignIn(url)) {
+                    try {
+                        startActivity(new Intent(Intent.ACTION_VIEW, url).addCategory(Intent.CATEGORY_BROWSABLE));
+                    } catch (ActivityNotFoundException unavailable) {
+                        Toast.makeText(StandaloneActivity.this, "Install a browser to sign in.", Toast.LENGTH_LONG).show();
+                    }
+                    return true;
+                }
                 return !isAppOrigin(url) || !url.getPath().startsWith(PATH);
             }
 
             @Override public WebResourceResponse shouldInterceptRequest(WebView view, WebResourceRequest request) {
                 Uri url = request.getUrl();
+                if (!request.isForMainFrame() && isMarketEndpoint(url) && "GET".equals(request.getMethod())) {
+                    return null;
+                }
+                if (!request.isForMainFrame() && isHttpsHost(url, SOCIAL_HOST)) {
+                    String method = request.getMethod();
+                    return "GET".equals(method) || "POST".equals(method) || "OPTIONS".equals(method)
+                            ? null : missing(405);
+                }
                 if (!isAppOrigin(url)) return missing(403);
                 if (!"GET".equals(request.getMethod())) return missing(405);
                 String path = url.getPath();
@@ -312,6 +335,24 @@ public final class StandaloneActivity extends Activity {
                 && url.getUserInfo() == null && url.getPath() != null && url.getPath().startsWith("/");
     }
 
+    private static boolean isHttpsHost(Uri url, String host) {
+        return "https".equals(url.getScheme()) && host.equals(url.getEncodedAuthority());
+    }
+
+    private static boolean isMarketEndpoint(Uri url) {
+        if (!isHttpsHost(url, MARKET_HOST) || url.getEncodedQuery() != null || url.getEncodedFragment() != null) return false;
+        String path = url.getEncodedPath();
+        return "/2.0/terminals".equals(path) || "/2.0/commodities".equals(path) || "/2.0/commodities_prices_all".equals(path);
+    }
+
+    private static boolean isSocialSignIn(Uri url) {
+        String path = url.getEncodedPath();
+        if (isHttpsHost(url, SOCIAL_HOST)) return "/auth/go".equals(path);
+        if (isHttpsHost(url, "id.twitch.tv")) return "/oauth2/authorize".equals(path);
+        return isHttpsHost(url, "discord.com")
+                && ("/oauth2/authorize".equals(path) || "/api/oauth2/authorize".equals(path));
+    }
+
     private WebResourceResponse loadAsset(String name) {
         if ("api/models".equals(name)) {
             try {
@@ -348,8 +389,9 @@ public final class StandaloneActivity extends Activity {
                     MessageDigest.getInstance("SHA-256").digest(match.group(1).getBytes(StandardCharsets.UTF_8)))).append("'");
             Map<String, String> headers = new HashMap<>();
             headers.put("Content-Security-Policy", "default-src 'none'; script-src 'self' 'wasm-unsafe-eval'" + hashes
-                    + "; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; media-src 'self' blob:;"
-                    + " connect-src 'self'; worker-src 'self' blob:; frame-ancestors 'none'; form-action 'none'");
+                    + "; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob: " + SOCIAL_ORIGIN
+                    + "; media-src 'self' blob:; connect-src 'self' " + SOCIAL_ORIGIN + " " + MARKET_ORIGIN
+                    + "; worker-src 'self' blob:; frame-ancestors 'none'; form-action 'none'");
             return text("text/html", html, headers);
         } catch (IOException | NoSuchAlgorithmException missing) { return missing(404); }
     }

@@ -6,7 +6,7 @@ const providerRoutes = new Map([
 
 export function openTabletSignIn(address, cancel) {
   const url = new URL(address);
-  const authRoute = url.hostname === relayHost ? url.pathname.startsWith('/auth/')
+  const authRoute = url.hostname === relayHost ? url.pathname === '/auth/go'
     : providerRoutes.get(url.hostname)?.includes(url.pathname);
   if (url.protocol !== 'https:' || url.username || url.password || url.port || !authRoute) {
     throw new Error('Unexpected sign-in address');

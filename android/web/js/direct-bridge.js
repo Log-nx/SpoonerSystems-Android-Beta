@@ -61,6 +61,8 @@ function installConnectionSettings() {
     }
     const settings = document.querySelector('#settings:not([hidden]) .sx');
     if (settings) { settings.click(); return true; }
+    const panelPicker = document.querySelector('#picker:not([hidden]) [data-close]');
+    if (panelPicker) { panelPicker.click(); return true; }
     const pagePicker = document.querySelector('#pageBtn[aria-expanded="true"]');
     if (pagePicker) { pagePicker.click(); return true; }
     const done = document.querySelector('body.editing #doneBtn');
