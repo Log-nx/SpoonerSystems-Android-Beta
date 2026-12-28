@@ -4,7 +4,7 @@ A standalone tablet dashboard for Star Citizen, maintained in this fork.
 
 **[Download the signed 0.1.79 Android beta APK](https://github.com/Log-nx/SpoonerSystems-Android-Beta/releases/download/v0.1.79-android.9/SpoonerSystems-Android-0.1.79-Beta.apk)** · [0.1.79 pre-release notes](https://github.com/Log-nx/SpoonerSystems-Android-Beta/releases/tag/v0.1.79-android.9)
 
-This branch includes the 0.2.6 dashboard for local Android builds. See the [0.2.6 changes and security review](android/SECURITY-0.2.6.md).
+This branch includes the 0.2.8 dashboard for local Android builds. See the [Android setup and build guide](android/README.md).
 
 ## Android quick setup
 
@@ -25,7 +25,7 @@ flight data, contracts and your own vitals on a second screen or in a floating
 window, so you can hide the in-game HUD and still see everything. Tap its
 buttons to press your own keybinds in the game.
 
-**Beta 0.2 (0.2.6): one version for everyone. The app updates itself to it, whichever version you were on.**
+**Beta 0.2 (0.2.8): one version for everyone. The app updates itself to it, whichever version you were on.**
 
 Unofficial and fan-made: not affiliated with, endorsed or supported by Cloud
 Imperium or Corsair (please don't ask CIG support about it). Star Citizen(R),

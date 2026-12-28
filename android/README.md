@@ -39,7 +39,9 @@ The build copies the dashboard from `app/`, adds the Android assets from `androi
 
 ## Checks
 
-See the [Android beta release process](RELEASING.md) for upstream sync and signed beta builds, and the [0.2.6 changes and security review](SECURITY-0.2.6.md) for this version.
+See the [Android beta release process](RELEASING.md) for upstream sync and signed beta builds, and the [Android security review](SECURITY-0.2.6.md) for the standalone app and its market integration.
+
+In Android build 14, dashboard 0.2.8 retains direct Android Social and browser sign-in. The new Social Away synchronization belongs to the Windows host. Cargo and Shops continue to use UEX HTTPS GET requests when Social is off.
 
 Run the telemetry projection tests with Node.js 22 or later. The dashboard check covers 12 pages at four tablet sizes, the page and panel pickers, Android Back, and simulated telemetry, contracts, game actions, and Social. Run it against the `assets/www` directory from the current build. It uses headless Microsoft Edge by default. Set `SPOONER_TEST_BROWSER` to use another Chromium executable.
 

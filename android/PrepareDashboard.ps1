@@ -109,7 +109,7 @@ if (directGame) {
 Replace-DashboardCode 'e==="source"&&(S.snap=null,S.at=0,M())' 'e==="source"&&!directGame&&(S.snap=null,S.at=0,M())'
 Replace-DashboardCode 'function M(){h.source' 'function M(){if(directGame)return;h.source'
 Replace-DashboardCode 'h.source==="auto"?ee():S.source==="demo"?b():O()' @'
-directGame ? (h.source === 'demo' ? b() : S.snap ? O() : v(H(null), 'none', ({
+directGame ? (h.source === 'demo' ? b() : S.snap ? O() : E(H(null), 'none', ({
     connecting: 'CONNECTING TO GAME', authentication: 'CHECK GAME PASSPHRASE',
     unavailable: 'GAME UNREACHABLE', unsupported: 'UNSUPPORTED GAME TELEMETRY',
     live: 'WAITING FOR GAME FRAME'
@@ -165,10 +165,16 @@ import { isTabletMarketUrl } from '/js/direct-market.js';
 const androidSocial = document.documentElement.hasAttribute('data-direct-dashboard');
 
 '@ + [IO.File]::ReadAllText($file)
-Replace-DashboardCode '&&(p.inExe||new URLSearchParams(location.search).has("relay"))' '&&(androidSocial||p.inExe||new URLSearchParams(location.search).has("relay"))'
-Replace-DashboardCode 'shown:()=>!p.REMOTE&&(p.inExe||LIVE)&&!p.PANEL' 'shown:()=>!p.REMOTE&&(androidSocial||p.inExe||LIVE)&&!p.PANEL'
+Replace-DashboardCode '&&(S.REMOTE||S.inExe||new URLSearchParams(location.search).has("relay"))' '&&(androidSocial||S.REMOTE||S.inExe||new URLSearchParams(location.search).has("relay"))'
+Replace-DashboardCode 'shown:()=>!S.REMOTE&&(S.inExe||LIVE)&&!S.PANEL' 'shown:()=>!S.REMOTE&&(androidSocial||S.inExe||LIVE)&&!S.PANEL'
 Replace-DashboardCode 'setTimeout(Ne,2500)' '!androidSocial&&setTimeout(Ne,2500)'
-Replace-DashboardCode 'return t(O)?o(c,l):(n("fetch",O)' 'return (t(O)||androidSocial&&isTabletMarketUrl(O))?o(c,l):(n("fetch",O)'
+# Social Away syncs desktop and remote views through the Windows server.
+Replace-DashboardCode '(e||S.REMOTE)&&import("../socialaway.js")' '!androidSocial&&(e||S.REMOTE)&&import("../socialaway.js")'
+Replace-DashboardCode 'return n(O)?o(c,l):(t("fetch",O)' @'
+const marketRequest = androidSocial && isTabletMarketUrl(O) &&
+    String(l?.method ?? c?.method ?? 'GET').toUpperCase() === 'GET';
+return (n(O)||marketRequest)?o(c,l):(t("fetch",O)
+'@
 [IO.File]::WriteAllText($file, $code)
 
 foreach ($relative in @('map-js/map.js', 'app-js/map.js')) {
@@ -213,7 +219,7 @@ import { openTabletSignIn } from '/js/tablet-social.js';
 let activeSignIn;
 
 '@ + [IO.File]::ReadAllText($file)
-Replace-DashboardCode 'if(!state.signing){state.signing=!0,c();try{const n=await d("/auth/start",{provider:e});try{window.chrome&&chrome.webview&&window.__hostBrowser?chrome.webview.postMessage(JSON.stringify({type:"openurl",url:n.url})):window.open(n.url,"_blank","width=520,height=760")}catch{}' @'
+Replace-DashboardCode 'if(!state.signing){state.signing=!0,c();try{const n=await l("/auth/start",{provider:e});try{window.chrome&&chrome.webview&&window.__hostBrowser?chrome.webview.postMessage(JSON.stringify({type:"openurl",url:n.url})):window.open(n.url,"_blank","width=520,height=760")}catch{}' @'
 if (!state.signing) {
     const attempt = activeSignIn = {};
     const waiting = () => activeSignIn === attempt && state.signing;
@@ -221,7 +227,7 @@ if (!state.signing) {
     state.signing = true;
     c();
     try {
-        const n = await d("/auth/start",{provider:e});
+        const n = await l("/auth/start",{provider:e});
         if (!waiting()) return;
         closePrompt = openTabletSignIn(n.url, () => {
             if (waiting()) { state.signing = false; c(); }

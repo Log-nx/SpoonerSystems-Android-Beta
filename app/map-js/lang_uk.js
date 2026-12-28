@@ -425,6 +425,53 @@ GOOD IS HARD TO SEE ON YOUR PANELS|КОЛІР НОРМИ ПОГАНО ВИДНО
 WARNINGS LOOK LIKE YOUR COLOUR|ПОПЕРЕДЖЕННЯ СХОЖІ НА ТВІЙ КОЛІР
 DANGER LOOKS LIKE YOUR COLOUR|НЕБЕЗПЕКА СХОЖА НА ТВІЙ КОЛІР
 WARNINGS AND DANGER LOOK ALIKE|ПОПЕРЕДЖЕННЯ Й НЕБЕЗПЕКА СХОЖІ
+PEOPLE ANSWERED|ВІДГУКНУЛИСЯ
+REINFORCED|ПІДКРІПЛЕННЯ ПРИБУЛО
+REFUELLED|ЗАПРАВЛЕНО
+MINERS HELPED|ДОПОМОГА ШАХТАРЯМ
+HAULS HELPED|ДОПОМОГА З ВАНТАЖЕМ
+TAXI RIDES|ПОЇЗДКИ НА ТАКСІ
+LFG MADE|СТВОРЕНО LFG
+THE DANGER REPORT|ЗВЕДЕННЯ НЕБЕЗПЕК
+DANGER REPORTS THIS WEEK SO FAR|ПОВІДОМЛЕНЬ ПРО НЕБЕЗПЕКУ ЦЬОГО ТИЖНЯ
+ALL QUIET THIS WEEK. SUSPICIOUSLY QUIET.|ЦЬОГО ТИЖНЯ ТИХО. ПІДОЗРІЛО ТИХО.
+HOTTEST SPOT THIS WEEK · MAYBE TAKE THE SCENIC ROUTE|НАЙГАРЯЧІШЕ МІСЦЕ ТИЖНЯ · МОЖЕ, КРАЩЕ В ОБ'ЇЗД
+OPEN RIGHT NOW|ВІДКРИТО ЗАРАЗ
+PROCESSOR (CPU)|ПРОЦЕСОР (CPU)
+GRAPHICS CARD (GPU)|ВІДЕОКАРТА (GPU)
+MEMORY (RAM)|ПАМ'ЯТЬ (RAM)
+NUMBER SIZE|РОЗМІР ЧИСЕЛ
+THE BIG NUMBERS IN PANELS · SMALLER LEAVES MORE ROOM AROUND THEM|ВЕЛИКІ ЧИСЛА НА ПАНЕЛЯХ · МЕНШЕ — БІЛЬШЕ МІСЦЯ НАВКОЛО
+HAULING BEACON|СИГНАЛ ВАНТАЖОПЕРЕВЕЗЕННЯ
+NEED HAULING HELP|ДОПОМОГА З ВАНТАЖЕМ
+TAXI BEACON|СИГНАЛ ТАКСІ
+TAXI|ТАКСІ
+NEED A RIDE|ПОТРІБНЕ ТАКСІ
+HAULER|ПЕРЕВІЗНИК
+TRUSTED HAULER|НАДІЙНИЙ ПЕРЕВІЗНИК
+TOP HAULER|НАЙКРАЩИЙ ПЕРЕВІЗНИК
+TAXI PILOT|ПІЛОТ ТАКСІ
+TRUSTED TAXI PILOT|НАДІЙНИЙ ПІЛОТ ТАКСІ
+TOP TAXI PILOT|НАЙКРАЩИЙ ПІЛОТ ТАКСІ
+STATS|СТАТИСТИКА
+BEACONS THIS WEEK SO FAR|СИГНАЛИ ВІД ПОЧАТКУ ТИЖНЯ
+ALL TIME|ЗА ВЕСЬ ЧАС
+RESCUES|ПОРЯТУНКИ
+HELPERS ANSWERED|ВІДГУКИ ПОМІЧНИКІВ
+GROUPS MADE|СТВОРЕНО ГРУП
+MOST CALLED THIS WEEK|НАЙЧАСТІШИЙ ЗА ТИЖДЕНЬ
+UP RIGHT NOW|АКТИВНІ ЗАРАЗ
+THIS WEEK|ЗА ЦЕЙ ТИЖДЕНЬ
+EVERYONE'S NUMBERS ADDED TOGETHER. NO NAMES|ЦИФРИ ВСІХ ГРАВЦІВ РАЗОМ. БЕЗ ІМЕН
+COUNTING SINCE|РАХУЄМО З
+COUNTING…|РАХУЄМО…
+COULD NOT GET THE NUMBERS. TRY AGAIN IN A MINUTE|НЕ ВДАЛОСЯ ОТРИМАТИ ЦИФРИ. СПРОБУЙ ЗА ХВИЛИНУ
+HOW DO I NAME SOUND FILES FOR A SOUND LOADOUT?|ЯК НАЗИВАТИ ЗВУКОВІ ФАЙЛИ ДЛЯ НАБОРУ ЗВУКІВ?
+PUT YOUR SOUNDS IN ONE FOLDER, THEN SETTINGS › VOICE ALERTS › ADD A FOLDER. THE FOLDER'S NAME BECOMES THE LOADOUT'S NAME.|ПОКЛАДИ СВОЇ ЗВУКИ В ОДНУ ПАПКУ, ПОТІМ НАЛАШТУВАННЯ › ГОЛОСОВІ ПОПЕРЕДЖЕННЯ › ДОДАТИ ПАПКУ. НАЗВА ПАПКИ СТАЄ НАЗВОЮ НАБОРУ.
+NAME EACH FILE AFTER ITS ALERT, AS THE ALERT IS WRITTEN IN VOICE ALERTS: PULL UP, NO OXYGEN, MISSILE LOCK AND SO ON. THE ENGLISH NAMES ALWAYS WORK TOO.|НАЗВИ КОЖЕН ФАЙЛ ЯК ЙОГО ПОПЕРЕДЖЕННЯ, ТАК, ЯК ВОНО НАПИСАНЕ В РОЗДІЛІ ГОЛОСОВІ ПОПЕРЕДЖЕННЯ: ТЯГНИ ВГОРУ, НЕМАЄ КИСНЮ, ЗАХОПЛЕННЯ РАКЕТОЮ ТОЩО. АНГЛІЙСЬКІ НАЗВИ ТЕЖ ЗАВЖДИ ПРАЦЮЮТЬ.
+CAPITALS, SPACES, DASHES AND EXTRA WORDS OR NUMBERS DON'T MATTER: "HAL - PULL UP 2" STILL GOES ON PULL UP.|ВЕЛИКІ ЛІТЕРИ, ПРОБІЛИ, ДЕФІСИ ТА ЗАЙВІ СЛОВА ЧИ ЦИФРИ НЕ МАЮТЬ ЗНАЧЕННЯ: "HAL - ТЯГНИ ВГОРУ 2" УСЕ ОДНО ПОТРАПИТЬ НА ТЯГНИ ВГОРУ.
+A FILE THAT FITS TWO ALERTS OR NONE IS LEFT OUT AND LISTED UNDER THE LOADOUT. RENAME IT AND ADD THE FOLDER AGAIN, OR PRESS + ADD A SOUND ON THE ALERT.|ФАЙЛ, ЯКИЙ ПІДХОДИТЬ ДО ДВОХ ПОПЕРЕДЖЕНЬ АБО ДО ЖОДНОГО, ПРОПУСКАЄТЬСЯ І ПОКАЗУЄТЬСЯ У СПИСКУ ПІД НАБОРОМ. ПЕРЕЙМЕНУЙ ЙОГО І ДОДАЙ ПАПКУ ЩЕ РАЗ АБО НАТИСНИ + ДОДАТИ ЗВУК НА ПОПЕРЕДЖЕННІ.
+MP3, WAV OR OGG, UP TO 10 SECONDS AND 3 MB EACH. THEY ARE COPIED INTO THE APP ON THIS DEVICE AND NEVER UPLOADED, SO THE FOLDER CAN BE MOVED OR DELETED AFTERWARDS.|MP3, WAV АБО OGG, ДО 10 СЕКУНД І 3 MB КОЖЕН. ВОНИ КОПІЮЮТЬСЯ В ЗАСТОСУНОК НА ЦЬОМУ ПРИСТРОЇ Й НІКУДИ НЕ ЗАВАНТАЖУЮТЬСЯ, ТОЖ ПАПКУ ПОТІМ МОЖНА ПЕРЕМІСТИТИ АБО ВИДАЛИТИ.
 SHOW THEM OVER THE GAME|ПОКАЗУВАТИ ПОВЕРХ ГРИ
 AT THE TOP OF YOUR MAIN SCREEN|УГОРІ ГОЛОВНОГО ЕКРАНА
 REFINERY ORDERS|ЗАМОВЛЕННЯ РАФІНЕРІЇ

@@ -167,6 +167,25 @@ try {
     }
     assert.fail(`${message}: ${JSON.stringify(errors)}`);
   };
+  const checkMarketViews = async (mode, firstRequest) => {
+    await evalJs(`window.__psa.setPage('map')`);
+    await until(() => evalJs(`!!document.querySelector('.board[data-page="map"] .mp-gl canvas')`), 'Map did not initialize its canvas');
+    await evalJs(`document.querySelector('.mp-side [data-tab="cargo"]').click()`);
+    await until(() => evalJs(`!!document.querySelector('.mp-side :is([data-prices], .mp-run)')`),
+      `Cargo price control is missing with Social ${mode}`);
+    await evalJs(`document.querySelector('.mp-side [data-prices]:enabled')?.click()`);
+    await until(() => evalJs(`Array.from(document.querySelectorAll('.mp-run')).some(row => row.textContent.includes('Fixture Titanium'))`),
+      `Cargo prices did not reach the route planner with Social ${mode}`);
+
+    await evalJs(`document.querySelector('.mp-side [data-tab="place"]').click(); void import('/map-js/map.js').then(map => map.toPlace('Area18', 'Area18'))`);
+    await until(() => evalJs(`!!document.querySelector('.mp-side :is([data-shops], .mp-shops)')`),
+      `Shop lookup control is missing with Social ${mode}`);
+    await evalJs(`document.querySelector('.mp-side [data-shops]:enabled')?.click()`);
+    await until(() => evalJs(`document.querySelector('.mp-side .mp-shops')?.textContent.includes('Fixture Supply')`),
+      `Shop lookup did not reach the map with Social ${mode}`);
+    assert.deepEqual(marketRequests.slice(firstRequest).sort(), [...marketFixture.keys()].sort(),
+      `Cargo and Shops should share the terminals request with Social ${mode}`);
+  };
   await command('Runtime.enable');
   await command('Network.enable');
   await command('Fetch.enable',{patterns:[{urlPattern:'https://*'}]});
@@ -261,19 +280,7 @@ try {
   assert.equal(await evalJs(`window.dismissSpoonerDashboardMenu()`), true);
   assert.equal(await evalJs(`document.querySelector('#picker').hidden`), true);
   await viewport(1180, 800);
-  await evalJs(`window.__psa.setPage('map')`);
-  await until(() => evalJs(`!!document.querySelector('.board[data-page="map"] .mp-gl canvas')`), 'Map did not initialize its canvas');
-  await evalJs(`document.querySelector('.mp-side [data-tab="cargo"]').click()`);
-  await until(() => evalJs(`!!document.querySelector('.mp-side [data-prices]')`), 'Cargo price control is missing');
-  await evalJs(`document.querySelector('.mp-side [data-prices]').click()`);
-  await until(() => evalJs(`Array.from(document.querySelectorAll('.mp-run')).some(row => row.textContent.includes('Fixture Titanium'))`),
-    'Cargo prices did not reach the route planner');
-  await evalJs(`document.querySelector('.mp-side [data-tab="place"]').click(); void import('/map-js/map.js').then(map => map.toPlace('Area18', 'Area18'))`);
-  await until(() => evalJs(`!!document.querySelector('.mp-side [data-shops]')`), 'Shop lookup control is missing');
-  await evalJs(`document.querySelector('.mp-side [data-shops]').click()`);
-  await until(() => evalJs(`document.querySelector('.mp-side .mp-shops')?.textContent.includes('Fixture Supply')`),
-    'Shop lookup did not reach the map');
-  assert.deepEqual(marketRequests.slice().sort(), [...marketFixture.keys()].sort(), 'Cargo and shops should share the terminals request');
+  await checkMarketViews('on', 0);
   await evalJs(`window.__psa.setPage('blueprints')`);
   await until(() => observed.some(path => path.endsWith('/bp/blueprints.json')), 'Blueprints did not load the bundled catalog');
 
@@ -424,6 +431,7 @@ try {
     localStorage.setItem('spooner.cfg', JSON.stringify({social:false}));
   })()`);
   const requestsBeforeReload = socialRequests.length;
+  const marketRequestsBeforeReload = marketRequests.length;
   await command('Page.reload');
   await until(() => evalJs(`window.__psa?.page === 'social' && typeof window.dismissSpoonerDashboardMenu === 'function'`),
     'Dashboard did not reload with Social off');
@@ -431,19 +439,18 @@ try {
   assert.equal(await evalJs(`document.querySelector('[data-soc="0"]')?.classList.contains('on')`), true);
   const offlineLoader = (await command('Page.getFrameTree')).frameTree.frame.loaderId;
   assert.ok(offlineLoader);
-  const offlineMarket = await command('Runtime.evaluate', {
-    expression: `import('/js/direct-market.js').then(market => market.loadShopLocations())`, awaitPromise: true, returnByValue: true,
-  });
-  assert.ok(offlineMarket.result.value?.places.some(place => place[2].includes('Fixture Supply')));
+  await evalJs(`window.dismissSpoonerDashboardMenu()`);
+  await checkMarketViews('off', marketRequestsBeforeReload);
   assert.deepEqual(socialRequests.filter(({ networkId }) => requestLoaders.get(networkId) === offlineLoader).map(({ pathname }) => pathname), [],
     'Social made requests with the saved preference off');
+  await openSocialSettings();
   await evalJs(`document.querySelector('[data-soc="1"]').click()`);
   await until(() => socialRequests.slice(requestsBeforeReload).some(({ pathname, payload }) =>
     pathname === '/friends/hello' && payload.session === 'fixture-session'), 'Saved Social session did not reconnect');
 
-  assert.ok(!observed.some(path=>/\/api\/(?:stream|action|binds|contracts\/remove|cargo|shops)(?:[/?]|$)/.test(path)),JSON.stringify(observed));
+  assert.ok(!observed.some(path=>/\/api\/(?:stream|action|binds|contracts\/remove|cargo|shops|social)(?:[/?]|$)/.test(path)),JSON.stringify(observed));
   assert.deepEqual(errors,[]);
-  console.log('Packaged dashboard passes all 12 layouts, cargo prices and shops, persisted mining sessions, tracked contracts, game actions, Back, and simulated Social.');
+  console.log('Packaged dashboard passes all 12 layouts, Cargo and Shops with Social on and off, persisted mining sessions, tracked contracts, game actions, Back, and simulated sign-in and parties.');
 } finally {
   if (ws?.readyState===WebSocket.OPEN) { ws.send(JSON.stringify({id:9999,method:'Browser.close'})); await delay(300); }
   ws?.close();
