@@ -146,6 +146,9 @@ It only sends something in these cases:
   list follows you to another PC or a reinstall. Signing in with both links
   them to the one account. It never gets your email or password, and the
   sign-in key Twitch or Discord gives it is used once and handed straight back.
+  Before anything is signed in, a page in your browser asks whether it was
+  you, with a code the app shows too. A sign-in that isn't used for 90 days
+  runs out, and SIGN OUT EVERYWHERE ends it on every PC at once.
   Signing out on a PC removes it from that PC; to have your account deleted
   from the party server, ask on the Issues page. Linking apps with a move code
   (Settings > MOVE TO A NEW APP) keeps the same on the party server - your
@@ -154,9 +157,10 @@ It only sends something in these cases:
   are and your party code go to your friends (or your org: your friends in it,
   or everyone in it if your rank may send org beacons) who have switched
   that kind of beacon on; sent to ALL, also to anyone on your game server who
-  takes beacons from everyone there. Getting beacons is off until you switch
-  it on. While "also from anyone on my server" is on, and when you send to
-  ALL, the game server you're on (its id from the game's log, not its
+  takes beacons from everyone there. Getting beacons, and "also from anyone
+  on my server", are on unless you switch them off (SOCIAL > BEACON >
+  SETTINGS). While "also from anyone on my server" is on, and when you send
+  to ALL, the game server you're on (its id from the game's log, not its
   address) goes to the party server.
 - Looking for group (SOCIAL > LOOKING FOR GROUP): a group you create (its
   activity, message, size, roles, time, game build and your name) is kept on

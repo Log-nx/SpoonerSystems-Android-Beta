@@ -1,4 +1,4 @@
-import*as n from"three";import{GLTFLoader as $}from"three/addons/loaders/GLTFLoader.js";import{MeshoptDecoder as q}from"three/addons/libs/meshopt_decoder.module.js";import{armInfo as X,stanceFor as O,STANCE as j,posed as G,toGl as C,toGame as J,bodyFrame as Z,aimFor as Q}from"./pilot_pose.js";const w={uTime:{value:0},uTop:{value:1.9},uAlarm:{value:0},uHold:{value:0}},x=`
+import*as n from"/lib/three/three.module.js";import{GLTFLoader as $}from"/lib/three/addons/loaders/GLTFLoader.js";import{MeshoptDecoder as q}from"/lib/three/addons/libs/meshopt_decoder.module.js";import{armInfo as X,stanceFor as O,STANCE as j,posed as G,toGl as C,toGame as J,bodyFrame as Z,aimFor as Q}from"./pilot_pose.js";const w={uTime:{value:0},uTop:{value:1.9},uAlarm:{value:0},uHold:{value:0}},x=`
   uniform float uTime; uniform float uTop; uniform float uAlarm;
   vec3 tint(vec3 c) { return mix(c, vec3(1.0, 0.16, 0.2), uAlarm); }
   float hash(float n) { return fract(sin(n * 12.9898) * 43758.5453); }

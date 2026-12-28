@@ -425,6 +425,22 @@ GOOD IS HARD TO SEE ON YOUR PANELS|КОЛІР НОРМИ ПОГАНО ВИДНО
 WARNINGS LOOK LIKE YOUR COLOUR|ПОПЕРЕДЖЕННЯ СХОЖІ НА ТВІЙ КОЛІР
 DANGER LOOKS LIKE YOUR COLOUR|НЕБЕЗПЕКА СХОЖА НА ТВІЙ КОЛІР
 WARNINGS AND DANGER LOOK ALIKE|ПОПЕРЕДЖЕННЯ Й НЕБЕЗПЕКА СХОЖІ
+MANIFEST|МАНІФЕСТ
+COMMODITY|ТОВАР
+SPACE LEFT|ВІЛЬНО
+NOTHING ABOARD YET|НА БОРТУ ПОКИ НІЧОГО НЕМАЄ
+ADD WHAT YOU LOAD TO KEEP TRACK OF IT|ДОДАВАЙТЕ ТЕ, ЩО ВАНТАЖИТЕ, ЩОБ ВЕСТИ ОБЛІК
+OVER YOUR CARGO SPACE BY|ПЕРЕВИЩЕННЯ ВАНТАЖНОГО МІСЦЯ НА
+THE MANIFEST IS FULL|МАНІФЕСТ ЗАПОВНЕНИЙ
+RING|КІЛЬЦЕ
+A RING ENDS WHERE IT STARTS|КІЛЬЦЕ ЗАКІНЧУЄТЬСЯ ТАМ, ДЕ ПОЧИНАЄТЬСЯ
+NOTHING TO BUY WHERE YOU ARE: THE RING STARTS AT ITS FIRST STOP|ТУТ НІЧОГО КУПИТИ: КІЛЬЦЕ ПОЧИНАЄТЬСЯ З ПЕРШОЇ ЗУПИНКИ
+LEFT OUT: PUT IT BACK IN HAULING CONTRACTS|ВИЛУЧЕНО: ПОВЕРНІТЬ ЙОГО В КОНТРАКТАХ НА ПЕРЕВЕЗЕННЯ
+BY LAST UPDATED|ЗА ДАТОЮ ОНОВЛЕННЯ
+YOUR BROWSER MUST SHOW THIS CODE:|БРАУЗЕР МАЄ ПОКАЗАТИ ЦЕЙ КОД:
+SIGN OUT EVERYWHERE|ВИЙТИ ВСЮДИ
+TAP AGAIN TO SIGN OUT EVERYWHERE|НАТИСНІТЬ ЩЕ РАЗ, ЩОБ ВИЙТИ ВСЮДИ
+SIGNED OUT ON EVERY PC AND DEVICE|ВИ ВИЙШЛИ НА ВСІХ ПК І ПРИСТРОЯХ
 A TAB ON THE LEFT OF FLIGHT|ВКЛАДКА ЛІВОРУЧ НА FLIGHT
 TAP IT AND THE LANDING CAMERA SLIDES OUT|НАТИСНІТЬ, І ПОСАДКОВА КАМЕРА ВИСУНЕТЬСЯ
 COMES OUT WITH THE LANDING GEAR|ВИСУВАЄТЬСЯ РАЗОМ ІЗ ШАСІ

@@ -425,6 +425,22 @@ GOOD IS HARD TO SEE ON YOUR PANELS|ЦВЕТ НОРМЫ ПЛОХО ВИДЕН Н�
 WARNINGS LOOK LIKE YOUR COLOUR|ПРЕДУПРЕЖДЕНИЯ ПОХОЖИ НА ТВОЙ ЦВЕТ
 DANGER LOOKS LIKE YOUR COLOUR|ОПАСНОСТЬ ПОХОЖА НА ТВОЙ ЦВЕТ
 WARNINGS AND DANGER LOOK ALIKE|ПРЕДУПРЕЖДЕНИЯ И ОПАСНОСТЬ ПОХОЖИ
+MANIFEST|МАНИФЕСТ
+COMMODITY|ТОВАР
+SPACE LEFT|СВОБОДНО
+NOTHING ABOARD YET|НА БОРТУ ПОКА НИЧЕГО НЕТ
+ADD WHAT YOU LOAD TO KEEP TRACK OF IT|ДОБАВЛЯЙТЕ ТО, ЧТО ГРУЗИТЕ, ЧТОБЫ ВЕСТИ УЧЁТ
+OVER YOUR CARGO SPACE BY|ПРЕВЫШЕНИЕ ГРУЗОВОГО МЕСТА НА
+THE MANIFEST IS FULL|МАНИФЕСТ ЗАПОЛНЕН
+RING|КОЛЬЦО
+A RING ENDS WHERE IT STARTS|КОЛЬЦО ЗАКАНЧИВАЕТСЯ ТАМ, ГДЕ НАЧИНАЕТСЯ
+NOTHING TO BUY WHERE YOU ARE: THE RING STARTS AT ITS FIRST STOP|ЗДЕСЬ НЕЧЕГО КУПИТЬ: КОЛЬЦО НАЧИНАЕТСЯ С ПЕРВОЙ ОСТАНОВКИ
+LEFT OUT: PUT IT BACK IN HAULING CONTRACTS|ИСКЛЮЧЁН: ВЕРНИТЕ ЕГО В КОНТРАКТАХ НА ПЕРЕВОЗКУ
+BY LAST UPDATED|ПО ДАТЕ ОБНОВЛЕНИЯ
+YOUR BROWSER MUST SHOW THIS CODE:|БРАУЗЕР ДОЛЖЕН ПОКАЗАТЬ ЭТОТ КОД:
+SIGN OUT EVERYWHERE|ВЫЙТИ ВЕЗДЕ
+TAP AGAIN TO SIGN OUT EVERYWHERE|НАЖМИТЕ ЕЩЁ РАЗ, ЧТОБЫ ВЫЙТИ ВЕЗДЕ
+SIGNED OUT ON EVERY PC AND DEVICE|ВЫ ВЫШЛИ НА ВСЕХ ПК И УСТРОЙСТВАХ
 A TAB ON THE LEFT OF FLIGHT|ВКЛАДКА СЛЕВА НА FLIGHT
 TAP IT AND THE LANDING CAMERA SLIDES OUT|НАЖМИТЕ, И ПОСАДОЧНАЯ КАМЕРА ВЫДВИНЕТСЯ
 COMES OUT WITH THE LANDING GEAR|ВЫДВИГАЕТСЯ ВМЕСТЕ С ШАССИ

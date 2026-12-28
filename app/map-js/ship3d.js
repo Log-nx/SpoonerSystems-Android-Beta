@@ -1,4 +1,4 @@
-import*as e from"three";import{GLTFLoader as Ot}from"three/addons/loaders/GLTFLoader.js";import{MeshoptDecoder as It}from"three/addons/libs/meshopt_decoder.module.js";const Vt=/decal|rtt_text|_text_|graphic|stencil|warnin|vent_alpha|_alpha_\d|(^|_)pom(_|$)/i,yt=/decal|stencil|serial|sponsor|nameplate|_text|screen_|rtt_|glow|light_?beam|lens_flare|physicsgrid|physics_?proxy|collision|nodraw|occluder|trigger/i,Q={uTime:{value:0},uTop:{value:1},uRise:{value:1.2}},dt=`
+import*as e from"/lib/three/three.module.js";import{GLTFLoader as Ot}from"/lib/three/addons/loaders/GLTFLoader.js";import{MeshoptDecoder as It}from"/lib/three/addons/libs/meshopt_decoder.module.js";const Vt=/decal|rtt_text|_text_|graphic|stencil|warnin|vent_alpha|_alpha_\d|(^|_)pom(_|$)/i,yt=/decal|stencil|serial|sponsor|nameplate|_text|screen_|rtt_|glow|light_?beam|lens_flare|physicsgrid|physics_?proxy|collision|nodraw|occluder|trigger/i,Q={uTime:{value:0},uTop:{value:1},uRise:{value:1.2}},dt=`
   uniform float uTime; uniform float uTop; uniform float uRise;
   float projector(float y) {
     float lines = 0.74 + 0.26 * smoothstep(0.25, 0.5, abs(fract(y * 60.0 - uTime * 0.6) - 0.5) * 2.0);

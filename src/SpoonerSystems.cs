@@ -94,6 +94,26 @@ static class Native
     [DllImport("user32.dll", EntryPoint = "ClipCursor")] public static extern bool ReleaseCursor(IntPtr none);
     [DllImport("user32.dll")] public static extern bool GetClipCursor(out RECT r);
     [DllImport("user32.dll")] public static extern bool GetCursorPos(out POINT p);
+    [DllImport("user32.dll")] public static extern IntPtr WindowFromPoint(POINT p);
+    [DllImport("user32.dll")] public static extern IntPtr GetAncestor(IntPtr h, uint how);
+    [StructLayout(LayoutKind.Sequential)] public struct LASTINPUTINFO { public uint cbSize, dwTime; }
+    [DllImport("user32.dll")] public static extern bool GetLastInputInfo(ref LASTINPUTINFO i);
+    // A REAL TAP ON THE APP, JUST NOW (28 Dec, a member's code review): you touched the mouse, keyboard or screen in the last few seconds, and the
+    // pointer is on one of this app's own windows (or one of them is in front). A page cannot fake either. What only ever follows a tap - a
+    // picture of the game for a report, a copy to the clipboard - asks this first, so a page that had been tampered with cannot do them unseen.
+    public static bool RealTap()
+    {
+        try
+        {
+            var li = new LASTINPUTINFO(); li.cbSize = (uint)Marshal.SizeOf(typeof(LASTINPUTINFO));
+            if (!GetLastInputInfo(ref li) || unchecked((uint)Environment.TickCount - li.dwTime) > 4000) return false;
+            uint me = (uint)Process.GetCurrentProcess().Id, pid;
+            POINT c; if (GetCursorPos(out c)) { IntPtr top = GetAncestor(WindowFromPoint(c), 2); if (top != IntPtr.Zero) { GetWindowThreadProcessId(top, out pid); if (pid == me) return true; } }
+            IntPtr fg = GetForegroundWindow(); if (fg != IntPtr.Zero) { GetWindowThreadProcessId(fg, out pid); if (pid == me) return true; }
+        }
+        catch { return true; }      // Windows would not say: as before
+        return false;
+    }
     [DllImport("user32.dll")] public static extern IntPtr GetTopWindow(IntPtr parent);
     [DllImport("user32.dll")] public static extern IntPtr GetWindow(IntPtr h, uint how);
     [StructLayout(LayoutKind.Sequential)] public struct CURSORINFO { public int cbSize, flags; public IntPtr hCursor; public POINT pt; }
@@ -5388,10 +5408,12 @@ class DashForm : Form
             // MINING > REPORT A SCANNER PROBLEM (20 Dec): a picture of the game for the report, back to the page that asked
             else if (msg.Contains("\"type\":\"shot\""))
             {
+                bool tapped = Native.RealTap(); if (!tapped) Log("report picture: asked for with no tap on the app - not taken");
                 System.Threading.ThreadPool.QueueUserWorkItem(delegate
                 {
                     string what = "", b64 = ""; int sw = 0, sh = 0; byte[] mid = null;
-                    try { byte[] jpg = MiningScanner.Shot(out what, out sw, out sh, out mid); if (jpg != null) b64 = Convert.ToBase64String(jpg); }
+                    if (!tapped) what = "tap the button in the app's own window";
+                    else try { byte[] jpg = MiningScanner.Shot(out what, out sw, out sh, out mid); if (jpg != null) b64 = Convert.ToBase64String(jpg); }
                     catch (Exception ex) { what = "could not take it (" + ex.Message + ")"; }
                     Log("report picture: " + (b64 != "" ? sw + "x" + sh + ", " + (b64.Length * 3 / 4 / 1024) + " KB, the game " + (what == "front" ? "in front" : "behind another window") : "none - " + what));
                     string reply = "{\"type\":\"shot\",\"ok\":" + (b64 != "" ? "true" : "false") + ",\"what\":" + new JavaScriptSerializer().Serialize(what) + ",\"w\":" + sw + ",\"h\":" + sh + ",\"jpg\":\"" + b64 + "\",\"mid\":\"" + (mid != null ? Convert.ToBase64String(mid) : "") + "\"}";
@@ -5406,7 +5428,7 @@ class DashForm : Form
             else if (msg.Contains("\"type\":\"overlay\"")) { string m4 = msg; if (!Solo) BeginInvoke((Action)delegate { if (overlay != null) overlay.ShowNote(m4); }); }
             else if (msg.Contains("\"type\":\"openurl\"")) { string u = UrlFrom(msg); if (u != null) BeginInvoke((Action)delegate { OpenInBrowser(u); }); }
             // COPY (1 Dec): the page can't take focus, so the browser's own clipboard won't work - the app does it
-            else if (msg.Contains("\"type\":\"copy\"")) { string t = CopyText(msg); if (t != null) BeginInvoke((Action)delegate { try { Clipboard.SetText(t); } catch { } }); }
+            else if (msg.Contains("\"type\":\"copy\"")) { string t = Native.RealTap() ? CopyText(msg) : null; if (t != null) BeginInvoke((Action)delegate { try { Clipboard.SetText(t); } catch { } }); }
             else if (msg.Contains("\"type\":\"byedone\"")) { if (Solo) { if (owner != null && !owner.IsDisposed) owner.BeginInvoke((Action)owner.ByeDone); } else BeginInvoke((Action)ByeDone); }
             else if (msg.Contains("\"type\":\"quit\"")) { if (Solo) BeginInvoke((Action)CloseSolo); else { Log("closed from the X"); BeginInvoke((Action)Quit); } }
             else if (msg.Contains("\"type\":\"hideall\"")) { bool ho = msg.Contains("\"on\":true"); if (!Solo) BeginInvoke((Action)delegate { HideAll(ho); }); }
