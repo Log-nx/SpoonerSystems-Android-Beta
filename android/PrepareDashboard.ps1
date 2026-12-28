@@ -43,6 +43,25 @@ Replace-DashboardCode '}{const e=new ResizeObserver(Lt);' '}if (!androidDashboar
 Replace-DashboardCode 'H.value=$||y.REMOTE?"fit":localStorage.getItem("psa.monitor")||"fit"' 'H.value=androidDashboard||$||y.REMOTE?"fit":localStorage.getItem("psa.monitor")||"fit"'
 Replace-DashboardCode 'dt.sizes={list:xe,get:()=>H.value,set:e=>{H.value=e,H.onchange(),c&&requestAnimationFrame(()=>c.fit())}};' 'androidDashboard||(dt.sizes={list:xe,get:()=>H.value,set:e=>{H.value=e,H.onchange(),c&&requestAnimationFrame(()=>c.fit())}});'
 Replace-DashboardCode ')),f("#pageName").textContent=' ')),androidDashboard&&revealAndroidTab(),f("#pageName").textContent='
+Replace-DashboardCode 'kt.appendChild(this.el),this.els={}' '(androidDashboard||kt.appendChild(this.el)),this.els={}'
+Replace-DashboardCode 'showing(t){this.el.hidden=!t;for(const i of Object.values(this.els)){const s=h[i.dataset.id],n=t?s.show:s.hide;n&&n(i.firstElementChild,i._ctx)}}' @'
+showing(t) {
+    if (androidDashboard && !t) this.savedScrollTop = this.el.scrollTop;
+    this.el.hidden = !t;
+    if (androidDashboard && t) {
+        kt.appendChild(this.el);
+        this.el.scrollTop = this.savedScrollTop ?? 0;
+    }
+    for (const panel of Object.values(this.els)) {
+        const piece = h[panel.dataset.id], updateVisibility = t ? piece.show : piece.hide;
+        updateVisibility?.(panel.firstElementChild, panel._ctx);
+    }
+    if (androidDashboard && !t) {
+        this.el.classList.remove('swipe-l', 'swipe-r');
+        this.el.remove();
+    }
+}
+'@
 Replace-DashboardCode 'this.shape=Xt(t,i);' 'this.shape=androidDashboard&&matchMedia("(max-width: 700px)").matches?"tall":Xt(t,i);'
 Replace-DashboardCode 'const n=(i-U*(t-1))/t;this.el.style.gridTemplateColumns=' @'
 const minRow = androidDashboard && this.shape === "tall" ? 60 : Pt;

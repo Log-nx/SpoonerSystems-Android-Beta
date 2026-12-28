@@ -1,0 +1,64 @@
+name: Build Android beta
+
+on:
+  push:
+    branches: [Android-latest]
+    paths:
+      - .github/workflows/android-beta.yml
+      - android/**
+      - app/**
+      - models/holo/**
+      - server/telemetry_schema.bin
+      - VERSION
+      - LICENSE
+      - THIRD-PARTY.txt
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: windows-2025
+    timeout-minutes: 30
+    defaults:
+      run:
+        shell: pwsh
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '22'
+          package-manager-cache: false
+      - name: Prepare Android SDK and build
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $PSNativeCommandUseErrorActionPreference = $true
+          $sdkRoot = $env:ANDROID_HOME
+          if (-not $sdkRoot) { $sdkRoot = $env:ANDROID_SDK_ROOT }
+          if (-not $sdkRoot) { throw 'Android SDK is missing from the runner.' }
+
+          $platform = Join-Path $sdkRoot 'platforms/android-36/android.jar'
+          $buildTools = Join-Path $sdkRoot 'build-tools/36.0.0/aapt2.exe'
+          if (-not (Test-Path $platform) -or -not (Test-Path $buildTools)) {
+              $sdkManager = Get-ChildItem (Join-Path $sdkRoot 'cmdline-tools') -Filter sdkmanager.bat -Recurse |
+                  Select-Object -First 1
+              if (-not $sdkManager) { throw 'Android SDK Manager is missing from the runner.' }
+              & $sdkManager.FullName 'platforms;android-36' 'build-tools;36.0.0'
+          }
+
+          ./android/Build.ps1 -Beta -Unsigned -SdkRoot $sdkRoot
+      - name: Upload tested unsigned APK
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: spooner-android-unsigned
+          path: android/build/SpoonerSystems-*-Unsigned.apk
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 5

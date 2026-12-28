@@ -29,6 +29,17 @@ Increase `android/VersionCode.txt` in the worktree above the last published Andr
 
 The beta build runs the telemetry and dashboard regression tests, signs the APK with the existing `debug.keystore` in `$localBuild`, and prints the versioned APK path and SHA-256 digest. It requires the existing key so tablets can install the update over the previous beta. The APK, key, and worktree live under the original checkout’s ignored `android/build/` directory.
 
+The **Build Android beta** workflow runs the same tests on pushes to `Android-latest` that change the build inputs. You can also run it from the Actions tab. It uploads an aligned, unsigned APK for five days. Download the `spooner-android-unsigned` artifact from the successful run for the release commit and sign it locally with the existing beta key.
+
+```powershell
+$unsignedApk = Read-Host 'Path to the extracted unsigned APK'
+$signedApk = $unsignedApk -replace '-Unsigned\.apk$', '-Beta.apk'
+$signer = Join-Path $env:ANDROID_HOME 'build-tools/36.0.0/apksigner.bat'
+& $signer sign --ks (Join-Path $localBuild 'debug.keystore') --out $signedApk $unsignedApk
+& $signer verify --verbose --print-certs $signedApk
+Get-FileHash -LiteralPath $signedApk -Algorithm SHA256
+```
+
 Install the candidate over the previous beta on a tablet. Force-stop and reopen Spooner, confirm it returns to **LIVE** with the saved address and passphrase, then use **Ship Lights** from the pilot seat to verify a default game trigger. Rebuild after any source changes made after testing.
 
 ## Push the source and review the release draft

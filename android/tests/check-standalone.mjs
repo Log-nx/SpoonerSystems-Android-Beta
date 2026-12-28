@@ -208,6 +208,37 @@ try {
     assert.ok(Math.abs(scaled.width-width)<2 && Math.abs(scaled.height-height)<2, JSON.stringify(scaled));
     assert.ok(scaled.gearHeight>=43.9, JSON.stringify(scaled));
   };
+  const selectDashboardPage = async page => {
+    await evalJs(`(() => {
+      const picker = document.querySelector('#pageBtn');
+      const compact = picker.getClientRects().length > 0;
+      if (compact) picker.click();
+      document.querySelector((compact ? '#pageSheet' : '#tabs') + ' [data-page="${page}"]').click();
+    })()`);
+    assert.equal(await evalJs(`window.__psa.page`), page);
+  };
+  const mountedPages = () => evalJs(`Array.from(document.querySelectorAll('#boards > .board'), board => board.dataset.page)`);
+
+  await selectDashboardPage('custom');
+  await evalJs(`window.customFixture = document.querySelector('#boards > [data-page="custom"]')`);
+  assert.equal(await evalJs(`!!window.customFixture.querySelector('.blank:not([hidden])')`), true);
+  await selectDashboardPage('foot');
+  assert.deepEqual(await mountedPages(), ['foot'], 'The empty Custom board must leave the document when changing tabs');
+  assert.equal(await evalJs(`window.customFixture.getClientRects().length`), 0);
+
+  await viewport(540, 720);
+  await selectDashboardPage('custom');
+  await evalJs(`window.__psa.B.add('health'); document.querySelector('#editBtn').click()`);
+  assert.equal(await evalJs(`document.body.classList.contains('editing')`), true);
+  await selectDashboardPage('flight');
+  assert.deepEqual(await mountedPages(), ['flight'], 'The populated Custom board must leave the document when changing tabs');
+  assert.equal(await evalJs(`window.customFixture.querySelector('[data-id="health"]').getClientRects().length`), 0);
+  assert.equal(await evalJs(`document.body.classList.contains('editing')`), false);
+  await evalJs(`window.__psa.setPage('custom', -1)`);
+  assert.equal(await evalJs(`window.__psa.B.el === window.customFixture && !!window.customFixture.querySelector('[data-id="health"]:not([hidden])')`), true);
+  await evalJs(`window.__psa.setPage('foot', 1)`);
+  assert.deepEqual(await mountedPages(), ['foot'], 'A swipe must also unmount the outgoing Custom board');
+
   await viewport(1180, 800);
   await viewport(720, 1000);
   await viewport(540, 720);
@@ -226,6 +257,8 @@ try {
         const overlap = (a, b) => Math.min(a.right, b.right) - Math.max(a.left, b.left) > 1 &&
           Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top) > 1;
         const issues = [];
+        const mounted = [...document.querySelectorAll('#boards > .board')];
+        if (mounted.length !== 1) issues.push('inactive boards remain mounted: ' + mounted.map(element => element.dataset.page).join(', '));
         const nav = document.querySelector(matchMedia('(max-width: 700px)').matches ? '#pageBtn' : '#tabs');
         if (!nav.clientWidth || !nav.clientHeight) issues.push('page navigation is hidden');
         for (const element of document.querySelectorAll('#tabs, #pageBtn, #androidConnection, #androidActions, #setBtn')) {
@@ -307,6 +340,8 @@ try {
   assert.equal(await evalJs(`document.querySelector('#src b')?.textContent`),'LIVE');
   await evalJs(`window.__psa.setPage('flight',0)`);
   assert.match(await evalJs(`document.querySelector('.board[data-page="flight"]').textContent`),/240/);
+  await until(() => evalJs(`document.querySelector('.board[data-page="flight"] .pc[data-id="contracts"]')?.textContent.includes('Fixture Delivery')`),
+    'Tracked contract did not appear');
   const miningFrame = structuredClone(fixture);
   miningFrame.header.sequence = '2';
   miningFrame.actor.state.operator_mode = 'ACTOR_OPERATOR_MODE_MINING';
@@ -315,8 +350,6 @@ try {
   await evalJs(`window.__psa.setPage('mining'); window.fixturePort.postMessage(JSON.stringify({kind:'frame',value:${JSON.stringify(miningFrame)}}))`);
   await until(() => evalJs(`document.querySelector('.board[data-page="mining"] .mining-log-status')?.textContent.startsWith('Recording')`),
     'Mining mode did not start recording');
-  await until(() => evalJs(`document.querySelector('.board[data-page="flight"] .pc[data-id="contracts"]')?.textContent.includes('Fixture Delivery')`),
-    'Tracked contract did not appear');
   const nextFrame = structuredClone(fixture);
   nextFrame.header.sequence = '3';
   nextFrame.actor.state.tracked_contract = { revision: 2, details: { contract_id: 'fixture-b', title: 'Fixture Salvage' } };
@@ -450,7 +483,7 @@ try {
 
   assert.ok(!observed.some(path=>/\/api\/(?:stream|action|binds|contracts\/remove|cargo|shops|social)(?:[/?]|$)/.test(path)),JSON.stringify(observed));
   assert.deepEqual(errors,[]);
-  console.log('Packaged dashboard passes all 12 layouts, Cargo and Shops with Social on and off, persisted mining sessions, tracked contracts, game actions, Back, and simulated sign-in and parties.');
+  console.log('Packaged dashboard passes Custom tab isolation, all 12 layouts, Cargo and Shops with Social on and off, persisted mining sessions, tracked contracts, game actions, Back, and simulated sign-in and parties.');
 } finally {
   if (ws?.readyState===WebSocket.OPEN) { ws.send(JSON.stringify({id:9999,method:'Browser.close'})); await delay(300); }
   ws?.close();

@@ -3,7 +3,8 @@
 param(
     [string] $SdkRoot = $(if ($env:ANDROID_HOME) { $env:ANDROID_HOME } else { Join-Path $env:LOCALAPPDATA 'Android/Sdk' }),
     [string] $BuildRoot = (Join-Path $PSScriptRoot 'build'),
-    [switch] $Beta
+    [switch] $Beta,
+    [switch] $Unsigned
 )
 
 $ErrorActionPreference = 'Stop'
@@ -22,7 +23,7 @@ if (-not (Test-Path -LiteralPath $systemJar) -or -not (Test-Path -LiteralPath (J
 }
 $out = $ExecutionContext.SessionState.Path.GetUnresolvedProviderPathFromPSPath($BuildRoot)
 $keystore = Join-Path $out 'debug.keystore'
-if ($Beta -and -not (Test-Path -LiteralPath $keystore -PathType Leaf)) {
+if ($Beta -and -not $Unsigned -and -not (Test-Path -LiteralPath $keystore -PathType Leaf)) {
     throw "The beta build requires the existing local signing key at $keystore. Pass the original android/build path with -BuildRoot."
 }
 $cache = Join-Path $out 'standalone-dependencies'
@@ -102,6 +103,13 @@ try {
 } finally { $archive.Dispose() }
 $aligned = Join-Path $run 'aligned.apk'
 & (Join-Path $tools 'zipalign.exe') -f 4 $unsigned $aligned
+if ($Unsigned) {
+    $apk = Join-Path $out "SpoonerSystems-$versionName-Unsigned.apk"
+    [IO.File]::Move($aligned, $apk, $true)
+    Write-Output "Unsigned APK: $apk"
+    Write-Output "SHA-256: $((Get-FileHash -LiteralPath $apk -Algorithm SHA256).Hash.ToLowerInvariant())"
+    return
+}
 if (-not (Test-Path -LiteralPath $keystore)) {
     if ($Beta) { throw 'The existing signing key is no longer available.' }
     & keytool -genkeypair -keystore $keystore -storetype PKCS12 -storepass android -keypass android -alias androiddebugkey -dname 'CN=Spooner Android Local Debug' -keyalg RSA -keysize 2048 -validity 10000
