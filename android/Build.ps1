@@ -52,7 +52,8 @@ if (-not $dependencies) { throw 'gRPC dependencies did not resolve.' }
 
 $source = Join-Path $PSScriptRoot 'src/com/spoonersystems/androidbeta'
 & javac --release 8 -classpath ((@($systemJar) + $dependencies) -join ';') -d $classes `
-    (Join-Path $source 'StandaloneActivity.java') (Join-Path $source 'DirectTelemetryClient.java') (Join-Path $source 'GameConnectionStore.java')
+    (Join-Path $source 'StandaloneActivity.java') (Join-Path $source 'DirectTelemetryClient.java') `
+    (Join-Path $source 'GameConnectionStore.java') (Join-Path $source 'BetaUpdateClient.java')
 $compiled = Join-Path $run 'classes.jar'
 & jar --create --file $compiled -C $classes .
 & (Join-Path $tools 'd8.bat') --min-api 30 --lib $systemJar --output $dex $compiled @dependencies

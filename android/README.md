@@ -15,6 +15,12 @@ Rotate the tablet or resize its split-screen window to fit the cockpit layout to
 
 **Keybinds** opens the game actions catalog on Android. Edit physical input bindings in Star Citizen. **Contracts** shows the game’s currently tracked contract.
 
+## Android updates
+
+Starting with Android build 16, Spooner checks this fork’s public GitHub releases when you open the dashboard, at most once every 24 hours. To check at any time, select **Check for updates** on the setup screen or under **Connection**. The request only reads release metadata and works independently of the game and Social.
+
+When a newer Android beta is available, choose **Download APK** to open the download in your tablet’s browser. Open the downloaded file and confirm **Update** in Android. The update uses the same signing key as the prior beta so your saved settings carry over. Install the first build with this feature from [the fork’s Releases page](https://github.com/Log-nx/SpoonerSystems-Android-Beta/releases).
+
 ## Cargo, shops, and mining
 
 - On **Map → Cargo**, choose **Get Prices** to load the latest community-reported prices and estimate cargo routes. The app refreshes prices as you use the map. Reports can lag behind the game’s current inventory.

@@ -4,11 +4,14 @@ import android.app.Activity;
 import android.app.AlertDialog;
 import android.content.ActivityNotFoundException;
 import android.content.Intent;
+import android.content.SharedPreferences;
+import android.content.pm.PackageManager;
 import android.graphics.Color;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
 import android.text.InputType;
+import android.text.format.Formatter;
 import android.view.View;
 import android.view.WindowInsets;
 import android.view.inputmethod.InputMethodManager;
@@ -44,6 +47,9 @@ import java.util.Base64;
 import java.util.Collections;
 import java.util.HashMap;
 import java.util.Map;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+import java.util.concurrent.TimeUnit;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
@@ -60,9 +66,17 @@ public final class StandaloneActivity extends Activity {
     private static final int BACKGROUND = Color.rgb(12, 20, 28);
     private static final Pattern ASSET = Pattern.compile("[A-Za-z0-9_-]+(?:\\.[A-Za-z0-9_-]+)*(?:/[A-Za-z0-9_-]+(?:\\.[A-Za-z0-9_-]+)*)*");
     private static final Pattern INLINE_SCRIPT = Pattern.compile("<script(?: type=\"importmap\")?>([\\s\\S]*?)</script>");
+    private static final long UPDATE_INTERVAL_MILLIS = TimeUnit.DAYS.toMillis(1);
     private WebView dashboard;
     private GameConnectionStore connectionStore;
     private AlertDialog connectionDialog;
+    private final ExecutorService updateExecutor = Executors.newSingleThreadExecutor();
+    private SharedPreferences updatePreferences;
+    private AlertDialog updateDialog;
+    private BetaUpdateClient.Release availableUpdate;
+    private boolean resumed;
+    private boolean checkingForUpdate;
+    private boolean manualUpdateCheck;
     private WebMessagePort channel;
     private DirectTelemetryClient telemetry;
     private int generation;
@@ -73,6 +87,7 @@ public final class StandaloneActivity extends Activity {
     @Override public void onCreate(Bundle state) {
         super.onCreate(state);
         connectionStore = new GameConnectionStore(getSharedPreferences(PREFS, MODE_PRIVATE));
+        updatePreferences = getSharedPreferences("android-updates", MODE_PRIVATE);
         if (Build.VERSION.SDK_INT >= 33) {
             getOnBackInvokedDispatcher().registerOnBackInvokedCallback(OnBackInvokedDispatcher.PRIORITY_DEFAULT, this::goBack);
         }
@@ -87,6 +102,77 @@ public final class StandaloneActivity extends Activity {
         } catch (GeneralSecurityException | IOException | IllegalArgumentException invalid) {
             showSetup("Enter your game passphrase again to restore the saved connection.");
         }
+    }
+
+    @Override protected void onResume() {
+        super.onResume();
+        resumed = true;
+        if (availableUpdate != null) promptForUpdate(false);
+        else if (dashboard != null) checkForUpdate(false);
+    }
+
+    @Override protected void onPause() {
+        resumed = false;
+        super.onPause();
+    }
+
+    private void checkForUpdate(boolean manual) {
+        if (updateDialog != null || !resumed) return;
+        long now = System.currentTimeMillis();
+        long lastCheck = updatePreferences.getLong("last-check", 0);
+        if (!manual && now >= lastCheck && now - lastCheck < UPDATE_INTERVAL_MILLIS) return;
+        if (manual && !manualUpdateCheck) {
+            manualUpdateCheck = true;
+            Toast.makeText(this, "Checking for Android updates…", Toast.LENGTH_SHORT).show();
+        }
+        if (checkingForUpdate) return;
+        checkingForUpdate = true;
+        updatePreferences.edit().putLong("last-check", now).apply();
+        updateExecutor.execute(() -> {
+            try {
+                long installed = getPackageManager().getPackageInfo(getPackageName(), 0).getLongVersionCode();
+                BetaUpdateClient.Release release = BetaUpdateClient.check(installed);
+                runOnUiThread(() -> finishUpdateCheck(release, false));
+            } catch (IOException | JSONException | PackageManager.NameNotFoundException failure) {
+                runOnUiThread(() -> finishUpdateCheck(null, true));
+            }
+        });
+    }
+
+    private void finishUpdateCheck(BetaUpdateClient.Release release, boolean failed) {
+        checkingForUpdate = false;
+        boolean manual = manualUpdateCheck;
+        manualUpdateCheck = false;
+        if (isFinishing() || isDestroyed()) return;
+        if (!failed) availableUpdate = release;
+        if (release != null) promptForUpdate(manual);
+        else if (manual && resumed) {
+            String message = failed ? "Couldn’t check GitHub for updates. Try again later."
+                    : "You’re on the latest Android beta.";
+            Toast.makeText(this, message, Toast.LENGTH_LONG).show();
+        }
+    }
+
+    private void promptForUpdate(boolean manual) {
+        if (!resumed || isFinishing() || updateDialog != null || availableUpdate == null) return;
+        if (!manual && connectionDialog != null) return;
+        BetaUpdateClient.Release release = availableUpdate;
+        availableUpdate = null;
+        String size = Formatter.formatShortFileSize(this, release.size);
+        updateDialog = new AlertDialog.Builder(this)
+                .setTitle("Android update available")
+                .setMessage("Spooner Systems " + release.version + " (Android build " + release.versionCode + ") is available.\n\n"
+                        + "Download the APK from GitHub in your browser (" + size + "). Open it and tap Update to keep your settings.")
+                .setNegativeButton("Later", null)
+                .setPositiveButton("Download APK", (dialog, button) -> {
+                    try {
+                        startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(release.downloadUrl)).addCategory(Intent.CATEGORY_BROWSABLE));
+                    } catch (ActivityNotFoundException unavailable) {
+                        Toast.makeText(this, "Install a browser to download the update.", Toast.LENGTH_LONG).show();
+                    }
+                }).create();
+        updateDialog.setOnDismissListener(dialog -> updateDialog = null);
+        updateDialog.show();
     }
 
     private void showSetup(String error) {
@@ -153,9 +239,16 @@ public final class StandaloneActivity extends Activity {
             openDashboard(address, gamePort, credential);
         });
         panel.addView(connect);
+        Button updates = new Button(this);
+        updates.setText("Check for updates");
+        updates.setOnClickListener(button -> checkForUpdate(true));
+        panel.addView(updates);
         if (editing) {
             connectionDialog = new AlertDialog.Builder(this).setView(scroller).setNegativeButton("Cancel", null).create();
-            connectionDialog.setOnDismissListener(dialog -> connectionDialog = null);
+            connectionDialog.setOnDismissListener(dialog -> {
+                connectionDialog = null;
+                promptForUpdate(false);
+            });
             connectionDialog.show();
         } else installContent(scroller);
     }
@@ -259,6 +352,7 @@ public final class StandaloneActivity extends Activity {
         });
         dashboard.loadUrl(HOME);
         telemetry.start();
+        checkForUpdate(false);
     }
 
     private void connectBridge(WebView view, int session) {
@@ -444,6 +538,8 @@ public final class StandaloneActivity extends Activity {
     }
 
     @Override protected void onDestroy() {
+        updateExecutor.shutdownNow();
+        if (updateDialog != null) updateDialog.dismiss();
         if (connectionDialog != null) connectionDialog.dismiss();
         closeDashboard();
         super.onDestroy();

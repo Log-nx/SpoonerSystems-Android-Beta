@@ -56,4 +56,6 @@ git fetch origin refs/heads/main:refs/heads/main
 
 On the [fork’s Releases page](https://github.com/Log-nx/SpoonerSystems-Android-Beta/releases), create a **draft** with the tag `v<dashboard version>-android.<version code>`. Use the tested commit shown above as the tag target, attach only the signed APK, mark it as a **pre-release**, and write the release notes without generated contributor credits. Compare the uploaded asset’s SHA-256 digest with the build output.
 
+The Android updater reads public releases from the fork and compares the Android version code in the tag with the installed build. Keep the signed asset’s generated name `SpoonerSystems-<dashboard version>-android.<version code>-Beta.apk` so the updater can find it. Android verifies the APK signature when the user installs the update.
+
 The scripts never publish a release. Review the draft and publish it on GitHub only when you approve that specific beta.
