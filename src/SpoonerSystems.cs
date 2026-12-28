@@ -4990,6 +4990,35 @@ class DashForm : Form
         });
     }
 
+    static Dictionary<string, object> bindsCache; static DateTime bindsAt;
+    // your keybinds as the service on this PC reads them (the game's defaults and your own actionmaps.xml), per build. Held for 3 s.
+    static Dictionary<string, object> BindsFromService()
+    {
+        if (bindsCache != null && (DateTime.UtcNow - bindsAt).TotalSeconds < 3) return bindsCache;
+        try
+        {
+            var rq = (HttpWebRequest)WebRequest.Create(Svc + "api/binds");
+            rq.Timeout = 2000; rq.ReadWriteTimeout = 2000; rq.Proxy = null; rq.AllowAutoRedirect = false;
+            using (var r = (HttpWebResponse)rq.GetResponse())
+            using (var sr = new StreamReader(r.GetResponseStream()))
+            {
+                var js = new JavaScriptSerializer(); js.MaxJsonLength = 16 * 1024 * 1024;
+                bindsCache = js.Deserialize<Dictionary<string, object>>(sr.ReadToEnd()); bindsAt = DateTime.UtcNow;
+            }
+        }
+        catch { bindsCache = null; }
+        return bindsCache;
+    }
+    // the keyboard key for an action in a build, as the page worked it out before: none when two of the dash's actions share the key
+    static string KeyFor(Dictionary<string, object> all, string build, string action)
+    {
+        object b, a, k, c;
+        if (all == null || build == null || !all.TryGetValue(build, out b)) return null;
+        var bd = b as Dictionary<string, object>; if (bd == null || !bd.TryGetValue(action, out a)) return null;
+        var ad = a as Dictionary<string, object>; if (ad == null || !ad.TryGetValue("keys", out k) || k == null) return null;
+        if (ad.TryGetValue("clash", out c)) { var l = c as System.Collections.ICollection; if (l != null && l.Count > 0) return null; }
+        string s = k.ToString(); return s.Length > 0 ? s : null;
+    }
     void OnPress(string msg)
     {
         string action = "", why = null, game = null, keys = null;
@@ -5017,12 +5046,18 @@ class DashForm : Form
                 if (game == null) why = "Star Citizen is not the window in front" + (OursInFront() ? " - the dash is: click into the game once" : " (" + Keys.whyNot + ")");
                 else
                 {
-                    var binds = d["binds"] as Dictionary<string, object>;
-                    object k;
-                    // the build is a guess (Windows would not say which program it is): with keys for one build only, that's the one
-                    if (binds != null && Keys.guessed && !binds.ContainsKey(game) && binds.Count == 1) foreach (var b in binds.Keys) game = b;
-                    if (binds == null || !binds.TryGetValue(game, out k) || k == null) why = "no keyboard key for it in " + game;
-                    else keys = k.ToString();
+                    // THE KEYS COME FROM THE SERVICE ON THIS PC, NEVER FROM THE PAGE (28 Dec, a member's code review). The page says which
+                    // action; the app looks up what key that is in your keybinds. Before, the page sent the keys too, so a page that had
+                    // been tampered with could have had any keys pressed. What the page sends as "binds" is no longer read.
+                    var all = BindsFromService();
+                    if (all == null) why = "the service did not answer with your keybinds";
+                    else
+                    {
+                        // the build is a guess (Windows would not say which program it is): with keys for one build only, that's the one
+                        if (Keys.guessed && !all.ContainsKey(game) && all.Count == 1) foreach (var b in all.Keys) game = b;
+                        keys = KeyFor(all, game, action);
+                        if (keys == null) why = "no keyboard key for it in " + game;
+                    }
                 }
             }
         }
@@ -6331,7 +6366,7 @@ class DashForm : Form
             Uri u; if (!Uri.TryCreate(o.ToString(), UriKind.Absolute, out u)) return null;
             string h = u.Host.ToLowerInvariant();
             // discord.com too (6 Dec): 0.1.47 dropped Discord sign-in links, so the party server sends them by way of itself
-            if (u.Scheme == "https" && (h == "id.twitch.tv" || h == "discord.com" || h == "party.citizenspooner.com")) return u.AbsoluteUri;
+            if (u.Scheme == "https" && (h == "id.twitch.tv" || h == "discord.com" || h == "party.citizenspooner.com" || h == "uexcorp.space")) return u.AbsoluteUri;
             // Settings > GENERAL's SUPPORT AND UPDATES: exactly these two, nothing else on those sites
             if (u.AbsoluteUri == "https://discord.gg/SpoonerCrew" || u.AbsoluteUri == "https://www.twitch.tv/citizenspooner" || u.AbsoluteUri == "https://streamelements.com/citizenspooner/tip") return u.AbsoluteUri;
             if (u.Scheme == "http" && (h == "127.0.0.1" || h == "localhost")) return u.AbsoluteUri;   // a test party server

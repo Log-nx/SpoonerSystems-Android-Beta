@@ -425,6 +425,193 @@ GOOD IS HARD TO SEE ON YOUR PANELS|ЦВЕТ НОРМЫ ПЛОХО ВИДЕН Н�
 WARNINGS LOOK LIKE YOUR COLOUR|ПРЕДУПРЕЖДЕНИЯ ПОХОЖИ НА ТВОЙ ЦВЕТ
 DANGER LOOKS LIKE YOUR COLOUR|ОПАСНОСТЬ ПОХОЖА НА ТВОЙ ЦВЕТ
 WARNINGS AND DANGER LOOK ALIKE|ПРЕДУПРЕЖДЕНИЯ И ОПАСНОСТЬ ПОХОЖИ
+A TAB ON THE LEFT OF FLIGHT|ВКЛАДКА СЛЕВА НА FLIGHT
+TAP IT AND THE LANDING CAMERA SLIDES OUT|НАЖМИТЕ, И ПОСАДОЧНАЯ КАМЕРА ВЫДВИНЕТСЯ
+COMES OUT WITH THE LANDING GEAR|ВЫДВИГАЕТСЯ ВМЕСТЕ С ШАССИ
+OFF: ONLY WHEN YOU TAP ITS TAB|ВЫКЛ: ТОЛЬКО ПО НАЖАТИЮ НА ВКЛАДКУ
+SLIDES OUT ON THE FLIGHT PAGE, NEVER OVER THE GAME|ВЫДВИГАЕТСЯ ПОВЕРХ СТРАНИЦЫ FLIGHT, НИКОГДА ПОВЕРХ ИГРЫ
+CALIBRATING: SIT STILL|КАЛИБРОВКА: НЕ ДВИГАЙТЕСЬ
+NOT CALIBRATED YET: LAND ONCE|ЕЩЁ НЕ ОТКАЛИБРОВАНО: СЯДЬТЕ ОДИН РАЗ
+TRADING|ТОРГОВЛЯ
+MARKET|РЫНОК
+LISTING|ОБЪЯВЛЕНИЕ
+PICKUP DIARY|ЖУРНАЛ ПОЛУЧЕНИЯ
+PLAYER LISTINGS FROM UEX|ОБЪЯВЛЕНИЯ ИГРОКОВ С UEX
+FOR SALE|ПРОДАЖА
+WANTED|КУПЛЮ
+FOR RENT|АРЕНДА
+SWAP|ОБМЕН
+GET LISTINGS|ЗАГРУЗИТЬ ОБЪЯВЛЕНИЯ
+LISTINGS COME FROM UEXCORP.SPACE WHEN YOU PRESS THIS. PHOTOS ARE SHOWN, NEVER KEPT|ОБЪЯВЛЕНИЯ ЗАГРУЖАЮТСЯ С UEXCORP.SPACE, КОГДА ВЫ НАЖИМАЕТЕ ЭТУ КНОПКУ. ФОТО ПОКАЗЫВАЮТСЯ, НО НЕ СОХРАНЯЮТСЯ
+KIND|ТИП
+SYSTEM|СИСТЕМА
+ANY SYSTEM|ЛЮБАЯ СИСТЕМА
+CATEGORY|КАТЕГОРИЯ
+ALL CATEGORIES|ВСЕ КАТЕГОРИИ
+CHEAPEST FIRST|СНАЧАЛА ДЕШЁВЫЕ
+NEWEST FIRST|СНАЧАЛА НОВЫЕ
+HIDE SOLD OUT|СКРЫТЬ РАСПРОДАННОЕ
+NO LISTINGS MATCH|НЕТ ПОДХОДЯЩИХ ОБЪЯВЛЕНИЙ
+PICK A LISTING|ВЫБЕРИТЕ ОБЪЯВЛЕНИЕ
+SELLER|ПРОДАВЕЦ
+BUYER|ПОКУПАТЕЛЬ
+PICKUP|МЕСТО ПОЛУЧЕНИЯ
+IN STOCK|В НАЛИЧИИ
+LISTED|РАЗМЕЩЕНО
+ENDS|ИСТЕКАЕТ
+SOLD OUT|РАСПРОДАНО
+PLOT COURSE|ПРОЛОЖИТЬ КУРС
+ADD TO PICKUP DIARY|ДОБАВИТЬ В ЖУРНАЛ ПОЛУЧЕНИЯ
+IN THE DIARY|В ЖУРНАЛЕ
+OPEN ON UEX|ОТКРЫТЬ НА UEX
+TO MESSAGE THEM, OPEN THE LISTING ON UEX: MESSAGES GO THROUGH UEX, NOT THROUGH US|ЧТОБЫ НАПИСАТЬ, ОТКРОЙТЕ ОБЪЯВЛЕНИЕ НА UEX: СООБЩЕНИЯ ИДУТ ЧЕРЕЗ UEX, НЕ ЧЕРЕЗ НАС
+NOTHING TO COLLECT YET|ПОКА НЕЧЕГО ЗАБИРАТЬ
+ADD A LISTING AND IT WAITS HERE|ДОБАВЬТЕ ОБЪЯВЛЕНИЕ, И ОНО БУДЕТ ЖДАТЬ ЗДЕСЬ
+TO COLLECT|ЗАБРАТЬ
+COLLECTED|ПОЛУЧЕНО
+ONE RUN FOR ALL|ОДИН РЕЙС ЗА ВСЕМ
+THE DIARY IS KEPT ON THIS PC ONLY|ЖУРНАЛ ХРАНИТСЯ ТОЛЬКО НА ЭТОМ ПК
+PLACE NOT ON THE MAP|МЕСТА НЕТ НА КАРТЕ
+NO PLACE GIVEN|МЕСТО НЕ УКАЗАНО
+COULDN'T REACH UEXCORP.SPACE|НЕ УДАЛОСЬ СВЯЗАТЬСЯ С UEXCORP.SPACE
+LISTINGS ARE ON YOUR PC ONLY|ОБЪЯВЛЕНИЯ ХРАНЯТСЯ ТОЛЬКО НА ВАШЕМ ПК
+NO PHOTO|НЕТ ФОТО
+PICKUPS|МЕСТА ПОЛУЧЕНИЯ
+HOLD A TAB ON THE BAR TO MOVE IT|УДЕРЖИВАЙТЕ ВКЛАДКУ НА ПАНЕЛИ, ЧТОБЫ ПЕРЕМЕСТИТЬ ЕЁ
+MESSAGE SELLER|НАПИСАТЬ ПРОДАВЦУ
+MESSAGE BUYER|НАПИСАТЬ ПОКУПАТЕЛЮ
+MESSAGED|НАПИСАНО
+MESSAGES ARE SENT ON UEX'S WEBSITE WITH YOUR OWN UEX ACCOUNT: THIS OPENS THE LISTING THERE|СООБЩЕНИЯ ОТПРАВЛЯЮТСЯ НА САЙТЕ UEX С ВАШЕЙ УЧЁТНОЙ ЗАПИСИ UEX: ЭТО ОТКРОЕТ ТАМ ОБЪЯВЛЕНИЕ
+PICKUP IN 15 MINUTES|ПОЛУЧЕНИЕ ЧЕРЕЗ 15 МИНУТ
+TIME TO PICK UP YOUR ITEM|ПОРА ЗАБРАТЬ ВАШ ПРЕДМЕТ
+CHOOSE A SHIP|ВЫБРАТЬ КОРАБЛЬ
+PICKUP REMINDERS|НАПОМИНАНИЯ О ПОЛУЧЕНИИ
+A NOTICE 15 MINUTES BEFORE A PICKUP IN YOUR TRADING DIARY, AND AT ITS TIME|УВЕДОМЛЕНИЕ ЗА 15 МИНУТ ДО ПОЛУЧЕНИЯ ИЗ ВАШЕГО ДНЕВНИКА И В НАЗНАЧЕННОЕ ВРЕМЯ
+OFF: NO NOTICE AT ALL|ВЫКЛ: НИКАКИХ УВЕДОМЛЕНИЙ
+ALERT ME|НАПОМНИТЬ
+HOLOGRAM|ГОЛОГРАММА
+NOTHING IN THE RUN YET|В РЕЙСЕ ПОКА НИЧЕГО НЕТ
+PICK A TRADE RUN, OR ACCEPT A HAULING CONTRACT IN THE GAME|ВЫБЕРИ ТОРГОВЫЙ РЕЙС ИЛИ ПРИМИ В ИГРЕ КОНТРАКТ НА ПЕРЕВОЗКУ
+TRADE RUN|ТОРГОВЫЙ РЕЙС
+FASTEST|САМЫЙ БЫСТРЫЙ
+AVOID PIRATES|ИЗБЕГАТЬ ПИРАТОВ
+DANGER REPORT ON THIS WAY|СООБЩЕНИЕ ОБ ОПАСНОСТИ НА ЭТОМ ПУТИ
+DANGER REPORTS ON THIS WAY|СООБЩЕНИЯ ОБ ОПАСНОСТИ НА ЭТОМ ПУТИ
+GOES THROUGH PYRO: NO LAW THERE|ИДЁТ ЧЕРЕЗ ПАЙРО: ТАМ НЕТ ЗАКОНА
+DROP OUT EARLY AND JUMP AGAIN, OFF THE BUSY LINE: LOWER RISK, NEVER SAFE|ВЫЙДИ ИЗ КВАНТА РАНЬШЕ И ПРЫГНИ СНОВА, В СТОРОНЕ ОТ ОЖИВЛЁННОЙ ЛИНИИ: РИСК НИЖЕ, НО НЕ БЕЗОПАСНО
+NO QUIETER WAY FOR THIS RUN|ДЛЯ ЭТОГО РЕЙСА НЕТ БОЛЕЕ СПОКОЙНОГО ПУТИ
+SHOW THE ROUTE ON THE MAP|ПОКАЗАТЬ МАРШРУТ НА КАРТЕ
+RUN DONE|РЕЙС ВЫПОЛНЕН
+CLEAR THE RUN|ОЧИСТИТЬ РЕЙС
+DO THIS RUN|ЛЕТЕТЬ ЭТИМ РЕЙСОМ
+IN THE RUN: SEE THE RUN FOR EVERY STOP|В РЕЙСЕ: ВСЕ ОСТАНОВКИ СМОТРИ В РЕЙСЕ
+SORT BY|СОРТИРОВКА
+LENGTH|ДЛИНА
+FILTER|ФИЛЬТР
+THE MAP COULD NOT SHOW THE RUN|КАРТА НЕ СМОГЛА ПОКАЗАТЬ РЕЙС
+UNLOAD AND LOAD|РАЗГРУЗИТЬ И ЗАГРУЗИТЬ
+GAME TELEMETRY DEBUG INFO IS OFF. TURN IT ON IN THE GAME: OPTIONS › COMMS, FOIP, VR & HEAD TRACKING|GAME TELEMETRY DEBUG INFO ВЫКЛЮЧЕНО. ВКЛЮЧИ В ИГРЕ: OPTIONS › COMMS, FOIP, VR & HEAD TRACKING
+NO SERVER NUMBERS FROM THE GAME. TURN ON GAME TELEMETRY DEBUG INFO: OPTIONS › COMMS, FOIP, VR & HEAD TRACKING|ИГРА НЕ ПРИСЫЛАЕТ ДАННЫЕ СЕРВЕРА. ВКЛЮЧИ GAME TELEMETRY DEBUG INFO: OPTIONS › COMMS, FOIP, VR & HEAD TRACKING
+SIGN IN WITH TWITCH OR DISCORD TO SEND A BEACON|ВОЙДИ ЧЕРЕЗ TWITCH ИЛИ DISCORD, ЧТОБЫ ОТПРАВИТЬ МАЯК
+SIGN IN WITH TWITCH OR DISCORD TO JOIN A GROUP|ВОЙДИ ЧЕРЕЗ TWITCH ИЛИ DISCORD, ЧТОБЫ ВСТУПИТЬ В ГРУППУ
+SIGN IN TO ADD THEM, OR ASK FOR THEIR FRIEND CODE|ВОЙДИ, ЧТОБЫ ДОБАВИТЬ, ИЛИ ПОПРОСИ КОД ДРУГА
+YOU CAN'T DO THAT: YOUR ACCOUNT WAS BANNED|НЕЛЬЗЯ: ТВОЙ АККАУНТ ЗАБЛОКИРОВАН
+COMMODITIES|ТОВАРЫ
+TRADE RUNS|ТОРГОВЫЕ РЕЙСЫ
+COULDN'T GET PRICES|НЕ УДАЛОСЬ ПОЛУЧИТЬ ЦЕНЫ
+COULDN'T GET NEW PRICES: THESE ARE THE LAST ONES|НОВЫХ ЦЕН НЕТ: ЭТО ПОСЛЕДНИЕ
+PRICES ARE ON YOUR PC ONLY|ЦЕНЫ ДОСТУПНЫ ТОЛЬКО НА ВАШЕМ ПК
+WHAT EVERY SHOP PAYS, TODAY|СКОЛЬКО СЕГОДНЯ ПЛАТИТ КАЖДЫЙ МАГАЗИН
+PRICES REPORTED BY PLAYERS|ЦЕНЫ, СООБЩЁННЫЕ ИГРОКАМИ
+REFRESH|ОБНОВИТЬ
+BOTH WAYS|ПОКУПКА И ПРОДАЖА
+SELL ONLY|ТОЛЬКО ПРОДАЖА
+BY NAME|ПО НАЗВАНИЮ
+BY MARGIN|ПО МАРЖЕ
+NO PRICES REPORTED|ЦЕНЫ НЕ СООБЩАЛИСЬ
+ALL COMMODITIES|ВСЕ ТОВАРЫ
+BUY AT|КУПИТЬ В
+SELL AT|ПРОДАТЬ В
+WANTS|СПРОС
+NOT ON THE MAP YET|ПОКА НЕТ НА КАРТЕ
+PLAYER OWNED|ПРИНАДЛЕЖИТ ИГРОКУ
+OLD PRICE|СТАРАЯ ЦЕНА
+BEST RUN|ЛУЧШИЙ РЕЙС
+PROFIT|ПРИБЫЛЬ
+NOTHING FOUND|НИЧЕГО НЕ НАЙДЕНО
+QUICK PROFIT|БЫСТРАЯ ПРИБЫЛЬ
+ONE RUN|ОДИН РЕЙС
+THREE IN A ROW|ТРИ ПОДРЯД
+FROM WHERE I AM|ОТТУДА, ГДЕ Я
+THIS SYSTEM ONLY|ТОЛЬКО ЭТА СИСТЕМА
+TO SPEND|БЮДЖЕТ
+SET YOUR CARGO SPACE FIRST|СНАЧАЛА ЗАДАЙТЕ ГРУЗОВОЙ ОБЪЁМ
+NOTHING PAYS WITH THESE CHOICES|ПРИ ЭТОМ ВЫБОРЕ НИЧТО НЕ ОКУПАЕТСЯ
+WHERE YOU ARE ISN'T KNOWN YET: RUNS FROM ANYWHERE ARE SHOWN|ВАШЕ МЕСТОПОЛОЖЕНИЕ ПОКА НЕИЗВЕСТНО: ПОКАЗАНЫ РЕЙСЫ ОТОВСЮДУ
+COSTS|ЗАТРАТЫ
+AN HOUR|В ЧАС
+ALL PRICES|ВСЕ ЦЕНЫ
+IN ALL|ИТОГО
+THE RUN|РЕЙС
+HAULING CONTRACTS|КОНТРАКТЫ НА ПЕРЕВОЗКУ
+STOPS|ОСТАНОВКИ
+WORKING OUT THE RUN|РАСЧЁТ РЕЙСА
+THE MAP DATA DID NOT LOAD|ДАННЫЕ КАРТЫ НЕ ЗАГРУЗИЛИСЬ
+CLOSE AND REOPEN THE APP|ЗАКРОЙТЕ И СНОВА ОТКРОЙТЕ ПРИЛОЖЕНИЕ
+NO HAULING CONTRACTS|НЕТ КОНТРАКТОВ НА ПЕРЕВОЗКУ
+ACCEPT ONE IN THE GAME AND IT SHOWS HERE|ПРИМИТЕ КОНТРАКТ В ИГРЕ, И ОН ПОЯВИТСЯ ЗДЕСЬ
+DROP-OFF NOT ON THE MAP YET|МЕСТА ВЫГРУЗКИ ПОКА НЕТ НА КАРТЕ
+PICKUP NOT ON THE MAP YET|МЕСТА ПОГРУЗКИ ПОКА НЕТ НА КАРТЕ
+NO WAY THERE FROM HERE|ОТСЮДА ТУДА НЕТ ПУТИ
+ALL DELIVERED|ВСЁ ДОСТАВЛЕНО
+START OVER|НАЧАТЬ ЗАНОВО
+ONE RUN FOR ALL OF THEM, SAVING|ОДИН РЕЙС НА ВСЁ, ЭКОНОМИЯ
+NOTHING TO ROUTE YET|ПОКА НЕЧЕГО ПЛАНИРОВАТЬ
+SEE HAULING CONTRACTS FOR WHY|ПРИЧИНА — В КОНТРАКТАХ НА ПЕРЕВОЗКУ
+UNLOAD|ВЫГРУЗИТЬ
+YOU ARE HERE|ВЫ ЗДЕСЬ
+SHOW ON MAP|ПОКАЗАТЬ НА КАРТЕ
+A LOT OF CARGO: THIS IS A GOOD ORDER, MAYBE NOT THE VERY BEST|МНОГО ГРУЗА: ЭТО ХОРОШИЙ ПОРЯДОК, НО, ВОЗМОЖНО, НЕ ЛУЧШИЙ
+WHERE YOU ARE ISN'T KNOWN YET: THE RUN STARTS AT ITS FIRST STOP|ВАШЕ МЕСТОПОЛОЖЕНИЕ ПОКА НЕИЗВЕСТНО: РЕЙС НАЧИНАЕТСЯ С ПЕРВОЙ ОСТАНОВКИ
+TAP A CARGO WHEN IT'S LOADED, AND AGAIN WHEN IT'S DELIVERED|НАЖМИТЕ НА ГРУЗ, КОГДА ОН ПОГРУЖЕН, И ЕЩЁ РАЗ, КОГДА ДОСТАВЛЕН
+LEFT OUT|ИСКЛЮЧЁН
+IN THE RUN|В РЕЙСЕ
+DELIVERED|ДОСТАВЛЕНО
+WAITING|ОЖИДАЕТ
+TOO BIG FOR ONE TRIP|СЛИШКОМ МНОГО ДЛЯ ОДНОЙ ХОДКИ
+TRIPS|ХОДКИ
+NOT SET: THE RUN WON'T CHECK IT FITS|НЕ ЗАДАНО: РЕЙС НЕ ПРОВЕРЯЕТ, ПОМЕСТИТСЯ ЛИ ГРУЗ
+SET BY YOU|ЗАДАНО ВАМИ
+USE MY SHIP'S|ВЗЯТЬ ИЗ МОЕГО КОРАБЛЯ
+FROM YOUR SHIP|ИЗ ВАШЕГО КОРАБЛЯ
+LOOKING IT UP|ИДЁТ ПОИСК
+LOOK UP MY SHIP'S|НАЙТИ ДЛЯ МОЕГО КОРАБЛЯ
+FROM UEXCORP.SPACE, ONLY WHEN YOU PRESS THIS|С UEXCORP.SPACE, ТОЛЬКО КОГДА ВЫ НАЖИМАЕТЕ ЗДЕСЬ
+FULLEST|МАКСИМУМ В ТРЮМЕ
+THE MAP COULD NOT OPEN|НЕ УДАЛОСЬ ОТКРЫТЬ КАРТУ
+THAT SHIP ISN'T ON THE LIST: TYPE WHAT IT HOLDS|ЭТОГО КОРАБЛЯ НЕТ В СПИСКЕ: ВВЕДИТЕ ЕГО ВМЕСТИМОСТЬ
+COULDN'T GET SHIP SIZES|НЕ УДАЛОСЬ ПОЛУЧИТЬ РАЗМЕРЫ КОРАБЛЕЙ
+LANDING CAMERA|ПОСАДОЧНАЯ КАМЕРА
+STANDBY|ОЖИДАНИЕ
+COMES ON WITH THE LANDING GEAR|ВКЛЮЧАЕТСЯ С ВЫПУСКОМ ШАССИ
+NO GROUND BELOW YET|ПОД ВАМИ ПОКА НЕТ ЗЕМЛИ
+GOOD DESCENT|ХОРОШЕЕ СНИЖЕНИЕ
+EASE OFF|СНИЖАЙТЕСЬ МЕДЛЕННЕЕ
+SLOW DOWN|ТОРМОЗИТЕ
+HOLDING HEIGHT|ВЫСОТА УДЕРЖИВАЕТСЯ
+HEIGHT|ВЫСОТА
+DESCENT|СНИЖЕНИЕ
+TOUCHDOWN IN|КАСАНИЕ ЧЕРЕЗ
+GROUND SPEED|СКОРОСТЬ НАД ЗЕМЛЁЙ
+TOO FAST OVER THE GROUND|СЛИШКОМ БЫСТРО НАД ЗЕМЛЁЙ
+SWITCHES ON|ВКЛЮЧАЕТСЯ
+ALWAYS|ВСЕГДА
+AHEAD|ВПЕРЁД
+STRAIGHT DOWN|ПРЯМО ВНИЗ
+VIEW|ВИД
+ALLOW CONTROLS FOR THIS DEVICE FIRST: SETTINGS ON YOUR PC|СНАЧАЛА РАЗРЕШИТЕ УПРАВЛЕНИЕ ДЛЯ ЭТОГО УСТРОЙСТВА: НАСТРОЙКИ НА ВАШЕМ ПК
+THAT ONE CAN ONLY BE DONE ON YOUR PC|ЭТО МОЖНО СДЕЛАТЬ ТОЛЬКО НА ВАШЕМ ПК
+TOO QUICK. ONE AT A TIME|СЛИШКОМ БЫСТРО. ПО ОДНОМУ
 PEOPLE ANSWERED|ОТКЛИКНУЛИСЬ
 REINFORCED|ПОДКРЕПЛЕНИЕ ПРИБЫЛО
 REFUELLED|ЗАПРАВЛЕНО
