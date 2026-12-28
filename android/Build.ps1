@@ -80,7 +80,7 @@ foreach ($dependency in $dependencies) {
 }
 
 $resources = Join-Path $run 'resources.zip'
-$unsigned = Join-Path $run 'unsigned.apk'
+$unsignedPath = Join-Path $run 'unsigned.apk'
 if ($Beta) {
     Push-Location $root
     try {
@@ -89,10 +89,10 @@ if ($Beta) {
     } finally { Pop-Location }
 }
 & (Join-Path $tools 'aapt2.exe') compile --dir (Join-Path $PSScriptRoot 'res') -o $resources
-& (Join-Path $tools 'aapt2.exe') link -I $systemJar --manifest (Join-Path $PSScriptRoot 'AndroidManifest.xml') --min-sdk-version 30 --target-sdk-version 36 --version-code $versionCode --version-name $versionName -o $unsigned $resources
+& (Join-Path $tools 'aapt2.exe') link -I $systemJar --manifest (Join-Path $PSScriptRoot 'AndroidManifest.xml') --min-sdk-version 30 --target-sdk-version 36 --version-code $versionCode --version-name $versionName -o $unsignedPath $resources
 # Keep ZIP asset paths slash-separated on Windows so Android can open them by path.
-& jar --update --file $unsigned -C $run assets -C $dex .
-$archive = [IO.Compression.ZipFile]::OpenRead($unsigned)
+& jar --update --file $unsignedPath -C $run assets -C $dex .
+$archive = [IO.Compression.ZipFile]::OpenRead($unsignedPath)
 try {
     foreach ($asset in @('assets/www/index.html', 'assets/www/js/main.js', 'assets/www/js/direct-bridge.js',
             'assets/www/js/game-actions-panel.js', 'assets/www/js/pages/social.js', 'assets/www/js/tablet-social.js',
@@ -102,7 +102,7 @@ try {
     }
 } finally { $archive.Dispose() }
 $aligned = Join-Path $run 'aligned.apk'
-& (Join-Path $tools 'zipalign.exe') -f 4 $unsigned $aligned
+& (Join-Path $tools 'zipalign.exe') -f 4 $unsignedPath $aligned
 if ($Unsigned) {
     $apk = Join-Path $out "SpoonerSystems-$versionName-Unsigned.apk"
     [IO.File]::Move($aligned, $apk, $true)
