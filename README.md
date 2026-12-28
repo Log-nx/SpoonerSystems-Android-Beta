@@ -1,24 +1,45 @@
 # Spooner Systems Android Beta
 
-A standalone tablet dashboard for Star Citizen, maintained in this fork.
+[![Android 11 and newer](https://img.shields.io/badge/Android-11%2B-26734d?style=flat-square&logo=android&logoColor=white&labelColor=202733)](android/README.md#install-and-connect)
+[![Published Android beta 0.1.79](https://img.shields.io/badge/Android%20beta-0.1.79-326c9e?style=flat-square&labelColor=202733)](https://github.com/Log-nx/SpoonerSystems-Android-Beta/releases/tag/v0.1.79-android.9)
+[![Security review notes](https://img.shields.io/badge/Security-review%20notes-694ca8?style=flat-square&labelColor=202733)](android/SECURITY-0.2.6.md)
+[![Original project by CitizenSpooner](https://img.shields.io/badge/Upstream-CitizenSpooner-53677f?style=flat-square&logo=github&logoColor=white&labelColor=202733)](https://github.com/citizenspooner/SpoonerSystems-Beta)
 
-**[Download the signed 0.1.79 Android beta APK](https://github.com/Log-nx/SpoonerSystems-Android-Beta/releases/download/v0.1.79-android.9/SpoonerSystems-Android-0.1.79-Beta.apk)** · [0.1.79 pre-release notes](https://github.com/Log-nx/SpoonerSystems-Android-Beta/releases/tag/v0.1.79-android.9)
+A standalone Android tablet dashboard for Star Citizen, based on [CitizenSpooner’s original Spooner Systems](https://github.com/citizenspooner/SpoonerSystems-Beta). This independently maintained fork focuses on Android builds, additional dashboard optimizations, and documented security checks.
 
-This branch includes the 0.2.8 dashboard for local Android builds. See the [Android setup and build guide](android/README.md).
+## Get the Android beta
 
-## Android quick setup
+| Version | Availability |
+| --- | --- |
+| **0.1.79 · Android build 9** | [Download the signed APK](https://github.com/Log-nx/SpoonerSystems-Android-Beta/releases/download/v0.1.79-android.9/SpoonerSystems-Android-0.1.79-Beta.apk) · [Pre-release notes](https://github.com/Log-nx/SpoonerSystems-Android-Beta/releases/tag/v0.1.79-android.9) |
+| **0.2.8 · Android build 14** | [Build locally from Android-latest](android/README.md#build) |
 
-1. Install the APK on a tablet running **Android 11 or later**. If you already have a beta signed with the same key, install the update over it to keep your saved connection.
-2. Connect the tablet and gaming PC to the same trusted private network. In Star Citizen, open **Options → Comms, FOIP, VR & Head Tracking**, enable **Game Telemetry**, and set **Local Services Access** to allow the tablet to connect over the LAN.
-3. Open Spooner Systems Beta and enter the gaming PC’s IPv4 address, telemetry port (default **2942**), and the **Game Telemetry Passphrase** shown in Star Citizen. The tablet connects directly to the game and saves the connection for the next launch.
-4. Enable **Game Telemetry Actions** in Star Citizen to use the cockpit buttons or the **Actions** tab.
+## Current Android features
 
-See the [Android setup guide](android/README.md) for connection troubleshooting and build instructions.
+- **Direct game telemetry and actions.** The tablet connects to Star Citizen’s built-in telemetry service over your LAN. The app saves your endpoint and passphrase for reconnecting, and the **Actions** menu lists the controls the game advertises.
+- **Tablet layout optimizations.** The dashboard fits landscape, portrait, and split-screen windows. Compact layouts use a page picker and scrollable panels.
+- **Standalone Social and market data.** Friends and parties use the original Spooner party service. **Cargo** and **Shops** load community-reported data from UEX, even with Social switched off. The **Mining sessions** panel keeps a local history of time spent in mining mode.
+- **Security checks.** The Android WebView limits network access, the game passphrase is protected by Android Keystore, and the release checks cover dependencies, APK contents, permissions, and signing. [Android security review](android/SECURITY-0.2.6.md)
 
-## Windows desktop
+## Connect your tablet
 
-The original Windows project and its official updates are maintained upstream.
-[Visit the upstream Spooner Systems repository](https://github.com/citizenspooner/SpoonerSystems-Beta).
+1. Install the APK on a tablet running **Android 11 or later** with an up-to-date Android System WebView.
+2. Put your tablet and gaming PC on the same trusted private network. In Star Citizen, enable **Game Telemetry** and set **Local Services Access** to allow connections over your LAN.
+3. Open Spooner Systems Beta and enter the gaming PC’s IPv4 address, the game’s telemetry port (default **2942**), and its **Game Telemetry Passphrase**.
+4. Enable **Game Telemetry Actions** in Star Citizen if you want to use the cockpit buttons or **Actions** menu.
+
+[Detailed Android setup and troubleshooting](android/README.md#install-and-connect)
+
+## Credits and notices
+
+CitizenSpooner maintains the upstream Windows app and Spooner party service. [Original project and support](https://github.com/citizenspooner/SpoonerSystems-Beta) · [Official Spooner Systems website](https://systems.citizenspooner.com/)
+
+Market prices and shop listings are reported by the UEX community. Star Citizen and its game assets belong to their respective rights holders. [UEX](https://uexcorp.space/) · [Project licence and notices](LICENSE) · [Third-party credits](THIRD-PARTY.txt)
+
+## Original Windows guide
+
+<details>
+<summary>Windows installation, features, and support</summary>
 
 A live cockpit dashboard for **Star Citizen**. It shows your ship, power,
 flight data, contracts and your own vitals on a second screen or in a floating
@@ -502,3 +523,5 @@ you can:
 Close it (taskbar button > **Close window**, or tray icon > **Quit**), then delete the folder. To switch the
 game's telemetry off again, use the `USER.cfg.before-spooner-...` backup in
 your game folder, or delete the lines marked "Spooner Systems" from `USER.cfg`.
+
+</details>
