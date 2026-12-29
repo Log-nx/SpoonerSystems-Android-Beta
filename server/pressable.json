@@ -21,6 +21,17 @@
 
     "v_mfd_quick_action_repair_all",
 
-    "v_starmap", "mobiglas"
+    "v_starmap", "mobiglas",
+
+    "v_salvage_beam_spacing_abs", "v_salvage_beam_spacing_rel", "v_salvage_cycle_modifiers_focused",
+    "v_salvage_cycle_modifiers_left", "v_salvage_cycle_modifiers_right", "v_salvage_cycle_modifiers_structural",
+    "v_salvage_decrease_beam_spacing", "v_salvage_focus_all_heads", "v_salvage_focus_disintegrate",
+    "v_salvage_focus_fracture", "v_salvage_focus_left", "v_salvage_focus_right",
+    "v_salvage_increase_beam_spacing", "v_salvage_nudge_down__left", "v_salvage_nudge_down__right",
+    "v_salvage_nudge_left__left", "v_salvage_nudge_left__right", "v_salvage_nudge_right__left",
+    "v_salvage_nudge_right__right", "v_salvage_nudge_up__left", "v_salvage_nudge_up__right",
+    "v_salvage_reset_gimbal", "v_salvage_toggle_beam_spacing_axis", "v_salvage_toggle_fire_disintegrate",
+    "v_salvage_toggle_fire_focused", "v_salvage_toggle_fire_fracture", "v_salvage_toggle_fire_left",
+    "v_salvage_toggle_fire_right", "v_salvage_toggle_gimbal_mode", "v_toggle_salvage_mode"
   ]
 }

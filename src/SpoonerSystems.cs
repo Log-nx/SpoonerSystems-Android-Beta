@@ -4351,7 +4351,7 @@ class DashForm : Form
         // "mirror": this app passes the page's stream-view state on to the service (below);
         // "browser": it opens sign-in pages in the person's own browser (openurl, 1 Dec)
         bool filled = Windowed && WindowState == FormWindowState.Maximized;
-        try { core.PostWebMessageAsString("{\"type\":\"host\",\"mode\":\"" + mode + "\",\"pinned\":" + (cfg.pinned ? "true" : "false") + ",\"filled\":" + (filled ? "true" : "false") + ",\"mirror\":true,\"browser\":true,\"copy\":true,\"overlay\":" + (cfg.overlay ? "true" : "false") + ",\"ovsize\":\"" + cfg.overlaySize + "\",\"inputs\":true,\"scanner\":true,\"rocks\":true,\"scanov\":true,\"shot\":true,\"spotter\":true,\"spot\":" + (cfg.spot ? "true" : "false") + ",\"scan\":" + ((Solo && owner != null ? owner.cfg.scan : cfg.scan) ? "true" : "false") + (Solo ? "" : "," + ScreensJson()) + "}"); } catch { }
+        try { core.PostWebMessageAsString("{\"type\":\"host\",\"mode\":\"" + mode + "\",\"pinned\":" + (cfg.pinned ? "true" : "false") + ",\"filled\":" + (filled ? "true" : "false") + ",\"mirror\":true,\"min\":true,\"browser\":true,\"copy\":true,\"overlay\":" + (cfg.overlay ? "true" : "false") + ",\"ovsize\":\"" + cfg.overlaySize + "\",\"inputs\":true,\"scanner\":true,\"rocks\":true,\"scanov\":true,\"shot\":true,\"spotter\":true,\"spot\":" + (cfg.spot ? "true" : "false") + ",\"scan\":" + ((Solo && owner != null ? owner.cfg.scan : cfg.scan) ? "true" : "false") + (Solo ? "" : "," + ScreensJson()) + "}"); } catch { }
         TellSee();
     }
 
@@ -4773,6 +4773,9 @@ class DashForm : Form
                 Remember();
             }
         }
+        // minimised, a window has no place on any screen: left alone, or the check below took it for lost and sent it to the middle of the main screen,
+        // which is where it then came back
+        if (WindowState == FormWindowState.Minimized) return;
         bool seen = false;
         foreach (var s in Screen.AllScreens)
         {
@@ -5496,6 +5499,8 @@ class DashForm : Form
             else if (msg.Contains("\"type\":\"popout\"") && Solo) { string m3 = msg; if (owner != null && !owner.IsDisposed) owner.BeginInvoke((Action)delegate { string t = TabFrom(m3); if (IsOrgWin(t) || IsPanelWin(t) || IsGroupWin(t)) owner.PopOut(t); }); }
             else if (msg.Contains("\"type\":\"keys\"")) { bool on = msg.Contains("\"on\":true"); BeginInvoke((Action)delegate { TakeKeys(on); }); }
             else if (msg.Contains("\"type\":\"drag\"")) BeginInvoke((Action)BeginMove);
+            // the top bar's minimise button (29 Dec): a window goes to the taskbar; the touch strip has no taskbar button, so it hides and the tray icon brings it back
+            else if (msg.Contains("\"type\":\"minimise\"") && !Solo) BeginInvoke((Action)delegate { Log("minimised from the top bar"); if (Windowed) WindowState = FormWindowState.Minimized; else Hide(); });
             else if (msg.Contains("\"type\":\"group-ready\"")) BeginInvoke((Action)TellGroup);
             else if (msg.Contains("\"type\":\"group\"")) { string m6 = msg; BeginInvoke((Action)delegate { GroupMsg(m6); }); }
             else if (msg.Contains("\"type\":\"panelsize\"")) { string m5 = msg; BeginInvoke((Action)delegate { PanelSize(m5); }); }
