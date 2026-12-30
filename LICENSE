@@ -175,6 +175,32 @@ It only sends something in these cases:
   has marked hostile. A PUBLIC org's member list can be seen by anyone signed
   in (a member can hide themselves from it); a PRIVATE org's only by its
   members and the players it invited. Leaving an org takes you out of it.
+- Org chart and goals: the party server also keeps an org's chart, its goals
+  and each member's progress: days in the org, ops attended and led, beacons
+  answered, goals signed off and by whom, and any note a member adds when
+  asking for a sign-off. Members see the chart and the org's shared goals.
+  Your own progress is for you and the people above you in your org who handle
+  promotions and sign-offs. Leaving the org deletes your progress.
+- Sharing your completed contracts (ORG > PROMOTIONS, off until you switch it
+  on): sends one number, how many contracts you've completed, and only what
+  you complete from then on is counted. The people above you who handle
+  promotions and sign-offs can see it, and it adds to the org's shared goals.
+  You can switch it off at any time.
+- Sharing a location with your org (MAP > MARKERS > SEND): the marker's name,
+  a short code for it and your player name go in the org's activity log, where
+  its members can see them and open the marker.
+- An org's own Discord stays its own: an org's leader, or a member they give
+  the right to, can connect the org to Discord channels by pasting a webhook
+  link. That link can only be used to post to the one channel it was made for:
+  it can't read messages, see members or change the Discord server. The party
+  server stores it scrambled (encrypted), never shows it to anyone, and uses
+  it only for a test post and the posts that were ticked. Those can be ops,
+  org goals, locations members share with the org, and who joined, applied,
+  was promoted, left, was removed or was banned, with player names. A shared
+  location is posted with the marker's name, where it is and its code.
+  Deleting the webhook in Discord stops it straight away. Posts already made
+  are on that Discord, and its owners look after them.
+- None of this needs your real name, email, passwords or payment details.
 - Player cards, blocking and reporting: tapping a player's name shows their
   name, org and the friends you share. Who you block (by their friend code)
   is kept on the party server so it works on every PC. Reporting a player or

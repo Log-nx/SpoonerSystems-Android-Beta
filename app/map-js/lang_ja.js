@@ -802,6 +802,7 @@ NOT NOW|今はしない
 TAP AGAIN|もう一度タップ
 COUPLED|カップルド
 DECOUPLED|デカップルド
+DECOUPLE|デカップル
 ON, BUT ALL VOICES ARE OFF|オンですが、すべての音声がオフです
 SIX IS THE MOST - TAP A FILLED STAR TO FREE A PLACE|最大6個です - 点灯中の星をタップして枠を空けてください
 TAP A BUTTON TO ADD IT TO CONTROLS OR TAKE IT OFF|ボタンをタップして「操作」に追加・削除
@@ -838,6 +839,16 @@ NOT A BLUEPRINT LIST|設計図リストではありません
 USE AN SCMDB OR SMART CITIZEN EXPORT|SCMDBまたはSmart Citizenのエクスポートを使ってください
 THAT FILE COULD NOT BE READ|ファイルを読み込めませんでした
 SHIELDS DOWN|シールドダウン
+LOW BOOST|ブースト残量低下
+BOOST DEPLETED|ブースト切れ
+SLIDE-OUT|引き出し式
+LANDING CAMERA TAKEN OFF · EDIT LAYOUT PUTS IT BACK|着陸カメラを外しました · レイアウトを編集で戻せます
+THE LANDING CAMERA IS BACK ON THE SIDE|着陸カメラを横に戻しました
+CLEAR ALL|すべて消去
+TAP AGAIN TO CLEAR|もう一度タップで消去
+CLEAR EVERY ALERT|全アラートを消去
+REMOVES ALL YOUR SOUNDS AND LOADOUTS FROM THE APP. THE FILES ON YOUR PC STAY|追加したサウンドとセットをアプリからすべて削除します。PCのファイルは残ります
+YOUR SOUNDS ARE CLEARED|サウンドを消去しました
 VOICE: {}|音声：{}
 ONLY FOR THE GAME, NEVER THE DEMO|ゲーム専用。デモでは鳴りません
 PULL UP NEEDS THE RADAR TO SEE THE GROUND|「機首上げ」には、レーダーが地面を捉えている必要があります
@@ -1599,6 +1610,12 @@ CREATE A BEACON|ビーコンを作成
 AVAILABLE|受信
 MINE|自分
 SEND TO|送信先
+DESTINATION|目的地
+EVERYONE WHO SEES YOUR BEACON SEES THIS|ビーコンを見た人全員に表示されます
+SEND BEACON|ビーコンを送信
+SEND WITHOUT A DESTINATION|目的地なしで送信
+NO PLACE BY THAT NAME ON THE MAP|その名前の場所はマップにありません
+PICK A PLACE FROM THE LIST, OR CLEAR THE BOX|リストから場所を選ぶか、入力を消してください
 MY ORG|自分のORG
 MY SERVER|自分のサーバー
 TAP AGAIN TO SEND|もう一度タップで送信
@@ -2247,4 +2264,415 @@ YOUR BIO IS GONE|自己紹介を消しました
 KEEP IT CLEAN: ONE OF THOSE WORDS ISN'T ALLOWED|使えない言葉が含まれています
 CHANGE THE ICON|アイコンを変更
 Hauler by day, bounty hunter by night|昼は運送屋、夜は賞金稼ぎ
+# orgtr45: the org chart, goals, promotions and the Discord feed, and the words beside them (30 Dec)
+APPLICATIONS|加入申請
+RANKS & PERMISSIONS|階級と権限
+DIPLOMACY|外交
+BANS|BANリスト
+ORG CHART|組織図
+SET GOALS|目標を設定
+SIGN OFF GOALS|目標の達成確認
+DISCORD FEED|DISCORDフィード
+ORG GOALS|組織の目標
+PROMOTIONS|昇格
+LIST|リスト
+LEADS THE ORG|組織のリーダー
+NOT ON THE CHART|組織図に未配置
+SEE IN CHART|組織図で見る
+SEE IN CHART ▸|組織図で見る ▸
+REPORTS TO|報告先
+CHANGING THE CHART|組織図を変更中
++ ADD A BRANCH|+ 部門を追加
+AUTO-ARRANGE|自動配置
+ONLY REPORT TO A HIGHER RANK|報告先は上の階級のみ
+{#} CHANGE NOT SAVED|未保存の変更 {#}件
+{#} CHANGES NOT SAVED|未保存の変更 {#}件
+DRAG SOMEONE ONTO WHO THEY REPORT TO|メンバーを報告先の人の上にドラッグ
+SAVE CHART|組織図を保存
+SAVING…|保存中…
+TAP AGAIN TO DROP {#} CHANGE|もう一度タップで変更{#}件を破棄
+TAP AGAIN TO DROP {#} CHANGES|もう一度タップで変更{#}件を破棄
+◂ WHOLE CHART|◂ 組織図全体
+{#} MEMBERS ·|メンバー{#}人 ·
+· THIS ONE MADE ITSELF FROM YOUR RANKS: CHANGE IT TO MAKE IT YOURS|· 階級から自動作成された組織図です：変更すれば自分たちのものになります
+THIS ONE MADE ITSELF FROM YOUR RANKS: CHANGE IT TO MAKE IT YOURS|階級から自動作成された組織図です：変更すれば自分たちのものになります
+· MADE FROM YOUR RANKS|· 階級から自動作成
+MADE FROM YOUR RANKS|階級から自動作成
+· {#} BRANCH|· 部門 {#}
+· {#} BRANCHES|· 部門 {#}
+{#} NOT ON THE CHART|組織図に未配置 {#}人
+CHANGE THE CHART|組織図を変更
+LEAD WANTED|責任者募集
+{#} PERSON|{#}人
+{#} PEOPLE|{#}人
+NAME ME|名前を付ける
+UNDER|所属先
+IN IT|所属メンバー
+DIRECT REPORTS|直属の部下
+· {#} IN ALL|· 全{#}人
+NOBODY IN IT YET|まだ誰もいません
+NOBODY REPORTS TO THEM|部下はいません
+MOVE UNDER…|所属先を変更…
+NOBODY OF A HIGHER RANK IS LEFT|上の階級の人がもういません
+TAKE OFF THE CHART|組織図から外す
+PLAYER CARD|プレイヤーカード
+YOUR ROLE ▸|自分の役割 ▸
+IN THE LIST ▸|リストで見る ▸
+THIS BRANCH|この部門
+LOOKING FOR A LEAD|責任者を募集中
+REMOVE THIS BRANCH|この部門を削除
+ITS PEOPLE MOVE UP TO WHO IT'S UNDER|所属メンバーは一つ上の所属先に移ります
+~{} PUT THEMSELVES FORWARD|{}が立候補しました
+TAKE MY NAME BACK|立候補を取り消す
+I'D LIKE TO LEAD IT|責任者に立候補する
+BRANCH|部門
+DRAG SOMEONE HERE TO TAKE THEM OFF|ここにドラッグすると組織図から外れます
+NOBODY MATCHES|該当する人はいません
+BRANCH NAME|部門名
+Find someone|メンバーを探す
+LET GO: OFF THE CHART|離すと組織図から外れます
+~LET GO: UNDER {}|離すと{}の下に入ります
+GREEN: THEY CAN REPORT THERE|緑：ここを報告先にできます
+ALREADY THERE|すでにここにいます
+~{} IS UNDER THEM|{}はこの人の下にいます
+~{} ISN'T A HIGHER RANK|{}は上の階級ではありません
+TAKEN BACK|取り消しました
+YOUR LEADERS WILL SEE IT|リーダーたちに表示されます
+CHART SAVED|組織図を保存しました
+EVERY BRANCH NEEDS A NAME|すべての部門に名前が必要です
+~{} WOULD BREAK THAT RULE - MOVE THEM FIRST|{}がこのルールに反します - 先に移動してください
+SOMEONE ELSE CHANGED THE CHART - CANCEL TO SEE THEIRS|他の人が組織図を変更しました - キャンセルすると確認できます
+DAYS IN THE ORG|組織の在籍日数
+OPS ATTENDED|参加した作戦
+OPS LED|率いた作戦
+BEACONS ANSWERED|応えたビーコン
+CONTRACTS COMPLETED|完了した契約
+Counts itself: since they joined|自動集計：加入してからの日数
+Counts itself: they said GOING and were in the op party|自動集計：「参加」と答え、作戦のパーティーにいた回数
+Counts itself: an op they posted, with others in its party|自動集計：本人が投稿し、他の人もパーティーに入った作戦
+Counts itself: they really reached someone who called (not friends or org mates)|自動集計：助けを呼んだ人のもとに実際に着いた回数（フレンドと組織メンバーは対象外）
+Counts itself: only for members who share it|自動集計：共有しているメンバーのみ
+Counts itself: since you joined|自動集計：加入してからの日数
+Counts itself: say GOING and be in the op party|自動集計：「参加」と答え、作戦のパーティーに入る
+Counts itself: an op you post, with others in its party|自動集計：自分が投稿し、他の人もパーティーに入った作戦
+Counts itself: really reach someone who called (not friends or org mates)|自動集計：助けを呼んだ人のもとに実際に着く（フレンドと組織メンバーは対象外）
+Counts itself: once you share it, below the steps|自動集計：ステップの下で共有をオンにすると開始
+NOBODY, THEY TICK IT|なし（本人がチェック）
+WHO THEY REPORT TO|報告先の人
+ANY OFFICER|士官なら誰でも
+ONLY THE LEADER|リーダーのみ
+NOT NEEDED|不要
+A NOTE OR LINK|メモかリンク
+POSTED IN DISCORD|DISCORDに投稿
+Read the org rules|組織のルールを読む
+Say hi in voice chat|ボイスチャットで挨拶する
+Fly with an officer|士官と一緒に飛ぶ
+Help a new member|新しいメンバーを手伝う
+ANYTHING|自由に決める
+OPS|作戦
+You write it, you count it.|内容も集計も自分たちで行います。
+Counts itself: ops that happened, two or more in the party.|自動集計：実際に行われ、パーティーが2人以上だった作戦。
+Counts itself.|自動集計です。
+Counts itself, from members who share it.|共有しているメンバーの分を自動集計します。
+OF {#}|/ {#}
+OF {#} OPS|/ 作戦{#}回
+OF {#} BEACONS|/ ビーコン{#}件
+OF {#} CONTRACTS|/ 契約{#}件
+NEW OP|新しい作戦
+OP CHANGED OR CANCELLED|作戦の変更・中止
+OP STARTING SOON|まもなく作戦開始
+NEW ORG GOAL|新しい組織目標
+ORG GOAL REACHED|組織目標の達成
+SOMEONE JOINED|メンバーの加入
+SOMEONE PROMOTED|メンバーの昇格
+SOMEONE LEFT|メンバーの脱退
+NEW APPLICATION|新しい加入申請
+MEMBER REMOVED|メンバーの除名
+MEMBER BANNED|メンバーのBAN
+LEADERS ONLY|リーダー限定
+NO END DATE|期限なし
+TIME'S UP|期限切れ
+ENDS SOON|まもなく終了
+{#} HOURS LEFT|残り{#}時間
+{#} DAYS LEFT|残り{#}日
+THE LEADER|リーダー
+THE LEADER ⟳|リーダー ⟳
+~{#} × {} OR HIGHER|{#} × {}以上
+~{} OR HIGHER ⟳|{}以上 ⟳
+~{} OR HIGHER|{}以上
+WHOLE ORG|組織全体
+✓ MARK IT DONE|✓ 達成にする
++1 I DID ONE|+1 達成した
+NOT DONE AFTER ALL|未達成に戻す
+CHANGE|変更
+✓ JUST POSTED|✓ 投稿しました
+✓ DONE TOGETHER|✓ みんなで達成
+NOT DONE YET|まだ未達成
+~BY {} · THEY KEEP COUNT|作成：{} · 集計は作成者が担当
+~BY {} · ANYONE CAN ADD TO IT|作成：{} · 誰でも加算できます
+~BY {} · COUNTS ITSELF|作成：{} · 自動集計
+~BY {} · LAST: {}|作成：{} · 最新：{}
+CHANGE THIS GOAL|この目標を変更
+WHO IS IT FOR?|誰の目標？
+THE WHOLE ORG|組織全体
+Branches you add on the org chart show here too.|組織図に追加した部門もここに表示されます。
+WHAT KIND?|種類は？
+WHAT IS THE GOAL?|目標の内容は？
+NAME (OPTIONAL)|名前（任意）
+HOW MANY?|いくつ？
+A NUMBER|数を決める
+NO NUMBER, JUST DONE OR NOT|数なし（達成か未達成のみ）
+WHO ADDS TO IT?|誰が加算する？
+ONLY WHO CAN SET GOALS|目標を設定できる人のみ
+ANY MEMBER|メンバー全員
+UNTIL WHEN?|いつまで？
+AS IT IS|今のまま
+1 WEEK|1週間
+2 WEEKS|2週間
+1 MONTH|1か月
+DAYS…|日数…
+DAYS|日
+MORE ABOUT IT|詳しい説明
+WHAT EVERYONE WILL SEE|みんなに見える内容
+ONE MOMENT…|少々お待ちください…
+SAVE THE CHANGES|変更を保存
+POST THIS GOAL|この目標を投稿
+e.g. Sell 20 boxes of quantanium|例：Quantaniumを20箱売る
+Optional: how, where, or what everyone gets for it|任意：方法、場所、達成時にみんながもらえるもの
+Your goal|目標の内容
+~{#} ops|作戦{#}回
+~{#} beacons answered|ビーコンに{#}回対応
+~{#} contracts completed|契約{#}件完了
++ NEW ORG GOAL|+ 新しい組織目標
+GOALS YOU ALL WORK ON TOGETHER. EVERY MEMBER SEES THEM|みんなで取り組む目標です。メンバー全員に表示されます
+WHAT YOUR ORG IS WORKING ON TOGETHER|組織みんなで取り組んでいること
+NO GOALS RIGHT NOW|現在、目標はありません
+POST ONE FOR THE WHOLE ORG OR FOR A BRANCH, AND WATCH IT FILL UP AS PEOPLE PLAY.|組織全体や部門の目標を投稿しましょう。みんながプレイするほど進みます。
+WHEN YOUR LEADERS POST ONE, IT SHOWS HERE.|リーダーたちが投稿すると、ここに表示されます。
+FINISHED LATELY|最近達成した目標
+YOU LEAD THE ORG, SO THERE IS NO NEXT RANK FOR YOU.|あなたは組織のリーダーなので、次の階級はありません。
+THE NEXT RANK UP IS THE LEADER'S OWN. THEY HAND IT OVER THEMSELVES.|次の階級はリーダーのものです。リーダー本人から譲り渡されます。
+NO GOALS FOR YOUR RANK YET. ADD THEM IN SET UP.|あなたの階級の目標はまだありません。「セットアップ」で追加してください。
+YOUR LEADERS HAVEN'T SET ANY GOALS FOR YOUR RANK.|あなたの階級の目標はまだ設定されていません。
+~✓ SIGNED OFF BY {}|✓ {}が確認済み
+✓ DONE|✓ 達成
+~WAITING FOR {}|{}待ち
+TAKE BACK|取り消す
+ASK FOR SIGN-OFF|確認を依頼
+Add one each time you do it|行うたびに1つ加算
+Tick it when you have|できたらチェック
+~Add one each time you do it, then {} signs it off|行うたびに1つ加算し、その後{}が確認
+Who you report to signs it off|報告先の人が確認します
+The leader signs it off|リーダーが確認します
+An officer signs it off|士官が確認します
+~{} signs it off|{}が確認します
+needs a note or link|メモかリンクが必要
+post your proof in Discord first|先にDISCORDに証拠を投稿してください
+What did you do? Add a link if you have one|何をしましたか？リンクがあれば追加してください
+DO THE GOAL|目標を達成する
+DO ALL {#} GOALS|{#}件の目標をすべて達成する
+DO ANY {#} OF THE {#} GOALS|どれか{#}件を達成する（全{#}件）
+~{#} of {#} done|{#}/{#} 達成
+ASK FOR IT|申請する
+TAKE IT BACK|申請を取り消す
+~ASK TO BE {}|{}への昇格を申請
+NOT YET|まだです
+THE LEADER SAYS YES|リーダーが承認
+~{#} × {} OR HIGHER SAYS YES|{#} × {}以上が承認
+~{#} × {} OR HIGHER SAY YES|{#} × {}以上が承認
+They have been told. You get a message.|相手に知らせました。結果はメッセージで届きます。
+By itself, the moment the goals are done|目標を達成した時点で自動的に昇格
+HOW YOU GET THERE|昇格までの流れ
+YOU REPORT TO|あなたの報告先
+SIGN IT OFF|達成を確認
+~WANTS TO BE {}|{}への昇格を希望
+PROMOTE|昇格させる
+✓ YOU SAID YES|✓ 承認しました
+WAITING FOR SOMEONE ELSE|他の人の承認待ち
+~{#} of {#} goals done|目標 {#}/{#} 達成
+~step {#} of {#}: the leader|ステップ {#}/{#}：リーダー
+~step {#} of {#}: {#} × {} or higher|ステップ {#}/{#}：{#} × {}以上
+~yes from {}|{}が承認
+Their proof is posted in Discord|証拠はDISCORDに投稿済み
+WAITING FOR AN ANSWER|返事待ち
+ALL CLEAR|すべて対応済み
+NOBODY IS WAITING FOR YOU.|あなたを待っている人はいません。
+EVERYONE'S PROGRESS|全員の進み具合
+Find a member|メンバーを探す
+ALMOST THERE|あと少し
+~READY FOR {}|{}に昇格できます
+NO GOALS FOR THIS RANK|この階級の目標はありません
+TICK IT OFF|チェックを付ける
+~REPORTS TO {}|報告先：{}
+SHOW MORE|もっと見る
+{#} LEFT|残り{#}
+NOBODY BY THAT NAME BELOW YOUR RANK|あなたより下の階級に、その名前の人はいません
+NOBODY HERE|誰もいません
+COULD NOT GET THAT. TRY AGAIN|取得できませんでした。もう一度お試しください
+NO RANKS BELOW YOURS TO SET|設定できる下の階級がありません
+GOALS LEAD FROM ONE RANK TO THE NEXT. THE LAST STEP, TO LEADER, IS ALWAYS HANDED OVER.|目標は次の階級へ進むためのものです。最後のリーダーの座だけは、必ず現リーダーから譲り渡されます。
+WHICH PROMOTION?|どの昇格？
+● LIVE|● 公開中
+{#} GOAL|目標{#}件
+{#} GOALS|目標{#}件
+○ NOTHING SET|○ 未設定
+FOR THE WHOLE ORG|組織全体の設定
+SHOW A CARD WHEN PROMOTED|昇格時にカードを表示
+BUDDY FOR NEW MEMBERS|新メンバーの案内役
+Whoever a new member reports to gets one message to say hi.|新メンバーの報告先の人に、挨拶をお願いするメッセージが1通届きます。
+DONE OR NOT|達成か未達成か
+They tick it themselves|本人がチェックします
+Who they report to signs it off|報告先の人が確認します
+Only the leader signs it off|リーダーだけが確認します
+Any officer signs it off|士官なら誰でも確認できます
+with a note or link|メモかリンク付き
+proof posted in Discord|証拠はDISCORDに投稿
+✓ SAVED|✓ 保存しました
+~EVERY {} SEES THIS NOW|{}の全員に表示されています
+TAP AGAIN TO REMOVE THEM ALL|もう一度タップですべて削除
+~{} BECOMES {} WHEN THIS IS DONE, BY ITSELF.|{}から{}へ：これを達成すると自動的に昇格します。
+~{} BECOMES {} WHEN THIS IS DONE AND THEY ASK.|{}から{}へ：これを達成し、本人が申請すると昇格します。
+~{} BECOMES {} WHEN THIS IS DONE AND {} SAYS YES.|{}から{}へ：これを達成し、{}が承認すると昇格します。
+~{} BECOMES {} WHEN THIS IS DONE AND {} SAY YES.|{}から{}へ：これを達成し、{}が承認すると昇格します。
+~{} BECOMES {} WHEN ALL {#} ARE DONE, BY ITSELF.|{}から{}へ：{#}件すべて達成すると自動的に昇格します。
+~{} BECOMES {} WHEN ALL {#} ARE DONE AND THEY ASK.|{}から{}へ：{#}件すべて達成し、本人が申請すると昇格します。
+~{} BECOMES {} WHEN ALL {#} ARE DONE AND {} SAYS YES.|{}から{}へ：{#}件すべて達成し、{}が承認すると昇格します。
+~{} BECOMES {} WHEN ALL {#} ARE DONE AND {} SAY YES.|{}から{}へ：{#}件すべて達成し、{}が承認すると昇格します。
+~{} BECOMES {} WHEN ANY {#} OF {#} ARE DONE, BY ITSELF.|{}から{}へ：どれか{#}件（全{#}件）を達成すると自動的に昇格します。
+~{} BECOMES {} WHEN ANY {#} OF {#} ARE DONE AND THEY ASK.|{}から{}へ：どれか{#}件（全{#}件）を達成し、本人が申請すると昇格します。
+~{} BECOMES {} WHEN ANY {#} OF {#} ARE DONE AND {} SAYS YES.|{}から{}へ：どれか{#}件（全{#}件）を達成し、{}が承認すると昇格します。
+~{} BECOMES {} WHEN ANY {#} OF {#} ARE DONE AND {} SAY YES.|{}から{}へ：どれか{#}件（全{#}件）を達成し、{}が承認すると昇格します。
+^{}, THEN {}|{}、続いて{}
+NOT SAVED YET|まだ保存していません
+CHANGING|変更中
+~{}S DON'T SEE THIS UNTIL YOU SAVE|保存するまで{}には表示されません
+~WHAT DOES A {} DO TO BECOME {}?|{}が{}になるには何をする？
+WHO CHECKS IT?|誰が確認する？
+PROOF?|証拠は？
+JUST DONE OR NOT|達成か未達成のみ
+ADD YOUR OWN|自分で作る
++ WRITE ONE|+ 目標を書く
+ADD ONE THE APP COUNTS|アプリが集計する目標を追加
+Nobody has to say yes. They move up the moment the goals are done.|承認は不要です。目標を達成した時点で昇格します。
+FIRST|最初に
+THEN|次に
+Nobody has to say yes: they ask, and they're up.|承認は不要です。本人が申請すれば昇格します。
++ THEN SOMEONE ELSE|+ 次の承認者を追加
++ SOMEONE SAYS YES|+ 承認者を追加
+Tap a rank to change it. The leader's yes is always enough.|階級をタップして変更できます。リーダーの承認があれば、いつでも十分です。
+Nothing yet. Pick from below: the counted ones look after themselves, your own can be anything.|まだ何もありません。下から選んでください。集計付きの目標は自動で進み、自作の目標は内容自由です。
+HOW MANY OF THEM?|いくつ達成すればいい？
+ANY…|一部のみ…
+All of them.|すべて。
+WHO SAYS YES?|誰が承認する？
+PEOPLE DO|人が承認
+NOBODY, BY ITSELF|承認なし（自動）
+What do they have to do?|何をすればいいですか？
+MY PROMOTION|自分の昇格
+REVIEW|審査
+SET UP|セットアップ
+IT'S ALL YOUR CHOICE. LEAVE A STEP EMPTY AND PROMOTING WORKS AS IT DOES NOW|すべて自由に決められます。空のままの段階は、今まで通りの方法で昇格させます
+SIGN THINGS OFF, AND SEE HOW ANYONE IS DOING|達成を確認し、みんなの進み具合を見る
+ONLY YOU AND WHOEVER SIGNS OFF SEE THIS|あなたと確認する人にだけ表示されます
+YOU'VE BEEN PROMOTED|昇格しました
+LEADERS CHANNEL|リーダー用チャンネル
+ORG CHANNEL|組織用チャンネル
+FOR A CHANNEL ONLY YOUR OFFICERS CAN READ: WHO JOINED, LEFT, APPLIED, WAS REMOVED.|士官だけが読めるチャンネル向け：加入、脱退、加入申請、除名のお知らせ。
+FOR A CHANNEL EVERYONE READS: OPS AND GOOD NEWS.|全員が読むチャンネル向け：作戦と良いニュース。
+● CONNECTED|● 接続済み
+○ NOT CONNECTED|○ 未接続
+● PAUSED: SEND A TEST POST|● 一時停止中：テスト投稿を送信してください
+● STOPPED: DISCORD REFUSED THE LINK|● 停止中：DISCORDがリンクを拒否しました
+Paste the webhook link from Discord|DiscordのWEBHOOKリンクを貼り付け
+REPLACE|置き換える
+CONNECT|接続
+SEND A TEST POST|テスト投稿を送信
+REPLACE LINK|リンクを置き換える
+DISCONNECT|接続を解除
+HOW TO GET A LINK|リンクの取得方法
+IN DISCORD: THE CHANNEL'S SETTINGS › INTEGRATIONS › WEBHOOKS › NEW WEBHOOK › COPY URL. ANYONE WITH THAT LINK CAN POST THERE, SO PASTE IT ONLY HERE.|DISCORDで：チャンネルの設定 › 連携サービス › ウェブフック › 新しいウェブフック › ウェブフックURLをコピー。このリンクを知っている人は誰でも投稿できるので、ここ以外には貼り付けないでください。
+WHAT GOES WHERE|投稿先の設定
+ONE WAY: THE APP TELLS DISCORD, NOTHING COMES BACK|一方通行：アプリからDISCORDへ送るだけで、戻ってくるものはありません
+LEADERS|リーダー
+HOW A POST LOOKS|投稿の見え方
+IT NEVER PINGS ANYONE. A CHANGED OP CHANGES ITS OWN POST. AN APPLICATION SENDS THE NAME ONLY. TEN POSTS A MINUTE AT MOST. IF DISCORD REFUSES A LINK THE FEED STOPS AND TELLS YOU. A NEW LINK SHOWS IN ORG ACTIVITY, SO NOBODY CAN MOVE IT QUIETLY.|誰にもメンションしません。作戦を変更すると元の投稿も変わります。加入申請で送るのは名前だけです。投稿は1分に最大10件。DISCORDがリンクを拒否するとフィードは停止し、お知らせします。新しいリンクは組織の活動履歴に表示されるため、こっそり変更することはできません。
+NOT SAVED YET: IT WAITS FOR YOU IN SET UP|まだ保存していません：「セットアップ」に残っています
+NOT SHARED ANY MORE|共有を停止しました
+SHARING FROM NOW ON|これから共有します
+ASKED - YOU'LL GET A MESSAGE|申請しました - メッセージが届きます
+YOU'RE UP!|昇格しました！
+SIGNED OFF|確認しました
+PROMOTED|昇格させました
+YOUR YES IS IN|承認を送りました
+THEY'VE BEEN TOLD: NOT YET|「まだです」と本人に伝えました
+WRITE WHAT THE GOAL IS FIRST|先に目標の内容を書いてください
+POSTED: EVERYONE SEES IT NOW|投稿しました：全員に表示されています
+NOT SAVED YET: TAP AGAIN TO DROP YOUR CHANGES|まだ保存していません：もう一度タップで変更を破棄
+ONE OF YOUR GOALS HAS NO WORDS YET|内容が書かれていない目標があります
+SAVED: THEY SEE IT NOW|保存しました：対象の人に表示されています
+NO GOALS FOR THAT STEP NOW|この段階の目標はなくなりました
+PASTE THE LINK FIRST|先にリンクを貼り付けてください
+CONNECTED - SEND A TEST POST|接続しました - テスト投稿を送信してください
+DISCONNECTED|接続を解除しました
+SENT - LOOK IN DISCORD|送信しました - DISCORDを確認してください
+THAT IS NOT A DISCORD WEBHOOK LINK|DISCORDのWEBHOOKリンクではありません
+DISCORD DOES NOT KNOW THAT LINK|DISCORDにそのリンクは存在しません
+DISCORD DID NOT ANSWER - TRY AGAIN|DISCORDから応答がありません - もう一度お試しください
+ONE TEST A MINUTE|テスト投稿は1分に1回までです
+POP OUT ⧉|別ウィンドウ ⧉
++ ADD A RANK|+ 階級を追加
++ ADD ROLE|+ 役割を追加
++ INVITE A FRIEND|+ フレンドを招待
+ACCEPT & INVITE|承認と招待
+REMOVE MEMBERS|メンバーを除名
+BAN|BAN
+PROMOTE & DEMOTE|昇格と降格
+SET ROLES|役割を設定
+POST OPS|作戦を投稿
+EDIT ANY OP|全作戦を編集
+ORG BEACON|組織ビーコン
+ORG LFG|組織LFG
+ORG ACTIVITY|組織の活動履歴
+JOIN ONE AS AN AFFILIATE|アフィリエイトとして参加
+AS YOUR MAIN ORG|メイン組織として
+RANK|階級
+RANK NAME|階級名
+ROLE|役割
+NO ROLE|役割なし
+ROLE TYPES|役割の種類
+RIGHT NOW|現在
+JOINED|加入日
+FOUNDER|創設者
+MANAGE|管理
+SET ROLE…|役割を設定…
+MAKE LEADER|リーダーにする
+SAVE RANKS|階級を保存
+UNDO CHANGES|変更を元に戻す
+RANKS SAVED|階級を保存しました
+EVERY RANK NEEDS A NAME|すべての階級に名前が必要です
+ALL {#}|全員 {#}
+ONLINE {#}|オンライン {#}
+{#} OPS|作戦{#}件
+~LAST SEEN {} AGO|最終オンライン：{}前
+REMOVE FROM ORG|組織から除名
+BAN FROM ORG…|組織からBAN…
+Search members|メンバーを検索
+A new role, e.g. Torpedo tech|新しい役割（例：魚雷担当）
+ADD YOUR ORG'S OWN ROLES - GIVE THEM WITH SET ROLE… ON A MEMBER|組織独自の役割を追加 - メンバーの「役割を設定…」で割り当てます
+THE TOP RANK IS THE LEADER'S AND HOLDS EVERY RIGHT. NEW MEMBERS START AT THE BOTTOM ONE. A RANK YOU TAKE AWAY MOVES ITS PEOPLE TO THE BOTTOM.|一番上の階級はリーダーのもので、すべての権限を持ちます。新しいメンバーは一番下から始まります。階級を削除すると、その階級の人は一番下に移ります。
+ONLY THE LEADER CHANGES RANKS AND RIGHTS. NOBODY CAN ACT ON SOMEONE OF THEIR OWN RANK OR HIGHER.|階級と権限を変更できるのはリーダーだけです。自分と同じか上の階級の人には、誰も操作できません。
+NOTHING YOU CAN CHANGE - THEY ARE YOUR RANK OR HIGHER|変更できる項目はありません - 相手はあなたと同じか上の階級です
+TAP A NAME FOR THEIR CARD|名前をタップするとカードを表示
+NOBODY TO SHOW|表示する人がいません
+GOING|参加
+MAYBE|未定
+CAN'T MAKE IT|不参加
+Counts itself. Friends and org mates don't count.|自動集計です。フレンドと組織メンバーは対象外です。
+~SHARE MY COMPLETED CONTRACTS WITH {}|完了した契約数を{}と共有
+Only the total is sent, from when you turned it on. Whoever signs off promotions can see it. Turn it off any time.|オンにした後の合計だけが送信されます。昇格を承認する人が見られます。いつでもオフにできます。
+Off: contracts don't count for you until you turn it on. Only the total is sent, and whoever signs off promotions can see it.|オフ：オンにするまで、契約はあなたの分として数えられません。送信されるのは合計だけで、昇格を承認する人が見られます。
+SOMEONE SHARED A LOCATION|誰かが場所を共有
+YOUR DISCORD STAYS YOURS|DISCORDはあなたのもののまま
+THIS LINK CAN ONLY POST TO THAT ONE CHANNEL. IT CAN'T READ MESSAGES, SEE MEMBERS OR CHANGE YOUR SERVER. IT'S STORED SCRAMBLED, NEVER SHOWN TO ANYONE, AND USED ONLY FOR WHAT YOU TICK. DELETE THE WEBHOOK IN DISCORD AND IT STOPS STRAIGHT AWAY.|このリンクでできるのは、そのチャンネルへの投稿だけです。メッセージを読むことも、メンバーを見ることも、サーバーを変更することもできません。リンクは暗号化して保存され、誰にも表示されず、チェックした項目にだけ使われます。DISCORDでウェブフックを削除すれば、すぐに止まります。
+THE DISCORD FEED IS NOT SWITCHED ON YET|DISCORDフィードはまだ有効になっていません
 `,FIRST={terms:"はじめる前に",screen:"画面",sign:"サインイン",alerts:"通知",lang:"言語",langAuto:"Windowsの言語に合わせて選択しました。設定 > 言語でいつでも変更できます。",langNote:"設定 > 言語でいつでも変更できます。",screenTitle:"どこに表示しますか？",screenSub:"Windowsでの配置どおりの画面です。画面を選び、次に表示方法を選んでください。",yourScreens:"あなたの画面",identify:"識別 · 各画面の番号を表示",suggestNote:"おすすめ：2560 × 720の32:9画面（Xeneon Edge）、次にメインではない32:9画面。32:9画面がない場合はフローティングウィンドウです。",howOn:"画面{n}での表示方法",fill:"画面全体に表示",fillSub:"ダッシュボードを画面いっぱいに表示します。ゲームの横に置いた32:9タッチスクリーンに最適です。コックピットロックでマウスが入らないようにできます。",float:"フローティングウィンドウ",floatSub:"移動やサイズ変更ができ、ゲームの上に固定もできるウィンドウです。画面が1つの場合や、他の用途にも使う画面に最適です。",mainWarn:"これはメイン画面です。全体に表示するとゲームが隠れます：「フローティングウィンドウ」か別の画面を選んでください。",orientTitle:"横か縦か",wide:"横",upright:"縦",orientNote:"「縦」はアプリのウィンドウを縦長にします。大きな画面の端に置いたり、縦置きの画面全体に表示したりできます。設定 > 画面でいつでも変更できます。",signTitle:"ソーシャル機能にサインイン",signSub:"徒歩、フライト、地上車両、MFD、キーバインドなど、ほかの機能はサインインなしで使えます。",friends:"フレンド",friendsSub:"誰がどこにいるかを確認し、フレンドを追加できます。リストは別のPCにも引き継がれます。",party:"パーティー",partySub:"クルーの体力、船、シールド。",lfg:"パーティー募集",lfgSub:"クルーを探すか、自分のグループを募集できます。",orgs:"組織",orgsSub:"組織タブで参加または設立できます。",signNote:"他の人に見えるのは、ゲームから読み取ったStar Citizenの名前です。TwitchやDiscordは小さなマークで表示されるだけです。サインインはブラウザーで開くため、アプリがパスワードを見ることはありません。パーティーサーバーが保存するのは、TwitchまたはDiscordのユーザー番号と名前、フレンドコード、フレンドリストだけです。",signWith:"サインイン方法",linkNote:"後で両方使うと連携され、フレンドリストと組織が1つにまとまります。",skip:"サインインせずに使う",skipNote:"その場合、フレンドはこのPCにのみ保存されます。後でサインインしたり、ソーシャル機能をオフにしたりするには、設定 > ソーシャルとアカウントを開いてください。",signedIn:"サインイン済み ✓",finishBrowser:"ブラウザーで完了してください",opensBrowser:"ブラウザーが開きます",loading:"読み込み中…",alertsTitle:"ゲーム上の通知",alertsSub:"招待、フレンド申請、救難ビーコンがゲーム画面の上部に表示されるので、ここで応答すべきときがわかります。",overGame:"ゲーム上に表示",on:"オン",off:"オフ",size:"サイズ",small:"小",medium:"中",large:"大",test:"テスト · 今すぐゲーム内に表示",alertsNote:"通知はクリックできず、マウスやキーボードの操作を奪うこともありません。ゲームをBorderlessにする必要があります。設定 > ゲームオーバーレイでいつでも変更できます。",looks:"表示例",sample:"<b>KESTREL</b>からパーティーに招待されました · Spoonerの画面で応答してください",offNote:"ゲーム上には何も表示しません。招待はアプリ内に表示されます。",accept:"同意する",acceptNext:"同意する · 次へ",showHere:"ここに表示",finish:"完了",next:"次へ",back:"戻る",stepOf:"ステップ {i} / {n}",changeScreen:"· 設定 > 画面、またはトレイアイコンからいつでも変更できます",suggested:"おすすめ",main:"メイン",scrTitle:"画面{n}：{w} x {h}",scrMain:"、メイン画面",toastSwitch:"切り替え中 - 選んだ画面でアプリが再起動します",toastWaitSign:"サインインが完了するとアプリが切り替わります",toastTest:"メイン画面の上部にテスト通知を表示しています",termsBody:["Spooner Systemsは非公式のファンメイドアプリです。Cloud ImperiumやCorsairとの提携はなく、承認やサポートも受けていません。このアプリについてCIGサポートに問い合わせないでください。Star Citizen、その船（モデルを含む）、名称、その他すべてのゲームコンテンツはCloud Imperiumに帰属します。","無料で、販売されることはありません。現状のまま提供されるベータ版です。ご利用は自己責任となり、Star Citizenの利用規約を守ることもご自身の責任です。ゲームの設定とキーバインドを変更するのは、そのためのボタンを押したときだけです。キーバインドを押すのは、Star Citizenが最前面にある状態でボタンをタップしたときだけです。ゲームのパッチによって一部が動かなくなることがあります。データを送信するのは、パーティー、フレンド、パーティー募集、組織、自分で送信を選んだレポート、更新の確認のためだけです。「別のデバイスで使う」をオンにすると、自分のネットワークで追加したデバイスにもダッシュボードを表示でき、許可すればそのボタンも押せます。","規約の全文と、PCから送信される内容の詳細は、アプリフォルダーのLICENSEファイルにあります。ファイルは英語で、英語版の規約が適用されます。この案内は、設定 > ヘルプと更新 > このアプリについてでいつでも確認できます。"]};

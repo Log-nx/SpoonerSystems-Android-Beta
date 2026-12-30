@@ -802,6 +802,7 @@ NOT NOW|TEĎ NE
 TAP AGAIN|KLEPNI ZNOVU
 COUPLED|SPŘAŽENO
 DECOUPLED|NESPŘAŽENO
+DECOUPLE|ODPOJIT
 ON, BUT ALL VOICES ARE OFF|ZAP., ALE VŠECHNY HLASY JSOU VYP.
 SIX IS THE MOST - TAP A FILLED STAR TO FREE A PLACE|VÍC NEŽ ŠEST NEJDE - KLEPNI NA PLNOU HVĚZDU A UVOLNÍŠ MÍSTO
 TAP A BUTTON TO ADD IT TO CONTROLS OR TAKE IT OFF|KLEPNUTÍM TLAČÍTKO PŘIDÁŠ DO OVLÁDÁNÍ NEBO ODEBEREŠ
@@ -838,6 +839,16 @@ NOT A BLUEPRINT LIST|NENÍ TO SEZNAM NÁKRESŮ
 USE AN SCMDB OR SMART CITIZEN EXPORT|POUŽIJ EXPORT ZE SCMDB NEBO SMART CITIZEN
 THAT FILE COULD NOT BE READ|SOUBOR SE NEPODAŘILO PŘEČÍST
 SHIELDS DOWN|ŠTÍTY DOLE
+LOW BOOST|NÍZKÝ BOOST
+BOOST DEPLETED|BOOST VYČERPÁN
+SLIDE-OUT|VÝSUVNÁ
+LANDING CAMERA TAKEN OFF · EDIT LAYOUT PUTS IT BACK|PŘISTÁVACÍ KAMERA ODEBRÁNA · VRÁTÍ JI UPRAVIT ROZVRŽENÍ
+THE LANDING CAMERA IS BACK ON THE SIDE|PŘISTÁVACÍ KAMERA JE ZPĚT NA STRANĚ
+CLEAR ALL|SMAZAT VŠE
+TAP AGAIN TO CLEAR|KLEPNI ZNOVU PRO SMAZÁNÍ
+CLEAR EVERY ALERT|SMAZAT U VŠECH UPOZORNĚNÍ
+REMOVES ALL YOUR SOUNDS AND LOADOUTS FROM THE APP. THE FILES ON YOUR PC STAY|ODSTRANÍ Z APLIKACE VŠECHNY TVÉ ZVUKY A SADY. SOUBORY V PC ZŮSTANOU
+YOUR SOUNDS ARE CLEARED|TVÉ ZVUKY JSOU SMAZANÉ
 VOICE: {}|HLAS: {}
 ONLY FOR THE GAME, NEVER THE DEMO|JEN PRO HRU, NIKDY PRO DEMO
 PULL UP NEEDS THE RADAR TO SEE THE GROUND|STOUPEJ FUNGUJE, JEN KDYŽ RADAR VIDÍ ZEM
@@ -1599,6 +1610,12 @@ CREATE A BEACON|VYTVOŘIT SIGNÁL
 AVAILABLE|DOSTUPNÉ
 MINE|MOJE
 SEND TO|POSLAT KOMU
+DESTINATION|CÍL
+EVERYONE WHO SEES YOUR BEACON SEES THIS|UVIDÍ TO KAŽDÝ, KDO UVIDÍ TVŮJ SIGNÁL
+SEND BEACON|POSLAT SIGNÁL
+SEND WITHOUT A DESTINATION|POSLAT BEZ CÍLE
+NO PLACE BY THAT NAME ON THE MAP|NA MAPĚ NENÍ MÍSTO S TÍMTO NÁZVEM
+PICK A PLACE FROM THE LIST, OR CLEAR THE BOX|VYBER MÍSTO ZE SEZNAMU, NEBO POLE VYMAŽ
 MY ORG|MOJE ORG
 MY SERVER|MŮJ SERVER
 TAP AGAIN TO SEND|KLEPNI ZNOVU PRO ODESLÁNÍ
@@ -2247,4 +2264,415 @@ YOUR BIO IS GONE|TVOJE BIO JE PRYČ
 KEEP IT CLEAN: ONE OF THOSE WORDS ISN'T ALLOWED|SLUŠNĚ: JEDNO Z TĚCH SLOV NENÍ POVOLENO
 CHANGE THE ICON|ZMĚNIT IKONU
 Hauler by day, bounty hunter by night|Ve dne dopravce, v noci lovec odměn
+# orgtr45: the org chart, goals, promotions and the Discord feed, and the words beside them (30 Dec)
+APPLICATIONS|PŘIHLÁŠKY
+RANKS & PERMISSIONS|HODNOSTI A OPRÁVNĚNÍ
+DIPLOMACY|DIPLOMACIE
+BANS|BANY
+ORG CHART|STRUKTURA ORG
+SET GOALS|NASTAVIT CÍLE
+SIGN OFF GOALS|POTVRZOVAT CÍLE
+DISCORD FEED|DISCORD KANÁL
+ORG GOALS|CÍLE ORG
+PROMOTIONS|POVÝŠENÍ
+LIST|SEZNAM
+LEADS THE ORG|VEDE ORG
+NOT ON THE CHART|MIMO STRUKTURU
+SEE IN CHART|UKÁZAT VE STRUKTUŘE
+SEE IN CHART ▸|UKÁZAT VE STRUKTUŘE ▸
+REPORTS TO|NADŘÍZENÝ
+CHANGING THE CHART|ÚPRAVA STRUKTURY
++ ADD A BRANCH|+ PŘIDAT DIVIZI
+AUTO-ARRANGE|SEŘADIT SAMO
+ONLY REPORT TO A HIGHER RANK|NADŘÍZENÝ MUSÍ MÍT VYŠŠÍ HODNOST
+{#} CHANGE NOT SAVED|NEULOŽENÉ ZMĚNY: {#}
+{#} CHANGES NOT SAVED|NEULOŽENÉ ZMĚNY: {#}
+DRAG SOMEONE ONTO WHO THEY REPORT TO|PŘETÁHNI ČLENA NA JEHO NADŘÍZENÉHO
+SAVE CHART|ULOŽIT STRUKTURU
+SAVING…|UKLÁDÁM…
+TAP AGAIN TO DROP {#} CHANGE|KLEPNI ZNOVU PRO ZAHOZENÍ ZMĚN: {#}
+TAP AGAIN TO DROP {#} CHANGES|KLEPNI ZNOVU PRO ZAHOZENÍ ZMĚN: {#}
+◂ WHOLE CHART|◂ CELÁ STRUKTURA
+{#} MEMBERS ·|ČLENOVÉ: {#} ·
+· THIS ONE MADE ITSELF FROM YOUR RANKS: CHANGE IT TO MAKE IT YOURS|· TAHLE VZNIKLA SAMA Z TVÝCH HODNOSTÍ: UPRAV JI PODLE SEBE
+THIS ONE MADE ITSELF FROM YOUR RANKS: CHANGE IT TO MAKE IT YOURS|TAHLE VZNIKLA SAMA Z TVÝCH HODNOSTÍ: UPRAV JI PODLE SEBE
+· MADE FROM YOUR RANKS|· VYTVOŘENO Z TVÝCH HODNOSTÍ
+MADE FROM YOUR RANKS|VYTVOŘENO Z TVÝCH HODNOSTÍ
+· {#} BRANCH|· DIVIZE: {#}
+· {#} BRANCHES|· DIVIZE: {#}
+{#} NOT ON THE CHART|MIMO STRUKTURU: {#}
+CHANGE THE CHART|UPRAVIT STRUKTURU
+LEAD WANTED|HLEDÁ SE VEDOUCÍ
+{#} PERSON|LIDÉ: {#}
+{#} PEOPLE|LIDÉ: {#}
+NAME ME|POJMENUJ MĚ
+UNDER|SPADÁ POD
+IN IT|KDO V NÍ JE
+DIRECT REPORTS|PŘÍMÍ PODŘÍZENÍ
+· {#} IN ALL|· CELKEM {#}
+NOBODY IN IT YET|ZATÍM V NÍ NIKDO NENÍ
+NOBODY REPORTS TO THEM|NEMÁ ŽÁDNÉ PODŘÍZENÉ
+MOVE UNDER…|PŘESUNOUT POD…
+NOBODY OF A HIGHER RANK IS LEFT|NIKDO S VYŠŠÍ HODNOSTÍ UŽ NEZBÝVÁ
+TAKE OFF THE CHART|ODEBRAT ZE STRUKTURY
+PLAYER CARD|KARTA HRÁČE
+YOUR ROLE ▸|TVOJE ROLE ▸
+IN THE LIST ▸|V SEZNAMU ▸
+THIS BRANCH|TATO DIVIZE
+LOOKING FOR A LEAD|HLEDÁ VEDOUCÍHO
+REMOVE THIS BRANCH|ODSTRANIT TUTO DIVIZI
+ITS PEOPLE MOVE UP TO WHO IT'S UNDER|JEJÍ LIDÉ SE PŘESUNOU O ÚROVEŇ VÝŠ
+~{} PUT THEMSELVES FORWARD|CHCE VÉST: {}
+TAKE MY NAME BACK|STÁHNOUT SVÉ JMÉNO
+I'D LIKE TO LEAD IT|CHCI JI VÉST
+BRANCH|DIVIZE
+DRAG SOMEONE HERE TO TAKE THEM OFF|PŘETÁHNI SEM TOHO, KOHO CHCEŠ ODEBRAT
+NOBODY MATCHES|NIKDO NEODPOVÍDÁ
+BRANCH NAME|NÁZEV DIVIZE
+Find someone|Najít někoho
+LET GO: OFF THE CHART|PUSŤ: MIMO STRUKTURU
+~LET GO: UNDER {}|PUSŤ: NADŘÍZENÝ {}
+GREEN: THEY CAN REPORT THERE|ZELENÁ: SEM MŮŽE PATŘIT
+ALREADY THERE|UŽ TAM JE
+~{} IS UNDER THEM|{} UŽ JE NÍŽ POD TÍMTO ČLENEM
+~{} ISN'T A HIGHER RANK|{} NEMÁ VYŠŠÍ HODNOST
+TAKEN BACK|VZATO ZPĚT
+YOUR LEADERS WILL SEE IT|TVOJI VŮDCI TO UVIDÍ
+CHART SAVED|STRUKTURA ULOŽENA
+EVERY BRANCH NEEDS A NAME|KAŽDÁ DIVIZE POTŘEBUJE NÁZEV
+~{} WOULD BREAK THAT RULE - MOVE THEM FIRST|{} BY PORUŠIL TOTO PRAVIDLO - NEJDŘÍV HO PŘESUŇ
+SOMEONE ELSE CHANGED THE CHART - CANCEL TO SEE THEIRS|STRUKTURU ZMĚNIL NĚKDO JINÝ - ZRUŠ ÚPRAVY A UVIDÍŠ JEHO VERZI
+DAYS IN THE ORG|DNY V ORG
+OPS ATTENDED|ÚČASTI NA OPERACÍCH
+OPS LED|VEDENÉ OPERACE
+BEACONS ANSWERED|VYSLYŠENÉ SIGNÁLY
+CONTRACTS COMPLETED|SPLNĚNÉ KONTRAKTY
+Counts itself: since they joined|Počítá se samo: od vstupu do org
+Counts itself: they said GOING and were in the op party|Počítá se samo: potvrzená účast a přítomnost ve skupině operace
+Counts itself: an op they posted, with others in its party|Počítá se samo: vypsaná operace, ve skupině byli i další
+Counts itself: they really reached someone who called (not friends or org mates)|Počítá se samo: skutečně dorazil k tomu, kdo volal (přátelé a členové org se nepočítají)
+Counts itself: only for members who share it|Počítá se samo: jen u členů, kteří to sdílejí
+Counts itself: since you joined|Počítá se samo: od tvého vstupu do org
+Counts itself: say GOING and be in the op party|Počítá se samo: potvrď účast a buď ve skupině operace
+Counts itself: an op you post, with others in its party|Počítá se samo: operace, kterou vypíšeš, s dalšími ve skupině
+Counts itself: really reach someone who called (not friends or org mates)|Počítá se samo: skutečně doraz k tomu, kdo volal (přátelé a členové org se nepočítají)
+Counts itself: once you share it, below the steps|Počítá se samo: jakmile to začneš sdílet, dole pod kroky
+NOBODY, THEY TICK IT|NIKDO, ODŠKRTNE SI SÁM
+WHO THEY REPORT TO|NADŘÍZENÝ
+ANY OFFICER|KTERÝKOLI DŮSTOJNÍK
+ONLY THE LEADER|JEN VŮDCE
+NOT NEEDED|NENÍ POTŘEBA
+A NOTE OR LINK|POZNÁMKA NEBO ODKAZ
+POSTED IN DISCORD|ZVEŘEJNĚNO NA DISCORDU
+Read the org rules|Přečti si pravidla org
+Say hi in voice chat|Pozdrav v hlasovém chatu
+Fly with an officer|Zaleť si s důstojníkem
+Help a new member|Pomoz novému členovi
+ANYTHING|COKOLI
+OPS|OPERACE
+You write it, you count it.|Ty to napíšeš, ty to počítáš.
+Counts itself: ops that happened, two or more in the party.|Počítá se samo: operace, které proběhly, ve skupině dva a více.
+Counts itself.|Počítá se samo.
+Counts itself, from members who share it.|Počítá se samo, od členů, kteří to sdílejí.
+OF {#}|Z {#}
+OF {#} OPS|Z {#} OPERACÍ
+OF {#} BEACONS|Z {#} SIGNÁLŮ
+OF {#} CONTRACTS|Z {#} KONTRAKTŮ
+NEW OP|NOVÁ OPERACE
+OP CHANGED OR CANCELLED|OPERACE ZMĚNĚNA NEBO ZRUŠENA
+OP STARTING SOON|OPERACE BRZY ZAČNE
+NEW ORG GOAL|NOVÝ CÍL ORG
+ORG GOAL REACHED|CÍL ORG SPLNĚN
+SOMEONE JOINED|NĚKDO SE PŘIDAL
+SOMEONE PROMOTED|NĚKDO BYL POVÝŠEN
+SOMEONE LEFT|NĚKDO ODEŠEL
+NEW APPLICATION|NOVÁ PŘIHLÁŠKA
+MEMBER REMOVED|ČLEN ODEBRÁN
+MEMBER BANNED|ČLEN ZABANOVÁN
+LEADERS ONLY|JEN VŮDCI
+NO END DATE|BEZ KONCE
+TIME'S UP|ČAS VYPRŠEL
+ENDS SOON|BRZY KONČÍ
+{#} HOURS LEFT|ZBÝVÁ HODIN: {#}
+{#} DAYS LEFT|ZBÝVÁ DNÍ: {#}
+THE LEADER|VŮDCE
+THE LEADER ⟳|VŮDCE ⟳
+~{#} × {} OR HIGHER|{#} × {} NEBO VYŠŠÍ
+~{} OR HIGHER ⟳|{} NEBO VYŠŠÍ ⟳
+~{} OR HIGHER|{} NEBO VYŠŠÍ
+WHOLE ORG|CELÁ ORG
+✓ MARK IT DONE|✓ OZNAČIT JAKO SPLNĚNÝ
++1 I DID ONE|+1 MÁM DALŠÍ
+NOT DONE AFTER ALL|PŘECE JEN NESPLNĚNO
+CHANGE|ZMĚNIT
+✓ JUST POSTED|✓ PRÁVĚ ZVEŘEJNĚNO
+✓ DONE TOGETHER|✓ SPLNĚNO SPOLEČNĚ
+NOT DONE YET|ZATÍM NESPLNĚNO
+~BY {} · THEY KEEP COUNT|AUTOR: {} · POČÍTÁ TO AUTOR
+~BY {} · ANYONE CAN ADD TO IT|AUTOR: {} · PŘIDAT MŮŽE KDOKOLI
+~BY {} · COUNTS ITSELF|AUTOR: {} · POČÍTÁ SE SAMO
+~BY {} · LAST: {}|AUTOR: {} · NAPOSLEDY: {}
+CHANGE THIS GOAL|ZMĚNIT TENTO CÍL
+WHO IS IT FOR?|PRO KOHO JE?
+THE WHOLE ORG|CELÁ ORG
+Branches you add on the org chart show here too.|Divize, které přidáš ve struktuře org, se ukážou i tady.
+WHAT KIND?|JAKÝ DRUH?
+WHAT IS THE GOAL?|JAKÝ JE CÍL?
+NAME (OPTIONAL)|NÁZEV (NEPOVINNÝ)
+HOW MANY?|KOLIK?
+A NUMBER|ČÍSLO
+NO NUMBER, JUST DONE OR NOT|BEZ ČÍSLA, JEN SPLNĚNO NEBO NE
+WHO ADDS TO IT?|KDO PŘIDÁVÁ?
+ONLY WHO CAN SET GOALS|JEN KDO MŮŽE NASTAVOVAT CÍLE
+ANY MEMBER|KTERÝKOLI ČLEN
+UNTIL WHEN?|DO KDY?
+AS IT IS|BEZE ZMĚNY
+1 WEEK|1 TÝDEN
+2 WEEKS|2 TÝDNY
+1 MONTH|1 MĚSÍC
+DAYS…|DNY…
+DAYS|DNY
+MORE ABOUT IT|VÍCE O CÍLI
+WHAT EVERYONE WILL SEE|CO UVIDÍ VŠICHNI
+ONE MOMENT…|MOMENT…
+SAVE THE CHANGES|ULOŽIT ZMĚNY
+POST THIS GOAL|ZVEŘEJNIT CÍL
+e.g. Sell 20 boxes of quantanium|např. Prodat 20 beden quantania
+Optional: how, where, or what everyone gets for it|Nepovinné: jak, kde nebo co z toho všichni budou mít
+Your goal|Tvůj cíl
+~{#} ops|Operace: {#}
+~{#} beacons answered|Vyslyšené signály: {#}
+~{#} contracts completed|Splněné kontrakty: {#}
++ NEW ORG GOAL|+ NOVÝ CÍL ORG
+GOALS YOU ALL WORK ON TOGETHER. EVERY MEMBER SEES THEM|CÍLE, NA KTERÝCH PRACUJETE SPOLEČNĚ. VIDÍ JE KAŽDÝ ČLEN
+WHAT YOUR ORG IS WORKING ON TOGETHER|NA ČEM TVOJE ORG SPOLEČNĚ PRACUJE
+NO GOALS RIGHT NOW|TEĎ ŽÁDNÉ CÍLE
+POST ONE FOR THE WHOLE ORG OR FOR A BRANCH, AND WATCH IT FILL UP AS PEOPLE PLAY.|ZVEŘEJNI CÍL PRO CELOU ORG NEBO PRO DIVIZI A SLEDUJ, JAK SE HRANÍM PLNÍ.
+WHEN YOUR LEADERS POST ONE, IT SHOWS HERE.|AŽ TVOJI VŮDCI NĚJAKÝ ZVEŘEJNÍ, UKÁŽE SE TADY.
+FINISHED LATELY|NEDÁVNO SPLNĚNÉ
+YOU LEAD THE ORG, SO THERE IS NO NEXT RANK FOR YOU.|VEDEŠ ORG, DALŠÍ HODNOST UŽ PRO TEBE NENÍ.
+THE NEXT RANK UP IS THE LEADER'S OWN. THEY HAND IT OVER THEMSELVES.|DALŠÍ HODNOST PATŘÍ VŮDCI. PŘEDÁVÁ JI JEN ON SÁM.
+NO GOALS FOR YOUR RANK YET. ADD THEM IN SET UP.|PRO TVOU HODNOST ZATÍM NEJSOU CÍLE. PŘIDEJ JE V ČÁSTI PRAVIDLA.
+YOUR LEADERS HAVEN'T SET ANY GOALS FOR YOUR RANK.|TVOJI VŮDCI PRO TVOU HODNOST NENASTAVILI ŽÁDNÉ CÍLE.
+~✓ SIGNED OFF BY {}|✓ POTVRZENO: {}
+✓ DONE|✓ SPLNĚNO
+~WAITING FOR {}|ČEKÁ SE NA: {}
+TAKE BACK|VZÍT ZPĚT
+ASK FOR SIGN-OFF|POŽÁDAT O POTVRZENÍ
+Add one each time you do it|Pokaždé, když to uděláš, přidej jeden
+Tick it when you have|Až to budeš mít, odškrtni to
+~Add one each time you do it, then {} signs it off|Pokaždé, když to uděláš, přidej jeden, pak to potvrdí {}
+Who you report to signs it off|Potvrdí to tvůj nadřízený
+The leader signs it off|Potvrdí to vůdce
+An officer signs it off|Potvrdí to důstojník
+~{} signs it off|Potvrdí to {}
+needs a note or link|vyžaduje poznámku nebo odkaz
+post your proof in Discord first|nejdřív zveřejni důkaz na Discordu
+What did you do? Add a link if you have one|Co se podařilo? Máš-li odkaz, přidej ho
+DO THE GOAL|SPLŇ CÍL
+DO ALL {#} GOALS|SPLŇ VŠECHNY CÍLE ({#})
+DO ANY {#} OF THE {#} GOALS|SPLŇ LIBOVOLNÉ CÍLE: {#} Z {#}
+~{#} of {#} done|splněno {#} z {#}
+ASK FOR IT|POŽÁDAT
+TAKE IT BACK|VZÍT ZPĚT
+~ASK TO BE {}|POŽÁDAT O HODNOST {}
+NOT YET|JEŠTĚ NE
+THE LEADER SAYS YES|VŮDCE ŘEKNE ANO
+~{#} × {} OR HIGHER SAYS YES|{#} × {} NEBO VYŠŠÍ ŘEKNE ANO
+~{#} × {} OR HIGHER SAY YES|{#} × {} NEBO VYŠŠÍ ŘEKNOU ANO
+They have been told. You get a message.|Dostali zprávu. Dáme ti vědět.
+By itself, the moment the goals are done|Samo, jakmile budou cíle splněné
+HOW YOU GET THERE|JAK SE TAM DOSTANEŠ
+YOU REPORT TO|TVŮJ NADŘÍZENÝ
+SIGN IT OFF|POTVRDIT
+~WANTS TO BE {}|CHCE HODNOST {}
+PROMOTE|POVÝŠIT
+✓ YOU SAID YES|✓ TVOJE ANO PLATÍ
+WAITING FOR SOMEONE ELSE|ČEKÁ SE NA NĚKOHO DALŠÍHO
+~{#} of {#} goals done|splněné cíle: {#} z {#}
+~step {#} of {#}: the leader|krok {#} z {#}: vůdce
+~step {#} of {#}: {#} × {} or higher|krok {#} z {#}: {#} × {} nebo vyšší
+~yes from {}|ano: {}
+Their proof is posted in Discord|Důkaz je zveřejněný na Discordu
+WAITING FOR AN ANSWER|ČEKÁ NA ODPOVĚĎ
+ALL CLEAR|VŠE VYŘÍZENO
+NOBODY IS WAITING FOR YOU.|NIKDO NA TEBE NEČEKÁ.
+EVERYONE'S PROGRESS|POSTUP VŠECH
+Find a member|Najít člena
+ALMOST THERE|UŽ SKORO
+~READY FOR {}|PŘIPRAVENO NA {}
+NO GOALS FOR THIS RANK|PRO TUTO HODNOST NEJSOU CÍLE
+TICK IT OFF|ODŠKRTNOUT
+~REPORTS TO {}|NADŘÍZENÝ: {}
+SHOW MORE|ZOBRAZIT VÍCE
+{#} LEFT|ZBÝVÁ {#}
+NOBODY BY THAT NAME BELOW YOUR RANK|POD TVOU HODNOSTÍ NIKDO TOHO JMÉNA NENÍ
+NOBODY HERE|NIKDO TU NENÍ
+COULD NOT GET THAT. TRY AGAIN|NEPODAŘILO SE NAČÍST. ZKUS TO ZNOVU
+NO RANKS BELOW YOURS TO SET|POD TVOU HODNOSTÍ NENÍ CO NASTAVIT
+GOALS LEAD FROM ONE RANK TO THE NEXT. THE LAST STEP, TO LEADER, IS ALWAYS HANDED OVER.|CÍLE VEDOU OD JEDNÉ HODNOSTI K DALŠÍ. POSLEDNÍ KROK, NA VŮDCE, SE VŽDY PŘEDÁVÁ OSOBNĚ.
+WHICH PROMOTION?|KTERÉ POVÝŠENÍ?
+● LIVE|● AKTIVNÍ
+{#} GOAL|CÍLE: {#}
+{#} GOALS|CÍLE: {#}
+○ NOTHING SET|○ NIC NENASTAVENO
+FOR THE WHOLE ORG|PRO CELOU ORG
+SHOW A CARD WHEN PROMOTED|PŘI POVÝŠENÍ UKÁZAT KARTU
+BUDDY FOR NEW MEMBERS|PARŤÁK PRO NOVÉ ČLENY
+Whoever a new member reports to gets one message to say hi.|Nadřízený nového člena dostane jednu zprávu, ať ho pozdraví.
+DONE OR NOT|SPLNĚNO NEBO NE
+They tick it themselves|Odškrtne si to sám
+Who they report to signs it off|Potvrdí to jeho nadřízený
+Only the leader signs it off|Potvrdí to jen vůdce
+Any officer signs it off|Potvrdí to kterýkoli důstojník
+with a note or link|s poznámkou nebo odkazem
+proof posted in Discord|důkaz zveřejněný na Discordu
+✓ SAVED|✓ ULOŽENO
+~EVERY {} SEES THIS NOW|{}: TEĎ TO VIDÍ VŠICHNI
+TAP AGAIN TO REMOVE THEM ALL|KLEPNI ZNOVU PRO ODEBRÁNÍ VŠECH
+~{} BECOMES {} WHEN THIS IS DONE, BY ITSELF.|Z HODNOSTI {} NA {}: SAMO, AŽ BUDE SPLNĚNO.
+~{} BECOMES {} WHEN THIS IS DONE AND THEY ASK.|Z HODNOSTI {} NA {}: AŽ BUDE SPLNĚNO A ČLEN POŽÁDÁ.
+~{} BECOMES {} WHEN THIS IS DONE AND {} SAYS YES.|Z HODNOSTI {} NA {}: AŽ BUDE SPLNĚNO A {} ŘEKNE ANO.
+~{} BECOMES {} WHEN THIS IS DONE AND {} SAY YES.|Z HODNOSTI {} NA {}: AŽ BUDE SPLNĚNO A {} ŘEKNOU ANO.
+~{} BECOMES {} WHEN ALL {#} ARE DONE, BY ITSELF.|Z HODNOSTI {} NA {}: SAMO, AŽ BUDOU SPLNĚNY VŠECHNY CÍLE ({#}).
+~{} BECOMES {} WHEN ALL {#} ARE DONE AND THEY ASK.|Z HODNOSTI {} NA {}: AŽ BUDOU SPLNĚNY VŠECHNY CÍLE ({#}) A ČLEN POŽÁDÁ.
+~{} BECOMES {} WHEN ALL {#} ARE DONE AND {} SAYS YES.|Z HODNOSTI {} NA {}: AŽ BUDOU SPLNĚNY VŠECHNY CÍLE ({#}) A {} ŘEKNE ANO.
+~{} BECOMES {} WHEN ALL {#} ARE DONE AND {} SAY YES.|Z HODNOSTI {} NA {}: AŽ BUDOU SPLNĚNY VŠECHNY CÍLE ({#}) A {} ŘEKNOU ANO.
+~{} BECOMES {} WHEN ANY {#} OF {#} ARE DONE, BY ITSELF.|Z HODNOSTI {} NA {}: SAMO, AŽ BUDE SPLNĚNO LIBOVOLNÝCH {#} Z {#}.
+~{} BECOMES {} WHEN ANY {#} OF {#} ARE DONE AND THEY ASK.|Z HODNOSTI {} NA {}: AŽ BUDE SPLNĚNO LIBOVOLNÝCH {#} Z {#} A ČLEN POŽÁDÁ.
+~{} BECOMES {} WHEN ANY {#} OF {#} ARE DONE AND {} SAYS YES.|Z HODNOSTI {} NA {}: AŽ BUDE SPLNĚNO LIBOVOLNÝCH {#} Z {#} A {} ŘEKNE ANO.
+~{} BECOMES {} WHEN ANY {#} OF {#} ARE DONE AND {} SAY YES.|Z HODNOSTI {} NA {}: AŽ BUDE SPLNĚNO LIBOVOLNÝCH {#} Z {#} A {} ŘEKNOU ANO.
+^{}, THEN {}|{}, PAK {}
+NOT SAVED YET|ZATÍM NEULOŽENO
+CHANGING|ÚPRAVA
+~{}S DON'T SEE THIS UNTIL YOU SAVE|{}: UVIDÍ TO, AŽ TO ULOŽÍŠ
+~WHAT DOES A {} DO TO BECOME {}?|Z HODNOSTI {} NA {}: CO JE POTŘEBA?
+WHO CHECKS IT?|KDO TO KONTROLUJE?
+PROOF?|DŮKAZ?
+JUST DONE OR NOT|JEN SPLNĚNO NEBO NE
+ADD YOUR OWN|PŘIDEJ VLASTNÍ
++ WRITE ONE|+ NAPSAT CÍL
+ADD ONE THE APP COUNTS|PŘIDEJ CÍL, KTERÝ POČÍTÁ APLIKACE
+Nobody has to say yes. They move up the moment the goals are done.|Nikdo nemusí říct ano. Povýšení přijde ve chvíli, kdy jsou cíle splněné.
+FIRST|NEJDŘÍV
+THEN|PAK
+Nobody has to say yes: they ask, and they're up.|Nikdo nemusí říct ano: stačí požádat a je povýšeno.
++ THEN SOMEONE ELSE|+ PAK NĚKDO DALŠÍ
++ SOMEONE SAYS YES|+ NĚKDO ŘEKNE ANO
+Tap a rank to change it. The leader's yes is always enough.|Klepnutím na hodnost ji změníš. Ano od vůdce vždy stačí.
+Nothing yet. Pick from below: the counted ones look after themselves, your own can be anything.|Zatím nic. Vyber níže: počítané cíle se hlídají samy, vlastní může být cokoli.
+HOW MANY OF THEM?|KOLIK Z NICH?
+ANY…|JEN NĚKTERÉ…
+All of them.|Všechny.
+WHO SAYS YES?|KDO ŘEKNE ANO?
+PEOPLE DO|LIDÉ
+NOBODY, BY ITSELF|NIKDO, SAMO
+What do they have to do?|Co mají udělat?
+MY PROMOTION|MOJE POVÝŠENÍ
+REVIEW|POSOUZENÍ
+SET UP|PRAVIDLA
+IT'S ALL YOUR CHOICE. LEAVE A STEP EMPTY AND PROMOTING WORKS AS IT DOES NOW|JE TO JEN NA TOBĚ. NECH KROK PRÁZDNÝ A POVYŠOVÁNÍ FUNGUJE JAKO DOSUD
+SIGN THINGS OFF, AND SEE HOW ANYONE IS DOING|POTVRZUJ SPLNĚNÉ A SLEDUJ, JAK SI KDO VEDE
+ONLY YOU AND WHOEVER SIGNS OFF SEE THIS|VIDÍŠ TO JEN TY A TI, KDO POTVRZUJÍ
+YOU'VE BEEN PROMOTED|MÁŠ POVÝŠENÍ
+LEADERS CHANNEL|KANÁL VŮDCŮ
+ORG CHANNEL|KANÁL ORG
+FOR A CHANNEL ONLY YOUR OFFICERS CAN READ: WHO JOINED, LEFT, APPLIED, WAS REMOVED.|PRO KANÁL, KTERÝ ČTOU JEN DŮSTOJNÍCI: KDO SE PŘIDAL, ODEŠEL, PŘIHLÁSIL SE, BYL ODEBRÁN.
+FOR A CHANNEL EVERYONE READS: OPS AND GOOD NEWS.|PRO KANÁL, KTERÝ ČTOU VŠICHNI: OPERACE A DOBRÉ ZPRÁVY.
+● CONNECTED|● PŘIPOJENO
+○ NOT CONNECTED|○ NEPŘIPOJENO
+● PAUSED: SEND A TEST POST|● POZASTAVENO: POŠLI ZKOUŠKU
+● STOPPED: DISCORD REFUSED THE LINK|● ZASTAVENO: DISCORD ODKAZ ODMÍTL
+Paste the webhook link from Discord|Vlož odkaz na webhook z Discordu
+REPLACE|NAHRADIT
+CONNECT|PŘIPOJIT
+SEND A TEST POST|POSLAT ZKOUŠKU
+REPLACE LINK|NAHRADIT ODKAZ
+DISCONNECT|ODPOJIT
+HOW TO GET A LINK|JAK ZÍSKAT ODKAZ
+IN DISCORD: THE CHANNEL'S SETTINGS › INTEGRATIONS › WEBHOOKS › NEW WEBHOOK › COPY URL. ANYONE WITH THAT LINK CAN POST THERE, SO PASTE IT ONLY HERE.|NA DISCORDU: NASTAVENÍ KANÁLU › INTEGRACE › WEBHOOKY › NOVÝ WEBHOOK › KOPÍROVAT URL. S TÍMTO ODKAZEM TAM MŮŽE PSÁT KDOKOLI, PROTO HO VKLÁDEJ JEN SEM.
+WHAT GOES WHERE|CO KAM PŮJDE
+ONE WAY: THE APP TELLS DISCORD, NOTHING COMES BACK|JEDNOSMĚRNĚ: APLIKACE PÍŠE NA DISCORD, ZPÁTKY NIC NEJDE
+LEADERS|VŮDCI
+HOW A POST LOOKS|JAK VYPADÁ PŘÍSPĚVEK
+IT NEVER PINGS ANYONE. A CHANGED OP CHANGES ITS OWN POST. AN APPLICATION SENDS THE NAME ONLY. TEN POSTS A MINUTE AT MOST. IF DISCORD REFUSES A LINK THE FEED STOPS AND TELLS YOU. A NEW LINK SHOWS IN ORG ACTIVITY, SO NOBODY CAN MOVE IT QUIETLY.|NIKDY NIKOHO NEOZNAČÍ. ZMĚNĚNÁ OPERACE UPRAVÍ SVŮJ PŘÍSPĚVEK. Z PŘIHLÁŠKY SE POSÍLÁ JEN JMÉNO. NEJVÝŠ DESET PŘÍSPĚVKŮ ZA MINUTU. KDYŽ DISCORD ODKAZ ODMÍTNE, POSÍLÁNÍ SE ZASTAVÍ A DÁ TI VĚDĚT. NOVÝ ODKAZ SE UKÁŽE V AKTIVITĚ ORG, TAKŽE HO NIKDO NEZMĚNÍ POTAJÍ.
+NOT SAVED YET: IT WAITS FOR YOU IN SET UP|ZATÍM NEULOŽENO: ČEKÁ NA TEBE V ČÁSTI PRAVIDLA
+NOT SHARED ANY MORE|UŽ SE NESDÍLÍ
+SHARING FROM NOW ON|OD TEĎ SE SDÍLÍ
+ASKED - YOU'LL GET A MESSAGE|POŽÁDÁNO - PŘIJDE TI ZPRÁVA
+YOU'RE UP!|MÁŠ VYŠŠÍ HODNOST!
+SIGNED OFF|POTVRZENO
+PROMOTED|POVÝŠENO
+YOUR YES IS IN|TVOJE ANO JE ZAPSANÉ
+THEY'VE BEEN TOLD: NOT YET|DOSTAL ZPRÁVU: JEŠTĚ NE
+WRITE WHAT THE GOAL IS FIRST|NEJDŘÍV NAPIŠ, CO JE CÍLEM
+POSTED: EVERYONE SEES IT NOW|ZVEŘEJNĚNO: TEĎ TO VIDÍ VŠICHNI
+NOT SAVED YET: TAP AGAIN TO DROP YOUR CHANGES|ZATÍM NEULOŽENO: KLEPNI ZNOVU PRO ZAHOZENÍ ZMĚN
+ONE OF YOUR GOALS HAS NO WORDS YET|JEDEN Z TVÝCH CÍLŮ JEŠTĚ NEMÁ TEXT
+SAVED: THEY SEE IT NOW|ULOŽENO: TEĎ TO VIDÍ
+NO GOALS FOR THAT STEP NOW|TENTO KROK TEĎ NEMÁ CÍLE
+PASTE THE LINK FIRST|NEJDŘÍV VLOŽ ODKAZ
+CONNECTED - SEND A TEST POST|PŘIPOJENO - POŠLI ZKOUŠKU
+DISCONNECTED|ODPOJENO
+SENT - LOOK IN DISCORD|ODESLÁNO - PODÍVEJ SE NA DISCORD
+THAT IS NOT A DISCORD WEBHOOK LINK|TOHLE NENÍ ODKAZ NA DISCORD WEBHOOK
+DISCORD DOES NOT KNOW THAT LINK|DISCORD TENTO ODKAZ NEZNÁ
+DISCORD DID NOT ANSWER - TRY AGAIN|DISCORD NEODPOVĚDĚL - ZKUS TO ZNOVU
+ONE TEST A MINUTE|JEDNA ZKOUŠKA ZA MINUTU
+POP OUT ⧉|ODEPNOUT ⧉
++ ADD A RANK|+ PŘIDAT HODNOST
++ ADD ROLE|+ PŘIDAT ROLI
++ INVITE A FRIEND|+ POZVAT PŘÍTELE
+ACCEPT & INVITE|PŘIJÍMAT A ZVÁT
+REMOVE MEMBERS|ODEBÍRAT ČLENY
+BAN|BANOVAT
+PROMOTE & DEMOTE|POVYŠOVAT A DEGRADOVAT
+SET ROLES|NASTAVOVAT ROLE
+POST OPS|VYPISOVAT OPERACE
+EDIT ANY OP|UPRAVIT KAŽDOU OPERACI
+ORG BEACON|SIGNÁL ORG
+ORG LFG|LFG ORG
+ORG ACTIVITY|AKTIVITA ORG
+JOIN ONE AS AN AFFILIATE|PŘIDEJ SE JAKO PŘIDRUŽENÝ ČLEN
+AS YOUR MAIN ORG|JAKO TVOJE HLAVNÍ ORG
+RANK|HODNOST
+RANK NAME|NÁZEV HODNOSTI
+ROLE|ROLE
+NO ROLE|BEZ ROLE
+ROLE TYPES|TYPY ROLÍ
+RIGHT NOW|PRÁVĚ TEĎ
+JOINED|ČLENEM OD
+FOUNDER|ZAKLADATEL
+MANAGE|SPRAVOVAT
+SET ROLE…|NASTAVIT ROLI…
+MAKE LEADER|JMENOVAT VŮDCEM
+SAVE RANKS|ULOŽIT HODNOSTI
+UNDO CHANGES|VRÁTIT ZMĚNY
+RANKS SAVED|HODNOSTI ULOŽENY
+EVERY RANK NEEDS A NAME|KAŽDÁ HODNOST POTŘEBUJE NÁZEV
+ALL {#}|VŠICHNI {#}
+ONLINE {#}|ONLINE {#}
+{#} OPS|OPERACE: {#}
+~LAST SEEN {} AGO|NAPOSLEDY PŘED {}
+REMOVE FROM ORG|ODEBRAT Z ORG
+BAN FROM ORG…|ZABANOVAT V ORG…
+Search members|Hledat členy
+A new role, e.g. Torpedo tech|Nová role, např. Torpédový technik
+ADD YOUR ORG'S OWN ROLES - GIVE THEM WITH SET ROLE… ON A MEMBER|PŘIDEJ VLASTNÍ ROLE SVÉ ORG - PŘIDĚLÍŠ JE U ČLENA PŘES NASTAVIT ROLI…
+THE TOP RANK IS THE LEADER'S AND HOLDS EVERY RIGHT. NEW MEMBERS START AT THE BOTTOM ONE. A RANK YOU TAKE AWAY MOVES ITS PEOPLE TO THE BOTTOM.|NEJVYŠŠÍ HODNOST PATŘÍ VŮDCI A MÁ VŠECHNA PRÁVA. NOVÍ ČLENOVÉ ZAČÍNAJÍ NA NEJNIŽŠÍ. KDYŽ HODNOST ODEBEREŠ, JEJÍ LIDÉ SE PŘESUNOU NA NEJNIŽŠÍ.
+ONLY THE LEADER CHANGES RANKS AND RIGHTS. NOBODY CAN ACT ON SOMEONE OF THEIR OWN RANK OR HIGHER.|HODNOSTI A PRÁVA MĚNÍ JEN VŮDCE. NIKDO NEMŮŽE ZASAHOVAT U ČLENA SE STEJNOU NEBO VYŠŠÍ HODNOSTÍ.
+NOTHING YOU CAN CHANGE - THEY ARE YOUR RANK OR HIGHER|NENÍ CO MĚNIT - MÁ STEJNOU NEBO VYŠŠÍ HODNOST NEŽ TY
+TAP A NAME FOR THEIR CARD|KLEPNI NA JMÉNO PRO KARTU HRÁČE
+NOBODY TO SHOW|NENÍ KOHO ZOBRAZIT
+GOING|PŘIJDU
+MAYBE|MOŽNÁ
+CAN'T MAKE IT|NEMŮŽU
+Counts itself. Friends and org mates don't count.|Počítá se samo. Přátelé a členové org se nepočítají.
+~SHARE MY COMPLETED CONTRACTS WITH {}|SDÍLET MÉ DOKONČENÉ KONTRAKTY S ORG {}
+Only the total is sent, from when you turned it on. Whoever signs off promotions can see it. Turn it off any time.|Posílá se jen součet, a to od chvíle zapnutí. Vidí ho ti, kdo potvrzují povýšení. Vypnout to můžeš kdykoli.
+Off: contracts don't count for you until you turn it on. Only the total is sent, and whoever signs off promotions can see it.|Vypnuto: kontrakty se ti nepočítají, dokud to nezapneš. Posílá se jen součet a vidí ho ti, kdo potvrzují povýšení.
+SOMEONE SHARED A LOCATION|NĚKDO SDÍLEL POLOHU
+YOUR DISCORD STAYS YOURS|TVŮJ DISCORD ZŮSTÁVÁ TVŮJ
+THIS LINK CAN ONLY POST TO THAT ONE CHANNEL. IT CAN'T READ MESSAGES, SEE MEMBERS OR CHANGE YOUR SERVER. IT'S STORED SCRAMBLED, NEVER SHOWN TO ANYONE, AND USED ONLY FOR WHAT YOU TICK. DELETE THE WEBHOOK IN DISCORD AND IT STOPS STRAIGHT AWAY.|TENTO ODKAZ UMÍ JEN PSÁT DO TOHO JEDNOHO KANÁLU. NEMŮŽE ČÍST ZPRÁVY, VIDĚT ČLENY ANI MĚNIT TVŮJ SERVER. UKLÁDÁ SE ZAŠIFROVANĚ, NIKDY SE NIKOMU NEUKAZUJE A POUŽÍVÁ SE JEN NA TO, CO ZAŠKRTNEŠ. SMAŽ WEBHOOK V DISCORDU A HNED TO PŘESTANE.
+THE DISCORD FEED IS NOT SWITCHED ON YET|PROPOJENÍ S DISCORDEM ZATÍM NENÍ ZAPNUTÉ
 `,FIRST={terms:"NEŽ ZAČNEŠ",screen:"OBRAZOVKA",sign:"PŘIHLÁŠENÍ",alerts:"OZNÁMENÍ",lang:"JAZYK",langAuto:"Vybráno podle jazyka Windows. Kdykoli ho změníš v Nastavení > JAZYK.",langNote:"Kdykoli ho změníš v Nastavení > JAZYK.",screenTitle:"KDE SE MÁ ZOBRAZIT?",screenSub:"Tvoje obrazovky tak, jak je má uspořádané Windows. Vyber jednu a pak, jak se na ní aplikace zobrazí.",yourScreens:"TVOJE OBRAZOVKY",identify:"ROZPOZNAT · UKÁZAT ČÍSLA",suggestNote:"Doporučení: obrazovka 32:9 s rozlišením 2560 × 720 (Xeneon Edge), pak obrazovka 32:9, která není tvoje hlavní. Bez obrazovky 32:9 plovoucí okno.",howOn:"JAK SE ZOBRAZÍ NA OBRAZOVCE {n}",fill:"VYPLNIT OBRAZOVKU",fillSub:"Celý dashboard od okraje k okraji. Nejlepší na dotykové obrazovce 32:9 vedle hry. COCKPIT LOCK na ni nepustí myš.",float:"PLOVOUCÍ OKNO",floatSub:"Okno, které můžeš přesouvat, měnit mu velikost a připnout ho nad hru. Nejlepší s jednou obrazovkou nebo s obrazovkou, kterou používáš i na jiné věci.",mainWarn:"Tohle je tvoje hlavní obrazovka. Když ji vyplníš, zakryješ hru: zvol PLOVOUCÍ OKNO nebo jinou obrazovku.",orientTitle:"HORIZONTÁLNĚ, NEBO VERTIKÁLNĚ",wide:"HORIZONTÁLNÍ",upright:"VERTIKÁLNÍ",orientNote:"Vertikální udělá okno aplikace vysoké: u kraje velké obrazovky, nebo přes celou obrazovku postavenou na výšku. Kdykoli to změníš v Nastavení > OBRAZOVKA.",signTitle:"PŘIHLAS SE PRO KOMUNITNÍ FUNKCE",signSub:"Všechno ostatní funguje i bez toho: PĚŠKY, LET, VOZIDLO, MFD a KLÁVESY.",friends:"PŘÁTELÉ",friendsSub:"Uvidíš, kdo je online a kde, a můžeš přidávat lidi. Seznam se přenese i na jiné PC.",party:"SKUPINA",partySub:"Zdraví, lodě a štíty tvojí posádky.",lfg:"HLEDÁNÍ SKUPINY",lfgSub:"Najdi si posádku nebo nabídni vlastní skupinu.",orgs:"ORGANIZACE",orgsSub:"Přidej se k nějaké nebo založ vlastní na kartě ORG.",signNote:"Ostatní vidí tvoje jméno ze Star Citizen, načtené ze hry; Twitch nebo Discord se ukáže jen jako malá značka. Přihlášení se otevře v prohlížeči, takže aplikace nikdy neuvidí tvoje heslo. Server skupin si ukládá jen tvoje uživatelské číslo a jméno z Twitche nebo Discordu, tvůj kód přítele a seznam přátel.",signWith:"PŘIHLÁSIT SE PŘES",linkNote:"Když později použiješ oba, propojí se: jeden seznam přátel, jedna organizace.",skip:"POUŽÍVAT BEZ PŘIHLÁŠENÍ",skipNote:"Přátelé pak zůstanou na tomto PC. V Nastavení > KOMUNITA A ÚČET se můžeš přihlásit později nebo komunitní funkce vypnout.",signedIn:"PŘIHLÁŠENO ✓",finishBrowser:"DOKONČI V PROHLÍŽEČI",opensBrowser:"OTEVŘE PROHLÍŽEČ",loading:"NAČÍTÁNÍ…",alertsTitle:"OZNÁMENÍ NAD HROU",alertsSub:"Pozvánky, žádosti o přátelství a SOS signály vyskočí nahoře na obrazovce hry, ať víš, že máš odpovědět tady.",overGame:"NAD HROU",on:"ZAP.",off:"VYP.",size:"VELIKOST",small:"MALÁ",medium:"STŘEDNÍ",large:"VELKÁ",test:"TEST · UKÁZAT JEDNO TEĎ VE HŘE",alertsNote:"Nedá se na ně kliknout a nikdy ti nevezmou myš ani klávesnici. Hra musí běžet v režimu Borderless. Kdykoli to změníš v Nastavení > HERNÍ OVERLAY.",looks:"JAK TO VYPADÁ",sample:"<b>KESTREL</b> tě zve do skupiny · odpověz na obrazovce Spooner",offNote:"Nad hrou se nic neukáže. Pozvánky uvidíš dál v aplikaci.",accept:"SOUHLASÍM",acceptNext:"SOUHLASÍM · DALŠÍ",showHere:"ZOBRAZIT TADY",finish:"DOKONČIT",next:"DALŠÍ",back:"ZPĚT",stepOf:"KROK {i} Z {n}",changeScreen:"· KDYKOLI ZMĚNÍŠ V NASTAVENÍ > OBRAZOVKA NEBO PŘES TRAY IKONU",suggested:"DOPORUČENO",main:"HLAVNÍ",scrTitle:"Obrazovka {n}: {w} x {h}",scrMain:", tvoje hlavní obrazovka",toastSwitch:"PŘEPÍNÁNÍ - APLIKACE SE RESTARTUJE NA VYBRANÉ OBRAZOVCE",toastWaitSign:"APLIKACE SE PŘEPNE, AŽ DOKONČÍŠ PŘIHLÁŠENÍ",toastTest:"NAHOŘE NA HLAVNÍ OBRAZOVCE SE UKAZUJE TESTOVACÍ OZNÁMENÍ",termsBody:["Spooner Systems je neoficiální fanouškovský projekt: není spojený s Cloud Imperium ani Corsair a ani jedna z těchto firem ho neschvaluje ani nepodporuje, takže se na něj prosím neptej podpory CIG. Star Citizen, jeho lodě (včetně modelů), názvy a veškerý další herní obsah patří Cloud Imperium.","Je zdarma, nikdy nebude na prodej, je poskytován tak, jak je, a je to beta: používáš ho na vlastní riziko a dodržování podmínek Star Citizen je na tobě. Nastavení hry a klávesy mění, jen když stiskneš příslušná tlačítka, a klávesy mačká, jen když klepneš na tlačítko a Star Citizen je v popředí. Herní patch může některé části vyřadit z provozu. Data odesílá jen kvůli skupinám, přátelům, hledání skupiny, organizacím, hlášením, která se rozhodneš poslat, a kontrole aktualizací. Když zapneš NA JINÉM ZAŘÍZENÍ, zařízení, která přidáš ve své vlastní síti, mohou panel také zobrazit a mačkat jeho tlačítka, jakmile to povolíš.","Úplné podmínky a přesný seznam toho, co opouští tvoje PC, najdeš v souboru LICENSE ve složce aplikace. Je v angličtině a platí anglické znění podmínek. Tato poznámka zůstává v Nastavení > POMOC A AKTUALIZACE > O APLIKACI."]};

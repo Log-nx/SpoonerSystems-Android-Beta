@@ -802,6 +802,7 @@ NOT NOW|НЕ СЕЙЧАС
 TAP AGAIN|ЕЩЁ РАЗ
 COUPLED|СВЯЗАННЫЙ
 DECOUPLED|РАЗВЯЗАННЫЙ
+DECOUPLE|РАЗВЯЗАТЬ
 ON, BUT ALL VOICES ARE OFF|ВКЛ, НО ВСЕ ГОЛОСА ВЫКЛЮЧЕНЫ
 SIX IS THE MOST - TAP A FILLED STAR TO FREE A PLACE|МАКСИМУМ ШЕСТЬ - НАЖМИ НА ЗАКРАШЕННУЮ ЗВЕЗДУ, ЧТОБЫ ОСВОБОДИТЬ МЕСТО
 TAP A BUTTON TO ADD IT TO CONTROLS OR TAKE IT OFF|НАЖМИ НА КНОПКУ, ЧТОБЫ ДОБАВИТЬ ЕЁ В УПРАВЛЕНИЕ ИЛИ УБРАТЬ
@@ -838,6 +839,16 @@ NOT A BLUEPRINT LIST|ЭТО НЕ СПИСОК ЧЕРТЕЖЕЙ
 USE AN SCMDB OR SMART CITIZEN EXPORT|ВОЗЬМИ ЭКСПОРТ ИЗ SCMDB ИЛИ SMART CITIZEN
 THAT FILE COULD NOT BE READ|НЕ УДАЛОСЬ ПРОЧИТАТЬ ФАЙЛ
 SHIELDS DOWN|ЩИТЫ СБИТЫ
+LOW BOOST|МАЛО УСКОРЕНИЯ
+BOOST DEPLETED|УСКОРЕНИЕ ИСЧЕРПАНО
+SLIDE-OUT|ВЫДВИЖНАЯ
+LANDING CAMERA TAKEN OFF · EDIT LAYOUT PUTS IT BACK|ПОСАДОЧНАЯ КАМЕРА УБРАНА · ВЕРНУТЬ: ИЗМЕНИТЬ РАСКЛАДКУ
+THE LANDING CAMERA IS BACK ON THE SIDE|ПОСАДОЧНАЯ КАМЕРА СНОВА СБОКУ
+CLEAR ALL|ОЧИСТИТЬ ВСЁ
+TAP AGAIN TO CLEAR|НАЖМИТЕ ЕЩЁ РАЗ ДЛЯ ОЧИСТКИ
+CLEAR EVERY ALERT|ОЧИСТИТЬ ВСЕ ОПОВЕЩЕНИЯ
+REMOVES ALL YOUR SOUNDS AND LOADOUTS FROM THE APP. THE FILES ON YOUR PC STAY|УДАЛЯЕТ ИЗ ПРИЛОЖЕНИЯ ВСЕ ВАШИ ЗВУКИ И НАБОРЫ. ФАЙЛЫ НА ПК ОСТАНУТСЯ
+YOUR SOUNDS ARE CLEARED|ВАШИ ЗВУКИ УДАЛЕНЫ
 VOICE: {}|ГОЛОС: {}
 ONLY FOR THE GAME, NEVER THE DEMO|ТОЛЬКО ДЛЯ ИГРЫ, НЕ ДЛЯ ДЕМО
 PULL UP NEEDS THE RADAR TO SEE THE GROUND|ДЛЯ «ТЯНИ ВВЕРХ» РАДАР ДОЛЖЕН ВИДЕТЬ ЗЕМЛЮ
@@ -1599,6 +1610,12 @@ CREATE A BEACON|СОЗДАТЬ СИГНАЛ
 AVAILABLE|ДОСТУПНЫЕ
 MINE|МОИ
 SEND TO|КОМУ
+DESTINATION|ПУНКТ НАЗНАЧЕНИЯ
+EVERYONE WHO SEES YOUR BEACON SEES THIS|ЭТО УВИДЯТ ВСЕ, КТО ВИДИТ ВАШ МАЯК
+SEND BEACON|ОТПРАВИТЬ МАЯК
+SEND WITHOUT A DESTINATION|ОТПРАВИТЬ БЕЗ ПУНКТА НАЗНАЧЕНИЯ
+NO PLACE BY THAT NAME ON THE MAP|НА КАРТЕ НЕТ МЕСТА С ТАКИМ НАЗВАНИЕМ
+PICK A PLACE FROM THE LIST, OR CLEAR THE BOX|ВЫБЕРИТЕ МЕСТО ИЗ СПИСКА ИЛИ ОЧИСТИТЕ ПОЛЕ
 MY ORG|МОЯ ОРГ
 MY SERVER|МОЙ СЕРВЕР
 TAP AGAIN TO SEND|НАЖМИ ЕЩЁ РАЗ
@@ -2247,4 +2264,415 @@ YOUR BIO IS GONE|ВАШЕ БИО УДАЛЕНО
 KEEP IT CLEAN: ONE OF THOSE WORDS ISN'T ALLOWED|БЕЗ РУГАТЕЛЬСТВ: ОДНО ИЗ ЭТИХ СЛОВ ЗАПРЕЩЕНО
 CHANGE THE ICON|СМЕНИТЬ ЗНАЧОК
 Hauler by day, bounty hunter by night|Днём грузовой пилот, ночью охотник за головами
+# orgtr45: the org chart, goals, promotions and the Discord feed, and the words beside them (30 Dec)
+APPLICATIONS|ЗАЯВКИ
+RANKS & PERMISSIONS|РАНГИ И ПРАВА
+DIPLOMACY|ДИПЛОМАТИЯ
+BANS|БАНЫ
+ORG CHART|СТРУКТУРА ОРГИ
+SET GOALS|СТАВИТЬ ЦЕЛИ
+SIGN OFF GOALS|ПОДТВЕРЖДАТЬ ЦЕЛИ
+DISCORD FEED|ЛЕНТА DISCORD
+ORG GOALS|ЦЕЛИ ОРГИ
+PROMOTIONS|ПОВЫШЕНИЯ
+LIST|СПИСОК
+LEADS THE ORG|ЛИДЕР ОРГИ
+NOT ON THE CHART|НЕ В СТРУКТУРЕ
+SEE IN CHART|ПОКАЗАТЬ В СТРУКТУРЕ
+SEE IN CHART ▸|ПОКАЗАТЬ В СТРУКТУРЕ ▸
+REPORTS TO|РУКОВОДИТЕЛЬ
+CHANGING THE CHART|ИЗМЕНЕНИЕ СТРУКТУРЫ
++ ADD A BRANCH|+ ДОБАВИТЬ ОТДЕЛ
+AUTO-ARRANGE|АВТОРАССТАНОВКА
+ONLY REPORT TO A HIGHER RANK|ПОДЧИНЕНИЕ ТОЛЬКО БОЛЕЕ ВЫСОКОМУ РАНГУ
+{#} CHANGE NOT SAVED|НЕ СОХРАНЕНО ИЗМЕНЕНИЙ: {#}
+{#} CHANGES NOT SAVED|НЕ СОХРАНЕНО ИЗМЕНЕНИЙ: {#}
+DRAG SOMEONE ONTO WHO THEY REPORT TO|ПЕРЕТАЩИ УЧАСТНИКА НА ЕГО РУКОВОДИТЕЛЯ
+SAVE CHART|СОХРАНИТЬ СТРУКТУРУ
+SAVING…|СОХРАНЕНИЕ…
+TAP AGAIN TO DROP {#} CHANGE|НАЖМИ ЕЩЁ РАЗ, ЧТОБЫ СБРОСИТЬ ИЗМЕНЕНИЯ: {#}
+TAP AGAIN TO DROP {#} CHANGES|НАЖМИ ЕЩЁ РАЗ, ЧТОБЫ СБРОСИТЬ ИЗМЕНЕНИЯ: {#}
+◂ WHOLE CHART|◂ ВСЯ СТРУКТУРА
+{#} MEMBERS ·|УЧАСТНИКОВ: {#} ·
+· THIS ONE MADE ITSELF FROM YOUR RANKS: CHANGE IT TO MAKE IT YOURS|· СОЗДАНА АВТОМАТИЧЕСКИ ПО ВАШИМ РАНГАМ: ИЗМЕНИ ЕЁ ПОД СЕБЯ
+THIS ONE MADE ITSELF FROM YOUR RANKS: CHANGE IT TO MAKE IT YOURS|СОЗДАНА АВТОМАТИЧЕСКИ ПО ВАШИМ РАНГАМ: ИЗМЕНИ ЕЁ ПОД СЕБЯ
+· MADE FROM YOUR RANKS|· СОЗДАНА ПО ВАШИМ РАНГАМ
+MADE FROM YOUR RANKS|СОЗДАНА ПО ВАШИМ РАНГАМ
+· {#} BRANCH|· ОТДЕЛОВ: {#}
+· {#} BRANCHES|· ОТДЕЛОВ: {#}
+{#} NOT ON THE CHART|НЕ В СТРУКТУРЕ: {#}
+CHANGE THE CHART|ИЗМЕНИТЬ СТРУКТУРУ
+LEAD WANTED|НУЖЕН РУКОВОДИТЕЛЬ
+{#} PERSON|ЧЕЛОВЕК: {#}
+{#} PEOPLE|ЧЕЛОВЕК: {#}
+NAME ME|НАЗОВИ МЕНЯ
+UNDER|КОМУ ПОДЧИНЁН
+IN IT|СОСТАВ
+DIRECT REPORTS|ПРЯМЫЕ ПОДЧИНЁННЫЕ
+· {#} IN ALL|· ВСЕГО: {#}
+NOBODY IN IT YET|ЗДЕСЬ ПОКА НИКОГО
+NOBODY REPORTS TO THEM|ПОДЧИНЁННЫХ НЕТ
+MOVE UNDER…|ПОДЧИНИТЬ…
+NOBODY OF A HIGHER RANK IS LEFT|НИКОГО С БОЛЕЕ ВЫСОКИМ РАНГОМ НЕ ОСТАЛОСЬ
+TAKE OFF THE CHART|УБРАТЬ ИЗ СТРУКТУРЫ
+PLAYER CARD|КАРТОЧКА ИГРОКА
+YOUR ROLE ▸|ТВОЯ РОЛЬ ▸
+IN THE LIST ▸|В СПИСКЕ ▸
+THIS BRANCH|ЭТОТ ОТДЕЛ
+LOOKING FOR A LEAD|ИЩЕТ РУКОВОДИТЕЛЯ
+REMOVE THIS BRANCH|УДАЛИТЬ ЭТОТ ОТДЕЛ
+ITS PEOPLE MOVE UP TO WHO IT'S UNDER|ЕГО ЛЮДИ ПЕРЕЙДУТ НА УРОВЕНЬ ВЫШЕ
+~{} PUT THEMSELVES FORWARD|ЕСТЬ ЖЕЛАЮЩИЙ: {}
+TAKE MY NAME BACK|СНЯТЬ СВОЮ КАНДИДАТУРУ
+I'D LIKE TO LEAD IT|ХОЧУ РУКОВОДИТЬ
+BRANCH|ОТДЕЛ
+DRAG SOMEONE HERE TO TAKE THEM OFF|ПЕРЕТАЩИ СЮДА, ЧТОБЫ УБРАТЬ ИЗ СТРУКТУРЫ
+NOBODY MATCHES|НИКОГО НЕ НАЙДЕНО
+BRANCH NAME|НАЗВАНИЕ ОТДЕЛА
+Find someone|Найти участника
+LET GO: OFF THE CHART|ОТПУСТИ: УБРАТЬ ИЗ СТРУКТУРЫ
+~LET GO: UNDER {}|ОТПУСТИ - РУКОВОДИТЕЛЬ: {}
+GREEN: THEY CAN REPORT THERE|ЗЕЛЁНЫЙ: СЮДА МОЖНО
+ALREADY THERE|УЖЕ ЗДЕСЬ
+~{} IS UNDER THEM|{} НИЖЕ ПО СТРУКТУРЕ
+~{} ISN'T A HIGHER RANK|{}: РАНГ НЕ ВЫШЕ
+TAKEN BACK|ОТОЗВАНО
+YOUR LEADERS WILL SEE IT|ТВОИ ЛИДЕРЫ ЭТО УВИДЯТ
+CHART SAVED|СТРУКТУРА СОХРАНЕНА
+EVERY BRANCH NEEDS A NAME|КАЖДОМУ ОТДЕЛУ НУЖНО НАЗВАНИЕ
+~{} WOULD BREAK THAT RULE - MOVE THEM FIRST|{} НАРУШИТ ЭТО ПРАВИЛО - СНАЧАЛА СМЕНИ РУКОВОДИТЕЛЯ
+SOMEONE ELSE CHANGED THE CHART - CANCEL TO SEE THEIRS|КТО-ТО УЖЕ ИЗМЕНИЛ СТРУКТУРУ - НАЖМИ ОТМЕНУ, ЧТОБЫ УВИДЕТЬ
+DAYS IN THE ORG|ДНЕЙ В ОРГЕ
+OPS ATTENDED|ОПЕРАЦИЙ ПОСЕЩЕНО
+OPS LED|ОПЕРАЦИЙ ПРОВЕДЕНО
+BEACONS ANSWERED|СИГНАЛОВ ПРИНЯТО
+CONTRACTS COMPLETED|КОНТРАКТОВ ВЫПОЛНЕНО
+Counts itself: since they joined|Считается само: со дня вступления
+Counts itself: they said GOING and were in the op party|Считается само: ответ «ИДУ» и участие в группе операции
+Counts itself: an op they posted, with others in its party|Считается само: созданная участником операция, где в группе есть другие
+Counts itself: they really reached someone who called (not friends or org mates)|Считается само: участник действительно добрался до того, кто звал (друзья и участники орги не в счёт)
+Counts itself: only for members who share it|Считается само: только для тех, кто этим делится
+Counts itself: since you joined|Считается само: со дня твоего вступления
+Counts itself: say GOING and be in the op party|Считается само: ответь «ИДУ» и будь в группе операции
+Counts itself: an op you post, with others in its party|Считается само: созданная тобой операция, где в группе есть другие
+Counts itself: really reach someone who called (not friends or org mates)|Считается само: действительно доберись до того, кто звал (друзья и участники орги не в счёт)
+Counts itself: once you share it, below the steps|Считается само: когда поделишься, ниже под шагами
+NOBODY, THEY TICK IT|НИКТО, ОТМЕЧАЮТ САМИ
+WHO THEY REPORT TO|ИХ РУКОВОДИТЕЛЬ
+ANY OFFICER|ЛЮБОЙ ОФИЦЕР
+ONLY THE LEADER|ТОЛЬКО ЛИДЕР
+NOT NEEDED|НЕ НУЖНО
+A NOTE OR LINK|ЗАМЕТКА ИЛИ ССЫЛКА
+POSTED IN DISCORD|ПУБЛИКАЦИЯ В DISCORD
+Read the org rules|Прочитать правила орги
+Say hi in voice chat|Поздороваться в голосовом чате
+Fly with an officer|Полетать с офицером
+Help a new member|Помочь новичку
+ANYTHING|ЧТО УГОДНО
+OPS|ОПЕРАЦИИ
+You write it, you count it.|Ты пишешь, ты и считаешь.
+Counts itself: ops that happened, two or more in the party.|Считается само: состоявшиеся операции, в группе двое или больше.
+Counts itself.|Считается само.
+Counts itself, from members who share it.|Считается само, по тем, кто этим делится.
+OF {#}|ИЗ {#}
+OF {#} OPS|ИЗ {#} (ОПЕРАЦИИ)
+OF {#} BEACONS|ИЗ {#} (СИГНАЛЫ)
+OF {#} CONTRACTS|ИЗ {#} (КОНТРАКТЫ)
+NEW OP|НОВАЯ ОПЕРАЦИЯ
+OP CHANGED OR CANCELLED|ОПЕРАЦИЯ ИЗМЕНЕНА ИЛИ ОТМЕНЕНА
+OP STARTING SOON|СКОРО НАЧАЛО ОПЕРАЦИИ
+NEW ORG GOAL|НОВАЯ ЦЕЛЬ ОРГИ
+ORG GOAL REACHED|ЦЕЛЬ ОРГИ ДОСТИГНУТА
+SOMEONE JOINED|КТО-ТО ВСТУПИЛ
+SOMEONE PROMOTED|КОГО-ТО ПОВЫСИЛИ
+SOMEONE LEFT|КТО-ТО ВЫШЕЛ
+NEW APPLICATION|НОВАЯ ЗАЯВКА
+MEMBER REMOVED|УЧАСТНИК ИСКЛЮЧЁН
+MEMBER BANNED|УЧАСТНИК ЗАБАНЕН
+LEADERS ONLY|ТОЛЬКО ЛИДЕРЫ
+NO END DATE|БЕЗ СРОКА
+TIME'S UP|ВРЕМЯ ВЫШЛО
+ENDS SOON|СКОРО КОНЕЦ
+{#} HOURS LEFT|ОСТАЛОСЬ ЧАСОВ: {#}
+{#} DAYS LEFT|ОСТАЛОСЬ ДНЕЙ: {#}
+THE LEADER|ЛИДЕР
+THE LEADER ⟳|ЛИДЕР ⟳
+~{#} × {} OR HIGHER|{#} × {} ИЛИ ВЫШЕ
+~{} OR HIGHER ⟳|{} ИЛИ ВЫШЕ ⟳
+~{} OR HIGHER|{} ИЛИ ВЫШЕ
+WHOLE ORG|ВСЯ ОРГА
+✓ MARK IT DONE|✓ ОТМЕТИТЬ ГОТОВЫМ
++1 I DID ONE|+1 СДЕЛАНО
+NOT DONE AFTER ALL|ВСЁ-ТАКИ НЕ ГОТОВО
+CHANGE|ИЗМЕНИТЬ
+✓ JUST POSTED|✓ ОПУБЛИКОВАНО
+✓ DONE TOGETHER|✓ СДЕЛАНО ВМЕСТЕ
+NOT DONE YET|ЕЩЁ НЕ ГОТОВО
+~BY {} · THEY KEEP COUNT|АВТОР: {} · СЧЁТ ВЕДЁТ АВТОР
+~BY {} · ANYONE CAN ADD TO IT|АВТОР: {} · ДОБАВЛЯТЬ МОЖЕТ ЛЮБОЙ
+~BY {} · COUNTS ITSELF|АВТОР: {} · СЧИТАЕТСЯ САМО
+~BY {} · LAST: {}|АВТОР: {} · ПОСЛЕДНИЙ ВКЛАД: {}
+CHANGE THIS GOAL|ИЗМЕНИТЬ ЭТУ ЦЕЛЬ
+WHO IS IT FOR?|ДЛЯ КОГО?
+THE WHOLE ORG|ВСЯ ОРГА
+Branches you add on the org chart show here too.|Отделы, добавленные в структуре орги, тоже появятся здесь.
+WHAT KIND?|КАКОГО ТИПА?
+WHAT IS THE GOAL?|КАКАЯ ЦЕЛЬ?
+NAME (OPTIONAL)|НАЗВАНИЕ (НЕОБЯЗАТЕЛЬНО)
+HOW MANY?|СКОЛЬКО?
+A NUMBER|ЧИСЛО
+NO NUMBER, JUST DONE OR NOT|БЕЗ ЧИСЛА, ПРОСТО ГОТОВО ИЛИ НЕТ
+WHO ADDS TO IT?|КТО ДОБАВЛЯЕТ?
+ONLY WHO CAN SET GOALS|ТОЛЬКО ТЕ, КТО СТАВИТ ЦЕЛИ
+ANY MEMBER|ЛЮБОЙ УЧАСТНИК
+UNTIL WHEN?|ДО КАКОГО СРОКА?
+AS IT IS|КАК ЕСТЬ
+1 WEEK|1 НЕДЕЛЯ
+2 WEEKS|2 НЕДЕЛИ
+1 MONTH|1 МЕСЯЦ
+DAYS…|ДНИ…
+DAYS|ДНИ
+MORE ABOUT IT|ПОДРОБНЕЕ
+WHAT EVERYONE WILL SEE|ЧТО УВИДЯТ ВСЕ
+ONE MOMENT…|МИНУТКУ…
+SAVE THE CHANGES|СОХРАНИТЬ ИЗМЕНЕНИЯ
+POST THIS GOAL|ОПУБЛИКОВАТЬ ЦЕЛЬ
+e.g. Sell 20 boxes of quantanium|напр. Продать 20 ящиков квантаниума
+Optional: how, where, or what everyone gets for it|Необязательно: как, где или что все за это получат
+Your goal|Твоя цель
+~{#} ops|операций: {#}
+~{#} beacons answered|сигналов принято: {#}
+~{#} contracts completed|контрактов выполнено: {#}
++ NEW ORG GOAL|+ НОВАЯ ЦЕЛЬ ОРГИ
+GOALS YOU ALL WORK ON TOGETHER. EVERY MEMBER SEES THEM|ЦЕЛИ, НАД КОТОРЫМИ ВЫ РАБОТАЕТЕ ВМЕСТЕ. ИХ ВИДИТ КАЖДЫЙ УЧАСТНИК
+WHAT YOUR ORG IS WORKING ON TOGETHER|НАД ЧЕМ ВАША ОРГА РАБОТАЕТ ВМЕСТЕ
+NO GOALS RIGHT NOW|СЕЙЧАС ЦЕЛЕЙ НЕТ
+POST ONE FOR THE WHOLE ORG OR FOR A BRANCH, AND WATCH IT FILL UP AS PEOPLE PLAY.|ПОСТАВЬ ЦЕЛЬ ДЛЯ ВСЕЙ ОРГИ ИЛИ ОТДЕЛА И СМОТРИ, КАК ОНА ЗАПОЛНЯЕТСЯ, ПОКА ВСЕ ИГРАЮТ.
+WHEN YOUR LEADERS POST ONE, IT SHOWS HERE.|КОГДА ЛИДЕРЫ ПОСТАВЯТ ЦЕЛЬ, ОНА ПОЯВИТСЯ ЗДЕСЬ.
+FINISHED LATELY|НЕДАВНО ЗАВЕРШЕНЫ
+YOU LEAD THE ORG, SO THERE IS NO NEXT RANK FOR YOU.|ТЫ ЛИДЕР ОРГИ, ПОЭТОМУ СЛЕДУЮЩЕГО РАНГА ДЛЯ ТЕБЯ НЕТ.
+THE NEXT RANK UP IS THE LEADER'S OWN. THEY HAND IT OVER THEMSELVES.|СЛЕДУЮЩИЙ РАНГ ПРИНАДЛЕЖИТ ЛИДЕРУ. ЛИДЕР ПЕРЕДАЁТ ЕГО ЛИЧНО.
+NO GOALS FOR YOUR RANK YET. ADD THEM IN SET UP.|ДЛЯ ТВОЕГО РАНГА ЦЕЛЕЙ ПОКА НЕТ. ДОБАВЬ ИХ В РАЗДЕЛЕ «НАСТРОИТЬ».
+YOUR LEADERS HAVEN'T SET ANY GOALS FOR YOUR RANK.|ТВОИ ЛИДЕРЫ НЕ ПОСТАВИЛИ ЦЕЛЕЙ ДЛЯ ТВОЕГО РАНГА.
+~✓ SIGNED OFF BY {}|✓ ПОДТВЕРДИЛ(А): {}
+✓ DONE|✓ ГОТОВО
+~WAITING FOR {}|ОЖИДАЕТСЯ: {}
+TAKE BACK|ОТОЗВАТЬ
+ASK FOR SIGN-OFF|НА ПОДТВЕРЖДЕНИЕ
+Add one each time you do it|Прибавляй по одному каждый раз
+Tick it when you have|Отметь, когда сделаешь
+~Add one each time you do it, then {} signs it off|Прибавляй по одному каждый раз, затем подтверждает: {}
+Who you report to signs it off|Подтверждает твой руководитель
+The leader signs it off|Подтверждает лидер
+An officer signs it off|Подтверждает офицер
+~{} signs it off|Подтверждает: {}
+needs a note or link|нужна заметка или ссылка
+post your proof in Discord first|сначала опубликуй доказательство в Discord
+What did you do? Add a link if you have one|Что ты сделал(а)? Добавь ссылку, если есть
+DO THE GOAL|ВЫПОЛНИ ЦЕЛЬ
+DO ALL {#} GOALS|ВЫПОЛНИ ВСЕ ЦЕЛИ ({#})
+DO ANY {#} OF THE {#} GOALS|ВЫПОЛНИ ЛЮБЫЕ ЦЕЛИ: {#} ИЗ {#}
+~{#} of {#} done|{#} из {#} готово
+ASK FOR IT|ПОПРОСИ О ПОВЫШЕНИИ
+TAKE IT BACK|ОТОЗВАТЬ
+~ASK TO BE {}|ЗАПРОСИТЬ РАНГ {}
+NOT YET|ПОКА НЕТ
+THE LEADER SAYS YES|ЛИДЕР ОДОБРЯЕТ
+~{#} × {} OR HIGHER SAYS YES|ОДОБРЯЕТ: {#} × {} ИЛИ ВЫШЕ
+~{#} × {} OR HIGHER SAY YES|ОДОБРЯЮТ: {#} × {} ИЛИ ВЫШЕ
+They have been told. You get a message.|Им сообщили. Тебе придёт сообщение.
+By itself, the moment the goals are done|Само, как только цели выполнены
+HOW YOU GET THERE|КАК ЭТОГО ДОСТИЧЬ
+YOU REPORT TO|ТВОЙ РУКОВОДИТЕЛЬ
+SIGN IT OFF|ПОДТВЕРДИТЬ
+~WANTS TO BE {}|ПРОСИТ РАНГ {}
+PROMOTE|ПОВЫСИТЬ
+✓ YOU SAID YES|✓ ТЫ ЗА
+WAITING FOR SOMEONE ELSE|ЖДЁМ КОГО-ТО ЕЩЁ
+~{#} of {#} goals done|{#} из {#} целей готово
+~step {#} of {#}: the leader|шаг {#} из {#}: лидер
+~step {#} of {#}: {#} × {} or higher|шаг {#} из {#}: {#} × {} или выше
+~yes from {}|одобрение от: {}
+Their proof is posted in Discord|Доказательство опубликовано в Discord
+WAITING FOR AN ANSWER|ЖДУТ ОТВЕТА
+ALL CLEAR|ВСЁ РАЗОБРАНО
+NOBODY IS WAITING FOR YOU.|НИКТО ТЕБЯ НЕ ЖДЁТ.
+EVERYONE'S PROGRESS|ОБЩИЙ ПРОГРЕСС
+Find a member|Найти участника
+ALMOST THERE|ПОЧТИ У ЦЕЛИ
+~READY FOR {}|МОЖНО ДАТЬ РАНГ {}
+NO GOALS FOR THIS RANK|ДЛЯ ЭТОГО РАНГА НЕТ ЦЕЛЕЙ
+TICK IT OFF|ОТМЕТИТЬ
+~REPORTS TO {}|РУКОВОДИТЕЛЬ: {}
+SHOW MORE|ПОКАЗАТЬ ЕЩЁ
+{#} LEFT|ОСТАЛОСЬ: {#}
+NOBODY BY THAT NAME BELOW YOUR RANK|С ТАКИМ ИМЕНЕМ НИЖЕ ТВОЕГО РАНГА НИКОГО
+NOBODY HERE|ЗДЕСЬ НИКОГО
+COULD NOT GET THAT. TRY AGAIN|НЕ УДАЛОСЬ ПОЛУЧИТЬ ДАННЫЕ. ПОПРОБУЙ ЕЩЁ РАЗ
+NO RANKS BELOW YOURS TO SET|НИЖЕ ТВОЕГО РАНГА НЕТ РАНГОВ ДЛЯ НАСТРОЙКИ
+GOALS LEAD FROM ONE RANK TO THE NEXT. THE LAST STEP, TO LEADER, IS ALWAYS HANDED OVER.|ЦЕЛИ ВЕДУТ ОТ РАНГА К РАНГУ. ПОСЛЕДНИЙ ШАГ, К ЛИДЕРУ, ВСЕГДА ПЕРЕДАЁТСЯ ЛИЧНО.
+WHICH PROMOTION?|КАКОЕ ПОВЫШЕНИЕ?
+● LIVE|● АКТИВНО
+{#} GOAL|ЦЕЛЕЙ: {#}
+{#} GOALS|ЦЕЛЕЙ: {#}
+○ NOTHING SET|○ НЕ НАСТРОЕНО
+FOR THE WHOLE ORG|ДЛЯ ВСЕЙ ОРГИ
+SHOW A CARD WHEN PROMOTED|ПОКАЗЫВАТЬ КАРТОЧКУ ПРИ ПОВЫШЕНИИ
+BUDDY FOR NEW MEMBERS|НАСТАВНИК ДЛЯ НОВИЧКОВ
+Whoever a new member reports to gets one message to say hi.|Руководитель новичка получит одно сообщение, чтобы поздороваться.
+DONE OR NOT|ГОТОВО ИЛИ НЕТ
+They tick it themselves|Отмечают сами
+Who they report to signs it off|Подтверждает их руководитель
+Only the leader signs it off|Подтверждает только лидер
+Any officer signs it off|Подтверждает любой офицер
+with a note or link|с заметкой или ссылкой
+proof posted in Discord|доказательство в Discord
+✓ SAVED|✓ СОХРАНЕНО
+~EVERY {} SEES THIS NOW|РАНГ «{}» ТЕПЕРЬ ЭТО ВИДИТ
+TAP AGAIN TO REMOVE THEM ALL|НАЖМИ ЕЩЁ РАЗ, ЧТОБЫ УБРАТЬ ВСЕ
+~{} BECOMES {} WHEN THIS IS DONE, BY ITSELF.|РАНГ «{}» ПОВЫШАЕТСЯ ДО «{}», КОГДА ЭТО ВЫПОЛНЕНО, АВТОМАТИЧЕСКИ.
+~{} BECOMES {} WHEN THIS IS DONE AND THEY ASK.|РАНГ «{}» ПОВЫШАЕТСЯ ДО «{}», КОГДА ЭТО ВЫПОЛНЕНО И УЧАСТНИК ПОПРОСИТ.
+~{} BECOMES {} WHEN THIS IS DONE AND {} SAYS YES.|РАНГ «{}» ПОВЫШАЕТСЯ ДО «{}», КОГДА ЭТО ВЫПОЛНЕНО И ОДОБРИТ: {}.
+~{} BECOMES {} WHEN THIS IS DONE AND {} SAY YES.|РАНГ «{}» ПОВЫШАЕТСЯ ДО «{}», КОГДА ЭТО ВЫПОЛНЕНО И ОДОБРЯТ: {}.
+~{} BECOMES {} WHEN ALL {#} ARE DONE, BY ITSELF.|РАНГ «{}» ПОВЫШАЕТСЯ ДО «{}», КОГДА ВСЕ ЦЕЛИ ({#}) ВЫПОЛНЕНЫ, АВТОМАТИЧЕСКИ.
+~{} BECOMES {} WHEN ALL {#} ARE DONE AND THEY ASK.|РАНГ «{}» ПОВЫШАЕТСЯ ДО «{}», КОГДА ВСЕ ЦЕЛИ ({#}) ВЫПОЛНЕНЫ И УЧАСТНИК ПОПРОСИТ.
+~{} BECOMES {} WHEN ALL {#} ARE DONE AND {} SAYS YES.|РАНГ «{}» ПОВЫШАЕТСЯ ДО «{}», КОГДА ВСЕ ЦЕЛИ ({#}) ВЫПОЛНЕНЫ И ОДОБРИТ: {}.
+~{} BECOMES {} WHEN ALL {#} ARE DONE AND {} SAY YES.|РАНГ «{}» ПОВЫШАЕТСЯ ДО «{}», КОГДА ВСЕ ЦЕЛИ ({#}) ВЫПОЛНЕНЫ И ОДОБРЯТ: {}.
+~{} BECOMES {} WHEN ANY {#} OF {#} ARE DONE, BY ITSELF.|РАНГ «{}» ПОВЫШАЕТСЯ ДО «{}», КОГДА ВЫПОЛНЕНЫ ЛЮБЫЕ {#} ИЗ {#}, АВТОМАТИЧЕСКИ.
+~{} BECOMES {} WHEN ANY {#} OF {#} ARE DONE AND THEY ASK.|РАНГ «{}» ПОВЫШАЕТСЯ ДО «{}», КОГДА ВЫПОЛНЕНЫ ЛЮБЫЕ {#} ИЗ {#} И УЧАСТНИК ПОПРОСИТ.
+~{} BECOMES {} WHEN ANY {#} OF {#} ARE DONE AND {} SAYS YES.|РАНГ «{}» ПОВЫШАЕТСЯ ДО «{}», КОГДА ВЫПОЛНЕНЫ ЛЮБЫЕ {#} ИЗ {#} И ОДОБРИТ: {}.
+~{} BECOMES {} WHEN ANY {#} OF {#} ARE DONE AND {} SAY YES.|РАНГ «{}» ПОВЫШАЕТСЯ ДО «{}», КОГДА ВЫПОЛНЕНЫ ЛЮБЫЕ {#} ИЗ {#} И ОДОБРЯТ: {}.
+^{}, THEN {}|{}, ЗАТЕМ {}
+NOT SAVED YET|ЕЩЁ НЕ СОХРАНЕНО
+CHANGING|ИЗМЕНЕНИЕ
+~{}S DON'T SEE THIS UNTIL YOU SAVE|РАНГ «{}» НЕ УВИДИТ ЭТОГО, ПОКА НЕ СОХРАНИШЬ
+~WHAT DOES A {} DO TO BECOME {}?|ЧТО НУЖНО РАНГУ «{}», ЧТОБЫ ПОЛУЧИТЬ РАНГ «{}»?
+WHO CHECKS IT?|КТО ПРОВЕРЯЕТ?
+PROOF?|ДОКАЗАТЕЛЬСТВО?
+JUST DONE OR NOT|ПРОСТО ГОТОВО ИЛИ НЕТ
+ADD YOUR OWN|ДОБАВЬ СВОЮ
++ WRITE ONE|+ НАПИСАТЬ СВОЮ
+ADD ONE THE APP COUNTS|ДОБАВЬ ТУ, ЧТО СЧИТАЕТ ПРИЛОЖЕНИЕ
+Nobody has to say yes. They move up the moment the goals are done.|Одобрение не нужно. Ранг повышается сразу, как только цели выполнены.
+FIRST|СНАЧАЛА
+THEN|ЗАТЕМ
+Nobody has to say yes: they ask, and they're up.|Одобрение не нужно: достаточно попросить, и ранг повышен.
++ THEN SOMEONE ELSE|+ ЗАТЕМ КТО-ТО ЕЩЁ
++ SOMEONE SAYS YES|+ КТО-ТО ОДОБРЯЕТ
+Tap a rank to change it. The leader's yes is always enough.|Нажми на ранг, чтобы изменить. Одобрения лидера всегда достаточно.
+Nothing yet. Pick from below: the counted ones look after themselves, your own can be anything.|Пока ничего. Выбери ниже: счётные цели ведут себя сами, а своя может быть любой.
+HOW MANY OF THEM?|СКОЛЬКО ИЗ НИХ?
+ANY…|ЛЮБЫЕ…
+All of them.|Все.
+WHO SAYS YES?|КТО ОДОБРЯЕТ?
+PEOPLE DO|ЛЮДИ
+NOBODY, BY ITSELF|НИКТО, АВТОМАТИЧЕСКИ
+What do they have to do?|Что нужно сделать?
+MY PROMOTION|МОЁ ПОВЫШЕНИЕ
+REVIEW|ПРОВЕРКА
+SET UP|НАСТРОИТЬ
+IT'S ALL YOUR CHOICE. LEAVE A STEP EMPTY AND PROMOTING WORKS AS IT DOES NOW|ВСЁ НА ТВОЙ ВЫБОР. ОСТАВЬ ШАГ ПУСТЫМ, И ПОВЫШЕНИЕ РАБОТАЕТ КАК СЕЙЧАС
+SIGN THINGS OFF, AND SEE HOW ANYONE IS DOING|ПОДТВЕРЖДАЙ ЦЕЛИ И СМОТРИ, КАК У КОГО ДЕЛА
+ONLY YOU AND WHOEVER SIGNS OFF SEE THIS|ЭТО ВИДИШЬ ТОЛЬКО ТЫ И ТЕ, КТО ПОДТВЕРЖДАЕТ
+YOU'VE BEEN PROMOTED|ТЕБЯ ПОВЫСИЛИ
+LEADERS CHANNEL|КАНАЛ ЛИДЕРОВ
+ORG CHANNEL|КАНАЛ ОРГИ
+FOR A CHANNEL ONLY YOUR OFFICERS CAN READ: WHO JOINED, LEFT, APPLIED, WAS REMOVED.|ДЛЯ КАНАЛА, КОТОРЫЙ ЧИТАЮТ ТОЛЬКО ОФИЦЕРЫ: КТО ВСТУПИЛ, ВЫШЕЛ, ПОДАЛ ЗАЯВКУ, БЫЛ ИСКЛЮЧЁН.
+FOR A CHANNEL EVERYONE READS: OPS AND GOOD NEWS.|ДЛЯ КАНАЛА, КОТОРЫЙ ЧИТАЮТ ВСЕ: ОПЕРАЦИИ И ХОРОШИЕ НОВОСТИ.
+● CONNECTED|● ПОДКЛЮЧЕНО
+○ NOT CONNECTED|○ НЕ ПОДКЛЮЧЕНО
+● PAUSED: SEND A TEST POST|● НА ПАУЗЕ: ОТПРАВЬ ТЕСТ
+● STOPPED: DISCORD REFUSED THE LINK|● ОСТАНОВЛЕНО: DISCORD ОТКЛОНИЛ ССЫЛКУ
+Paste the webhook link from Discord|Вставь ссылку webhook из Discord
+REPLACE|ЗАМЕНИТЬ
+CONNECT|ПОДКЛЮЧИТЬ
+SEND A TEST POST|ОТПРАВИТЬ ТЕСТ
+REPLACE LINK|ЗАМЕНИТЬ ССЫЛКУ
+DISCONNECT|ОТКЛЮЧИТЬ
+HOW TO GET A LINK|КАК ПОЛУЧИТЬ ССЫЛКУ
+IN DISCORD: THE CHANNEL'S SETTINGS › INTEGRATIONS › WEBHOOKS › NEW WEBHOOK › COPY URL. ANYONE WITH THAT LINK CAN POST THERE, SO PASTE IT ONLY HERE.|В DISCORD: НАСТРОЙКИ КАНАЛА › ИНТЕГРАЦИИ › ВЕБХУКИ › НОВЫЙ ВЕБХУК › КОПИРОВАТЬ URL ВЕБХУКА. ПО ЭТОЙ ССЫЛКЕ ПИСАТЬ ТУДА МОЖЕТ ЛЮБОЙ, ПОЭТОМУ ВСТАВЛЯЙ ЕЁ ТОЛЬКО СЮДА.
+WHAT GOES WHERE|ЧТО КУДА ИДЁТ
+ONE WAY: THE APP TELLS DISCORD, NOTHING COMES BACK|В ОДНУ СТОРОНУ: ПРИЛОЖЕНИЕ ПИШЕТ В DISCORD, ОБРАТНО НИЧЕГО НЕ ПРИХОДИТ
+LEADERS|ЛИДЕРЫ
+HOW A POST LOOKS|КАК ВЫГЛЯДИТ ПОСТ
+IT NEVER PINGS ANYONE. A CHANGED OP CHANGES ITS OWN POST. AN APPLICATION SENDS THE NAME ONLY. TEN POSTS A MINUTE AT MOST. IF DISCORD REFUSES A LINK THE FEED STOPS AND TELLS YOU. A NEW LINK SHOWS IN ORG ACTIVITY, SO NOBODY CAN MOVE IT QUIETLY.|ОН НИКОГО НЕ ПИНГУЕТ. ЕСЛИ ОПЕРАЦИЯ ИЗМЕНИЛАСЬ, МЕНЯЕТСЯ ЕЁ ЖЕ ПОСТ. ИЗ ЗАЯВКИ ОТПРАВЛЯЕТСЯ ТОЛЬКО ИМЯ. НЕ БОЛЬШЕ ДЕСЯТИ ПОСТОВ В МИНУТУ. ЕСЛИ DISCORD ОТКЛОНИТ ССЫЛКУ, ЛЕНТА ОСТАНОВИТСЯ И СООБЩИТ ТЕБЕ. НОВАЯ ССЫЛКА ВИДНА В АКТИВНОСТИ ОРГИ, ТАК ЧТО НИКТО НЕ СМЕНИТ ЕЁ ТАЙКОМ.
+NOT SAVED YET: IT WAITS FOR YOU IN SET UP|ЕЩЁ НЕ СОХРАНЕНО: ЖДЁТ ТЕБЯ В РАЗДЕЛЕ «НАСТРОИТЬ»
+NOT SHARED ANY MORE|БОЛЬШЕ НЕ ОТПРАВЛЯЕТСЯ
+SHARING FROM NOW ON|С ЭТОГО МОМЕНТА ОТПРАВЛЯЕТСЯ
+ASKED - YOU'LL GET A MESSAGE|ЗАПРОС ОТПРАВЛЕН - ТЕБЕ ПРИДЁТ СООБЩЕНИЕ
+YOU'RE UP!|НОВЫЙ РАНГ ТВОЙ!
+SIGNED OFF|ПОДТВЕРЖДЕНО
+PROMOTED|ПОВЫШЕНИЕ ВЫДАНО
+YOUR YES IS IN|ТВОЁ ОДОБРЕНИЕ ПРИНЯТО
+THEY'VE BEEN TOLD: NOT YET|УЧАСТНИКУ СООБЩИЛИ: ПОКА НЕТ
+WRITE WHAT THE GOAL IS FIRST|СНАЧАЛА НАПИШИ, В ЧЁМ ЦЕЛЬ
+POSTED: EVERYONE SEES IT NOW|ОПУБЛИКОВАНО: ТЕПЕРЬ ЭТО ВИДЯТ ВСЕ
+NOT SAVED YET: TAP AGAIN TO DROP YOUR CHANGES|ЕЩЁ НЕ СОХРАНЕНО: НАЖМИ ЕЩЁ РАЗ, ЧТОБЫ СБРОСИТЬ ИЗМЕНЕНИЯ
+ONE OF YOUR GOALS HAS NO WORDS YET|У ОДНОЙ ИЗ ТВОИХ ЦЕЛЕЙ НЕТ ТЕКСТА
+SAVED: THEY SEE IT NOW|СОХРАНЕНО: ТЕПЕРЬ ЭТО ВИДНО
+NO GOALS FOR THAT STEP NOW|ДЛЯ ЭТОГО ШАГА БОЛЬШЕ НЕТ ЦЕЛЕЙ
+PASTE THE LINK FIRST|СНАЧАЛА ВСТАВЬ ССЫЛКУ
+CONNECTED - SEND A TEST POST|ПОДКЛЮЧЕНО - ОТПРАВЬ ТЕСТ
+DISCONNECTED|ОТКЛЮЧЕНО
+SENT - LOOK IN DISCORD|ОТПРАВЛЕНО - ПРОВЕРЬ DISCORD
+THAT IS NOT A DISCORD WEBHOOK LINK|ЭТО НЕ ССЫЛКА WEBHOOK ИЗ DISCORD
+DISCORD DOES NOT KNOW THAT LINK|DISCORD НЕ ЗНАЕТ ЭТУ ССЫЛКУ
+DISCORD DID NOT ANSWER - TRY AGAIN|DISCORD НЕ ОТВЕТИЛ - ПОПРОБУЙ ЕЩЁ РАЗ
+ONE TEST A MINUTE|ОДИН ТЕСТ В МИНУТУ
+POP OUT ⧉|В ОКНО ⧉
++ ADD A RANK|+ ДОБАВИТЬ РАНГ
++ ADD ROLE|+ ДОБАВИТЬ РОЛЬ
++ INVITE A FRIEND|+ ПРИГЛАСИТЬ ДРУГА
+ACCEPT & INVITE|ПРИНИМАТЬ И ПРИГЛАШАТЬ
+REMOVE MEMBERS|ИСКЛЮЧАТЬ УЧАСТНИКОВ
+BAN|БАНИТЬ
+PROMOTE & DEMOTE|ПОВЫШАТЬ И ПОНИЖАТЬ
+SET ROLES|НАЗНАЧАТЬ РОЛИ
+POST OPS|СОЗДАВАТЬ ОПЕРАЦИИ
+EDIT ANY OP|МЕНЯТЬ ЛЮБУЮ ОПЕРАЦИЮ
+ORG BEACON|СИГНАЛ ОРГИ
+ORG LFG|LFG ОРГИ
+ORG ACTIVITY|АКТИВНОСТЬ ОРГИ
+JOIN ONE AS AN AFFILIATE|ВСТУПИТЬ КАК АФФИЛИАТ
+AS YOUR MAIN ORG|КАК ОСНОВНАЯ ОРГА
+RANK|РАНГ
+RANK NAME|НАЗВАНИЕ РАНГА
+ROLE|РОЛЬ
+NO ROLE|БЕЗ РОЛИ
+ROLE TYPES|ТИПЫ РОЛЕЙ
+RIGHT NOW|СЕЙЧАС
+JOINED|В ОРГЕ С
+FOUNDER|ОСНОВАТЕЛЬ
+MANAGE|УПРАВЛЕНИЕ
+SET ROLE…|НАЗНАЧИТЬ РОЛЬ…
+MAKE LEADER|СДЕЛАТЬ ЛИДЕРОМ
+SAVE RANKS|СОХРАНИТЬ РАНГИ
+UNDO CHANGES|ОТМЕНИТЬ ИЗМЕНЕНИЯ
+RANKS SAVED|РАНГИ СОХРАНЕНЫ
+EVERY RANK NEEDS A NAME|КАЖДОМУ РАНГУ НУЖНО НАЗВАНИЕ
+ALL {#}|ВСЕ {#}
+ONLINE {#}|В СЕТИ {#}
+{#} OPS|ОПЕРАЦИЙ: {#}
+~LAST SEEN {} AGO|В СЕТИ: {} НАЗАД
+REMOVE FROM ORG|ИСКЛЮЧИТЬ ИЗ ОРГИ
+BAN FROM ORG…|ЗАБАНИТЬ В ОРГЕ…
+Search members|Поиск участников
+A new role, e.g. Torpedo tech|Новая роль, напр. Торпедист
+ADD YOUR ORG'S OWN ROLES - GIVE THEM WITH SET ROLE… ON A MEMBER|ДОБАВЬ СОБСТВЕННЫЕ РОЛИ ОРГИ - ВЫДАВАЙ ИХ ЧЕРЕЗ «НАЗНАЧИТЬ РОЛЬ…» У УЧАСТНИКА
+THE TOP RANK IS THE LEADER'S AND HOLDS EVERY RIGHT. NEW MEMBERS START AT THE BOTTOM ONE. A RANK YOU TAKE AWAY MOVES ITS PEOPLE TO THE BOTTOM.|ВЫСШИЙ РАНГ ПРИНАДЛЕЖИТ ЛИДЕРУ И ДАЁТ ВСЕ ПРАВА. НОВИЧКИ НАЧИНАЮТ С САМОГО НИЗКОГО. ЕСЛИ УБРАТЬ РАНГ, ЕГО УЧАСТНИКИ ПЕРЕЙДУТ В САМЫЙ НИЗКИЙ.
+ONLY THE LEADER CHANGES RANKS AND RIGHTS. NOBODY CAN ACT ON SOMEONE OF THEIR OWN RANK OR HIGHER.|РАНГИ И ПРАВА МЕНЯЕТ ТОЛЬКО ЛИДЕР. НИКТО НЕ МОЖЕТ ДЕЙСТВОВАТЬ ПРОТИВ РАВНЫХ ИЛИ СТАРШИХ ПО РАНГУ.
+NOTHING YOU CAN CHANGE - THEY ARE YOUR RANK OR HIGHER|ЗДЕСЬ ТЫ НИЧЕГО НЕ ИЗМЕНИШЬ - РАНГ НЕ НИЖЕ ТВОЕГО
+TAP A NAME FOR THEIR CARD|НАЖМИ НА ИМЯ, ЧТОБЫ ОТКРЫТЬ КАРТОЧКУ
+NOBODY TO SHOW|ПОКАЗЫВАТЬ НЕКОГО
+GOING|ИДУ
+MAYBE|ВОЗМОЖНО
+CAN'T MAKE IT|НЕ СМОГУ
+Counts itself. Friends and org mates don't count.|Считается само. Друзья и участники орги не в счёт.
+~SHARE MY COMPLETED CONTRACTS WITH {}|ДЕЛИТЬСЯ ВЫПОЛНЕННЫМИ КОНТРАКТАМИ С ОРГОЙ {}
+Only the total is sent, from when you turned it on. Whoever signs off promotions can see it. Turn it off any time.|Отправляется только итоговое число, с момента включения. Его видят те, кто одобряет повышения. Выключить можно в любой момент.
+Off: contracts don't count for you until you turn it on. Only the total is sent, and whoever signs off promotions can see it.|Выключено: контракты не засчитываются тебе, пока не включишь. Отправляется только итоговое число, его видят те, кто одобряет повышения.
+SOMEONE SHARED A LOCATION|КТО-ТО ПОДЕЛИЛСЯ МЕСТОМ
+YOUR DISCORD STAYS YOURS|ТВОЙ DISCORD ОСТАЁТСЯ ТВОИМ
+THIS LINK CAN ONLY POST TO THAT ONE CHANNEL. IT CAN'T READ MESSAGES, SEE MEMBERS OR CHANGE YOUR SERVER. IT'S STORED SCRAMBLED, NEVER SHOWN TO ANYONE, AND USED ONLY FOR WHAT YOU TICK. DELETE THE WEBHOOK IN DISCORD AND IT STOPS STRAIGHT AWAY.|ЭТА ССЫЛКА МОЖЕТ ТОЛЬКО ПИСАТЬ В ЭТОТ ОДИН КАНАЛ. ОНА НЕ МОЖЕТ ЧИТАТЬ СООБЩЕНИЯ, ВИДЕТЬ УЧАСТНИКОВ ИЛИ МЕНЯТЬ ТВОЙ СЕРВЕР. ОНА ХРАНИТСЯ В ЗАШИФРОВАННОМ ВИДЕ, НИКОМУ НЕ ПОКАЗЫВАЕТСЯ И ИСПОЛЬЗУЕТСЯ ТОЛЬКО ДЛЯ ТОГО, ЧТО ТЫ ОТМЕТИШЬ. УДАЛИ ВЕБХУК В DISCORD, И ВСЁ СРАЗУ ПРЕКРАТИТСЯ.
+THE DISCORD FEED IS NOT SWITCHED ON YET|ЛЕНТА DISCORD ПОКА НЕ ВКЛЮЧЕНА
 `,FIRST={terms:"ПЕРЕД НАЧАЛОМ",screen:"ЭКРАН",sign:"ВХОД",alerts:"УВЕДОМЛЕНИЯ",lang:"ЯЗЫК",langAuto:"Выбран по языку Windows. Сменить можно в любой момент: Настройки > ЯЗЫК.",langNote:"Сменить можно в любой момент: Настройки > ЯЗЫК.",screenTitle:"ГДЕ ПОКАЗЫВАТЬ?",screenSub:"Твои экраны, как они расположены в Windows. Выбери один, а затем - как показывать на нём.",yourScreens:"ТВОИ ЭКРАНЫ",identify:"ОПРЕДЕЛИТЬ · ПОКАЗАТЬ НОМЕРА",suggestNote:"Рекомендуем: экран 32:9 с 2560 × 720 (Xeneon Edge), затем экран 32:9, который не основной. Если экрана 32:9 нет - плавающее окно.",howOn:"КАК ПОКАЗЫВАТЬ НА ЭКРАНЕ {n}",fill:"НА ВЕСЬ ЭКРАН",fillSub:"Весь дашборд, от края до края. Лучше всего на сенсорном экране 32:9 рядом с игрой. БЛОКИРОВКА КОКПИТА не пускает на него мышь.",float:"ПЛАВАЮЩЕЕ ОКНО",floatSub:"Окно, которое можно двигать, менять в размере и закрепить поверх игры. Лучше всего, если экран один или нужен и для другого.",mainWarn:"Это твой основной экран. На весь экран приложение закроет игру: выбери ПЛАВАЮЩЕЕ ОКНО или другой экран.",orientTitle:"ГОРИЗОНТАЛЬНО ИЛИ ВЕРТИКАЛЬНО",wide:"ГОРИЗОНТАЛЬНО",upright:"ВЕРТИКАЛЬНО",orientNote:"Вертикально - окно приложения высокое: сбоку на большом экране или на весь экран, повёрнутый набок. Сменить можно в любой момент: Настройки > ЭКРАН.",signTitle:"ВОЙДИ ДЛЯ ОБЩЕНИЯ",signSub:"Всё остальное работает и без входа: ПЕШКОМ, ПОЛЁТ, НАЗЕМКА, MFD и КЛАВИШИ.",friends:"ДРУЗЬЯ",friendsSub:"Смотри, кто в сети и где, и добавляй людей. Список переедет с тобой на другой ПК.",party:"ГРУППА",partySub:"Здоровье, корабли и щиты твоего экипажа.",lfg:"ПОИСК ГРУППЫ",lfgSub:"Найди экипаж или размести свою группу.",orgs:"ОРГИ",orgsSub:"Вступи или создай свою во вкладке ORG.",signNote:"Другие видят твоё имя в Star Citizen, взятое из игры; Twitch или Discord - лишь маленький значок. Вход открывается в браузере, так что приложение никогда не видит твой пароль. Сервер групп хранит только твой номер и имя пользователя Twitch или Discord, твой код друга и список друзей.",signWith:"ВОЙТИ ЧЕРЕЗ",linkNote:"Если позже войдёшь через оба, они свяжутся: один список друзей, одна орга.",skip:"БЕЗ ВХОДА",skipNote:"Тогда друзья останутся на этом ПК. В Настройки > ОБЩЕНИЕ И АККАУНТ можно войти позже или отключить общение.",signedIn:"ВХОД ВЫПОЛНЕН ✓",finishBrowser:"ЗАВЕРШИ В БРАУЗЕРЕ",opensBrowser:"ОТКРОЕТСЯ БРАУЗЕР",loading:"ЗАГРУЗКА…",alertsTitle:"УВЕДОМЛЕНИЯ ПОВЕРХ ИГРЫ",alertsSub:"Приглашения, запросы в друзья и сигналы SOS появляются вверху экрана игры, чтобы ты знал, что пора ответить здесь.",overGame:"ПОВЕРХ ИГРЫ",on:"ВКЛ",off:"ВЫКЛ",size:"РАЗМЕР",small:"МАЛЫЙ",medium:"СРЕДНИЙ",large:"БОЛЬШОЙ",test:"ТЕСТ · ПОКАЗАТЬ СЕЙЧАС В ИГРЕ",alertsNote:"На них нельзя нажать, и они никогда не перехватывают мышь или клавиатуру. Игра должна быть в режиме Borderless. Сменить можно в любой момент: Настройки > ИГРОВОЙ ОВЕРЛЕЙ.",looks:"КАК ЭТО ВЫГЛЯДИТ",sample:"<b>KESTREL</b> приглашает тебя в группу · ответь на экране Spooner",offNote:"Поверх игры ничего. Приглашения всё равно видны в приложении.",accept:"ПРИНИМАЮ",acceptNext:"ПРИНИМАЮ · ДАЛЕЕ",showHere:"ПОКАЗАТЬ ЗДЕСЬ",finish:"ГОТОВО",next:"ДАЛЕЕ",back:"НАЗАД",stepOf:"ШАГ {i} ИЗ {n}",changeScreen:"· СМЕНИТЬ МОЖНО В ЛЮБОЙ МОМЕНТ: НАСТРОЙКИ > ЭКРАН ИЛИ ЗНАЧОК В ТРЕЕ",suggested:"РЕКОМЕНДУЕМ",main:"ОСНОВНОЙ",scrTitle:"Экран {n}: {w} x {h}",scrMain:", твой основной экран",toastSwitch:"ПЕРЕКЛЮЧЕНИЕ - ПРИЛОЖЕНИЕ ПЕРЕЗАПУСТИТСЯ НА ВЫБРАННОМ ЭКРАНЕ",toastWaitSign:"ПРИЛОЖЕНИЕ ПЕРЕКЛЮЧИТСЯ, КОГДА ТЫ ЗАВЕРШИШЬ ВХОД",toastTest:"ТЕСТОВОЕ УВЕДОМЛЕНИЕ СЕЙЧАС ВВЕРХУ ТВОЕГО ОСНОВНОГО ЭКРАНА",termsBody:["Spooner Systems - неофициальный фанатский проект: он не связан с Cloud Imperium или Corsair, не одобрен и не поддерживается ими, поэтому, пожалуйста, не обращайся по нему в поддержку CIG. Star Citizen, его корабли (включая модели), названия и весь остальной игровой контент принадлежат Cloud Imperium.","Приложение бесплатное, никогда не продаётся, предоставляется «как есть» и находится в бете: ты используешь его на свой риск, а соблюдать условия самого Star Citizen - твоя ответственность. Оно меняет настройки игры и назначения клавиш, только когда ты нажимаешь соответствующие кнопки, и нажимает клавиши, только когда ты жмёшь кнопку, а Star Citizen на переднем плане. Патч игры может нарушить работу отдельных частей. Оно отправляет данные только для групп, друзей, поиска группы, орг, отчётов, которые ты решишь отправить, и проверки обновлений. Если ты включишь НА ДРУГОМ УСТРОЙСТВЕ, устройства, добавленные тобой в твоей собственной сети, тоже смогут показывать панель и нажимать её кнопки, когда ты это разрешишь.","Полные условия и точный список того, что покидает твой ПК, - в файле LICENSE в папке приложения. Он на английском, и действуют условия на английском языке. Эта заметка остаётся в Настройки > ПОМОЩЬ И ОБНОВЛЕНИЯ > О ПРОГРАММЕ."]};

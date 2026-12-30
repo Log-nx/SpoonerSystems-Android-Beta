@@ -593,22 +593,43 @@ sealed class GameOverlay : Form
                 var one = new StringFormat(StringFormatFlags.NoWrap) { Trimming = StringTrimming.EllipsisCharacter };
                 var right = new StringFormat(StringFormatFlags.NoWrap) { Alignment = StringAlignment.Far, Trimming = StringTrimming.EllipsisCharacter };
                 using (var cTitle = new SolidBrush(kind == "medical" || kind == "fight" || kind == "mining" || info ? acc : Color.FromArgb(255, 182, 63)))
-                    g.DrawString(Spaced(title), fTitle, cTitle, new RectangleF(padX, yTitle, tw * 0.55f, 18 * s), one);
+                    GameOverlay.Ink(g, Spaced(title), fTitle, cTitle, new RectangleF(padX, yTitle, tw * 0.55f, 18 * s), one);
                 using (var cHint = new SolidBrush(Color.FromArgb(143, 190, 205)))
-                    g.DrawString(Spaced(info ? "SPOONER SYSTEMS" : "ANSWER IN SPOONER SYSTEMS"), fHint, cHint, new RectangleF(padX + tw * 0.45f, yTitle + 1 * s, tw * 0.55f, 18 * s), right);
+                    GameOverlay.Ink(g, Spaced(info ? "SPOONER SYSTEMS" : "ANSWER IN SPOONER SYSTEMS"), fHint, cHint, new RectangleF(padX + tw * 0.45f, yTitle + 1 * s, tw * 0.55f, 18 * s), right);
                 using (var cName = new SolidBrush(Color.FromArgb(246, 250, 252)))
-                    g.DrawString(name != "" ? name : what, fName, cName, new RectangleF(padX, yName, tw, 34 * s), one);
+                    GameOverlay.Ink(g, name != "" ? name : what, fName, cName, new RectangleF(padX, yName, tw, 34 * s), one);
                 if (name != "" && what != "")
                     using (var cWhat = new SolidBrush(Color.FromArgb(205, 225, 233)))
-                        g.DrawString(what, fWhat, cWhat, new RectangleF(padX, yWhat, tw, 24 * s), one);
+                        GameOverlay.Ink(g, what, fWhat, cWhat, new RectangleF(padX, yWhat, tw, 24 * s), one);
                 if (place != "")
                 {
                     using (var cLabel = new SolidBrush(Color.FromArgb(143, 190, 205)))
-                        g.DrawString(Spaced("LOCATION"), fLabel, cLabel, new RectangleF(padX, yPlace + 4 * s, labelW, 16 * s), one);
+                        GameOverlay.Ink(g, Spaced("LOCATION"), fLabel, cLabel, new RectangleF(padX, yPlace + 4 * s, labelW, 16 * s), one);
                     using (var cPlace = new SolidBrush(Color.FromArgb(246, 250, 252)))
-                        g.DrawString(place, fPlace, cPlace, new RectangleF(padX + labelW, yPlace, tw - labelW, placeH + 2 * s), wrap);
+                        GameOverlay.Ink(g, place, fPlace, cPlace, new RectangleF(padX + labelW, yPlace, tw - labelW, placeH + 2 * s), wrap);
                 }
             }
+        }
+    }
+    // The words of every card over the game, filled as shapes. DrawString fits each letter to the pixels, and at the smallest sizes that left
+    // letters without a stroke on some PCs (30 Dec, a member at 2560 x 1080: a T with no stem, P and R without their curve). A shape has no such step.
+    // Winding: Bahnschrift's letters are made of pieces that overlap, and the ordinary fill leaves a hole where they do
+    internal static void Ink(Graphics g, string t, Font f, Brush b, RectangleF r, StringFormat sf)
+    {
+        if (string.IsNullOrEmpty(t)) return;
+        using (var path = new System.Drawing.Drawing2D.GraphicsPath(System.Drawing.Drawing2D.FillMode.Winding))
+        {
+            path.AddString(t, f.FontFamily, (int)f.Style, f.Size, r, sf);
+            var was = g.SmoothingMode; g.SmoothingMode = System.Drawing.Drawing2D.SmoothingMode.AntiAlias; g.FillPath(b, path); g.SmoothingMode = was;
+        }
+    }
+    internal static void Ink(Graphics g, string t, Font f, Brush b, float x, float y, StringFormat sf)
+    {
+        if (string.IsNullOrEmpty(t)) return;
+        using (var path = new System.Drawing.Drawing2D.GraphicsPath(System.Drawing.Drawing2D.FillMode.Winding))
+        {
+            path.AddString(t, f.FontFamily, (int)f.Style, f.Size, new PointF(x, y), sf);
+            var was = g.SmoothingMode; g.SmoothingMode = System.Drawing.Drawing2D.SmoothingMode.AntiAlias; g.FillPath(b, path); g.SmoothingMode = was;
         }
     }
     internal static string Spaced(string t) { return string.Join(" ", (t ?? "").ToUpperInvariant().ToCharArray()); }
@@ -3119,9 +3140,9 @@ sealed class ScanLabel : Form
                     using (var pen = new Pen(Color.FromArgb(230, acc), 1.6f * s)) g.DrawPath(pen, path);
                 }
                 var one = new StringFormat(StringFormatFlags.NoWrap) { Trimming = StringTrimming.EllipsisCharacter };
-                using (var cHead = new SolidBrush(Color.FromArgb(143, 190, 205))) g.DrawString(hh, fHead, cHead, new RectangleF(padX, padT, w - padX, 18 * s), one);
-                using (var cName = new SolidBrush(Color.FromArgb(246, 250, 252))) g.DrawString(title, fName, cName, new RectangleF(padX - 1 * s, yName, w - padX, 34 * s), one);
-                if (sub != "") using (var cSub = new SolidBrush(acc)) g.DrawString(st, fSub, cSub, new RectangleF(padX, ySub, w - padX, 18 * s), one);
+                using (var cHead = new SolidBrush(Color.FromArgb(143, 190, 205))) GameOverlay.Ink(g, hh, fHead, cHead, new RectangleF(padX, padT, w - padX, 18 * s), one);
+                using (var cName = new SolidBrush(Color.FromArgb(246, 250, 252))) GameOverlay.Ink(g, title, fName, cName, new RectangleF(padX - 1 * s, yName, w - padX, 34 * s), one);
+                if (sub != "") using (var cSub = new SolidBrush(acc)) GameOverlay.Ink(g, st, fSub, cSub, new RectangleF(padX, ySub, w - padX, 18 * s), one);
             }
         }
     }
@@ -3257,9 +3278,9 @@ sealed class GuideLabel : Form
                 }
                 g.Restore(st);
                 var one = new StringFormat(StringFormatFlags.NoWrap) { Trimming = StringTrimming.EllipsisCharacter };
-                using (var q = new SolidBrush(Amber)) g.DrawString(hh, fHead, q, new RectangleF(tx, 13 * s, w - tx - 10 * s, 18 * s), one);
-                using (var q = new SolidBrush(Color.FromArgb(246, 250, 252))) g.DrawString(title, fName, q, new RectangleF(tx - 1 * s, 30 * s, w - tx - 8 * s, 32 * s), one);
-                using (var q = new SolidBrush(Color.FromArgb(205, 225, 233))) g.DrawString(sub, fSub, q, new RectangleF(tx, 62 * s, w - tx - 8 * s, 24 * s), one);
+                using (var q = new SolidBrush(Amber)) GameOverlay.Ink(g, hh, fHead, q, new RectangleF(tx, 13 * s, w - tx - 10 * s, 18 * s), one);
+                using (var q = new SolidBrush(Color.FromArgb(246, 250, 252))) GameOverlay.Ink(g, title, fName, q, new RectangleF(tx - 1 * s, 30 * s, w - tx - 8 * s, 32 * s), one);
+                using (var q = new SolidBrush(Color.FromArgb(205, 225, 233))) GameOverlay.Ink(g, sub, fSub, q, new RectangleF(tx, 62 * s, w - tx - 8 * s, 24 * s), one);
             }
         }
     }
@@ -3275,7 +3296,7 @@ sealed class GuideLabel : Form
                 using (var b = new SolidBrush(Color.FromArgb(al, big ? Color.FromArgb(232, 246, 251) : Color.FromArgb(127, 166, 181))))
                 {
                     float hh = (big ? 10 : some ? 8 : 4) * s; g.FillRectangle(b, x - (big ? 1f : 0.5f) * s, y - hh, (big ? 2f : 1f) * s, hh);
-                    if (some) g.DrawString(big ? new[] { "N", "NE", "E", "SE", "S", "SW", "W", "NW" }[q / 45] : q.ToString("000"), big ? f1 : f2, b, x, (big ? 7f : 10f) * s, c);
+                    if (some) GameOverlay.Ink(g, big ? new[] { "N", "NE", "E", "SE", "S", "SW", "W", "NW" }[q / 45] : q.ToString("000"), big ? f1 : f2, b, x, (big ? 7f : 10f) * s, c);
                 }
             }
         g.Restore(st);
@@ -3376,7 +3397,7 @@ sealed class PinLabel : Form
             g.SmoothingMode = System.Drawing.Drawing2D.SmoothingMode.AntiAlias; g.TextRenderingHint = System.Drawing.Text.TextRenderingHint.AntiAliasGridFit; g.Clear(Color.Transparent); var red = Color.FromArgb(255, 64, 58);
             using (var p = new Pen(Color.FromArgb(150, 0, 0, 0), 3.4f * s)) g.DrawLine(p, cx, top + 8 * s, cx, foot); using (var p = new Pen(Color.FromArgb(220, red), 1.5f * s)) { g.DrawLine(p, cx, top + 8 * s, cx, foot); g.DrawEllipse(p, cx - 7 * s, foot - 2.5f * s, 14 * s, 5 * s); }
             var d = new[] { new PointF(cx, top - 11 * s), new PointF(cx + 8 * s, top), new PointF(cx, top + 11 * s), new PointF(cx - 8 * s, top) }; using (var b = new SolidBrush(red)) g.FillPolygon(b, d); using (var p = new Pen(Color.FromArgb(210, 20, 4, 4), 1.6f * s)) g.DrawPolygon(p, d);
-            using (var c = new StringFormat { Alignment = StringAlignment.Center, FormatFlags = StringFormatFlags.NoWrap }) { using (var b = new SolidBrush(Color.FromArgb(190, 0, 0, 0))) foreach (var o in new[] { new PointF(1, 1), new PointF(-1, 1), new PointF(1, -1), new PointF(-1, -1) }) g.DrawString(say, f, b, cx + o.X * s, foot + 5 * s + o.Y * s, c); using (var b = new SolidBrush(Color.FromArgb(255, 226, 222))) g.DrawString(say, f, b, cx, foot + 5 * s, c); }
+            using (var c = new StringFormat { Alignment = StringAlignment.Center, FormatFlags = StringFormatFlags.NoWrap }) { using (var b = new SolidBrush(Color.FromArgb(190, 0, 0, 0))) foreach (var o in new[] { new PointF(1, 1), new PointF(-1, 1), new PointF(1, -1), new PointF(-1, -1) }) GameOverlay.Ink(g, say, f, b, cx + o.X * s, foot + 5 * s + o.Y * s, c); using (var b = new SolidBrush(Color.FromArgb(255, 226, 222))) GameOverlay.Ink(g, say, f, b, cx, foot + 5 * s, c); }
         }
     }
     public Bitmap Picture(string t, float s) { say = t; Render(s); return face; }
@@ -3802,7 +3823,7 @@ sealed class InputStrip : Form
     }
     static void Label(Graphics g, string t, Font f, float x, float y, float w, StringFormat centre)
     {
-        using (var lb = new SolidBrush(Muted)) g.DrawString(GameOverlay.Spaced(t), f, lb, new RectangleF(x - 10, y + 2, w + 20, LAB), centre);
+        using (var lb = new SolidBrush(Muted)) GameOverlay.Ink(g, GameOverlay.Spaced(t), f, lb, new RectangleF(x - 10, y + 2, w + 20, LAB), centre);
     }
 
     void DrawBox(Graphics g, string key, double vx, double vy, float x, float y, int fillA)
@@ -3852,7 +3873,7 @@ sealed class InputStrip : Form
         using (var b = new SolidBrush(Color.FromArgb(Math.Abs(fv) > 0.95f ? 255 : 200, Math.Abs(fv) > 0.95f ? Bright : Cyan))) g.FillRectangle(b, fv >= 0 ? x + w / 2 : x + w / 2 - fw, y + 2, fw, TOP - 4);
         using (var pen = new Pen(Color.FromArgb(105, Cyan), 1)) g.DrawRectangle(pen, x, y, w, TOP);
         using (var pen = new Pen(Color.FromArgb(130, Cyan), 1)) g.DrawLine(pen, x + w / 2, y - 2, x + w / 2, y + TOP + 2);
-        using (var t = new SolidBrush(Color.FromArgb(230, 234, 246, 251))) g.DrawString(GameOverlay.Spaced(name), f, t, new RectangleF(x, y + 1, w, TOP), centre);
+        using (var t = new SolidBrush(Color.FromArgb(230, 234, 246, 251))) GameOverlay.Ink(g, GameOverlay.Spaced(name), f, t, new RectangleF(x, y + 1, w, TOP), centre);
     }
     static void DrawBoost(Graphics g, bool held, float x, float y, float w, float TOP, Font f, StringFormat centre)
     {
@@ -3862,7 +3883,7 @@ sealed class InputStrip : Form
             if (held) using (var b = new SolidBrush(Amber)) g.FillPath(b, path);
             using (var pen = new Pen(Color.FromArgb(held ? 255 : 90, Amber), 1)) g.DrawPath(pen, path);
         }
-        using (var t = new SolidBrush(held ? Color.FromArgb(4, 18, 27) : Color.FromArgb(150, Amber))) g.DrawString(GameOverlay.Spaced("BOOST"), f, t, new RectangleF(x, y + 1, w, TOP), centre);
+        using (var t = new SolidBrush(held ? Color.FromArgb(4, 18, 27) : Color.FromArgb(150, Amber))) GameOverlay.Ink(g, GameOverlay.Spaced("BOOST"), f, t, new RectangleF(x, y + 1, w, TOP), centre);
     }
 
     static System.Drawing.Drawing2D.GraphicsPath Round(RectangleF b, float r)
@@ -4032,7 +4053,7 @@ class DashForm : Form
     readonly Dictionary<string, DashForm> pops = new Dictionary<string, DashForm>();
     bool closingSolo;                          // closed by the person (not by the app quitting)
     bool Solo { get { return solo.Length > 0; } }
-    static readonly string[] TABS = { "suit", "flight", "ground", "mfd", "fleet", "map", "org", "keys", "mining", "bp", "custom", "server" };   // (27 Dec: "server", the SERVER page. 14 Dec: "mining" was missing, so its tab never popped out. 24 Dec: "custom", your own page)
+    static readonly string[] TABS = { "suit", "flight", "ground", "mfd", "fleet", "map", "org", "keys", "mining", "bp", "custom", "server", "cargo", "trade", "hangar", "salvage", "deck" };   // (27 Dec: "server", the SERVER page. 14 Dec: "mining" was missing, so its tab never popped out. 24 Dec: "custom", your own page)
     // one org's page in its own window (5 Dec): solo "org:<id>", opened by a right-click on an org anywhere
     static bool IsOrgWin(string s) { return s != null && s.StartsWith("org:"); }
     // one panel or one MFD page in its own small window: solo "panel:<id>" or "mfd:<page>".
@@ -6483,7 +6504,7 @@ class DashForm : Form
     // ------------------------------------------------------------ tabs in their own windows
     static string TabName(string t)
     {
-        switch (t) { case "suit": return "On Foot"; case "flight": return "Flight"; case "ground": return "Ground"; case "mfd": return "MFD"; case "fleet": return "Social"; case "map": return "Map"; case "org": return "Org"; case "keys": return "Keybinds"; case "mining": return "Mining"; case "bp": return "Blueprints"; case "custom": return "Custom"; case "server": return "Server"; }
+        switch (t) { case "suit": return "On Foot"; case "flight": return "Flight"; case "ground": return "Ground"; case "mfd": return "MFD"; case "fleet": return "Social"; case "map": return "Map"; case "org": return "Org"; case "keys": return "Keybinds"; case "mining": return "Mining"; case "bp": return "Blueprints"; case "custom": return "Custom"; case "server": return "Server"; case "cargo": return "Cargo"; case "trade": return "Trading"; case "hangar": return "Hangar"; case "salvage": return "Salvage"; case "deck": return "Deck"; }
         if (IsOrgWin(t)) return "Org";
         if (IsPanelWin(t)) return t.StartsWith("mfd:") ? "MFD" : "Panel";
         if (IsGroupWin(t)) return "Combined";
