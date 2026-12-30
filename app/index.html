@@ -35,8 +35,8 @@ if (/[?&]ingroup=1/.test(location.search) && parent !== window) try {
         <span id="src" class="src demo" title="Where the numbers come from"><b>DEMO</b><small></small></span>
         <label class="sel" title="AUTO: Star Citizen while it runs, the demo until then"><span>DATA</span><select id="srcSel"><option value="auto">AUTO</option><option value="live">LIVE</option><option value="demo">DEMO</option></select></label>
         <label class="sel" title="Try the page at another screen size"><span>SCREEN</span><select id="screenSel"></select></label>
-        <button id="addBtn" class="tbtn" title="Add a panel from any page">＋ <b>ADD PANEL</b></button>
-        <button id="editBtn" class="tbtn"><span data-icon="panels"></span><b>EDIT LAYOUT</b></button>
+        <button id="addBtn" class="tbtn" title="Add a panel from any page" aria-label="Add panel">＋ <b>ADD PANEL</b></button>
+        <button id="editBtn" class="tbtn" title="Edit layout: move, resize, add or remove panels" aria-label="Edit layout"><span data-icon="panels"></span><b>EDIT LAYOUT</b></button>
         <button id="hideBtn" class="ibtn" title="Hide popped-out panels" aria-pressed="false" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/><path class="no" d="M4 20L20 4"/></svg></button>
         <button id="popBtn" class="ibtn" title="This page in a window of its own"><span data-icon="popout"></span></button>
         <button id="lockBtn" class="ibtn" title="Cockpit lock: hold for a second"><span data-icon="lock"></span></button>
