@@ -449,6 +449,9 @@ SIGN OUT EVERYWHERE|すべての端末でサインアウト
 TAP AGAIN TO SIGN OUT EVERYWHERE|もう一度タップですべての端末からサインアウト
 SIGNED OUT ON EVERY PC AND DEVICE|すべてのPCと端末でサインアウトしました
 A TAB ON THE LEFT OF FLIGHT|FLIGHT の左端にタブ
+A TAB ON THE LEFT OF THESE PAGES|これらのページの左側のタブ
+SLIDES OUT ON THE PAGES YOU CHOOSE, NEVER OVER THE GAME|選んだページでスライド表示、ゲームの上には出ません
+THE LANDING CAMERA IS ON THE LEFT SIDE|着陸カメラは左側にあります
 TAP IT AND THE LANDING CAMERA SLIDES OUT|タップすると着陸カメラが出てきます
 COMES OUT WITH THE LANDING GEAR|着陸装置と一緒に出る
 OFF: ONLY WHEN YOU TAP ITS TAB|オフ：タブをタップしたときだけ
@@ -1651,6 +1654,13 @@ ON YOUR MARKERS|マーカーに追加済み
 ADD TO MY MARKERS|マーカーに追加
 EXACT SPOT NOT SHARED YET|正確な位置はまだ共有されていません
 LOCATION NOT SHARED YET|位置はまだ共有されていません
+BEACON PARTY|ビーコンパーティー
+CALLED THE BEACON|ビーコンを発信
+COMING TO YOU|こちらに向かっています
+ON YOUR WAY|向かっている途中です
+ON THEIR WAY|移動中
+THEIR LOCATION|相手の位置
+NEEDS A RIDE|送迎が必要
 WITH YOU NOW|到着しました
 WITH THEM NOW|現地に到着
 JUMPING|ジャンプ中
@@ -2671,6 +2681,7 @@ Counts itself. Friends and org mates don't count.|自動集計です。フレン
 ~SHARE MY COMPLETED CONTRACTS WITH {}|完了した契約数を{}と共有
 Only the total is sent, from when you turned it on. Whoever signs off promotions can see it. Turn it off any time.|オンにした後の合計だけが送信されます。昇格を承認する人が見られます。いつでもオフにできます。
 Off: contracts don't count for you until you turn it on. Only the total is sent, and whoever signs off promotions can see it.|オフ：オンにするまで、契約はあなたの分として数えられません。送信されるのは合計だけで、昇格を承認する人が見られます。
+POSTED TO YOUR ORG'S DISCORD. NOBODY IN THE APP COULD TAKE IT|組織のDISCORDに投稿しました。アプリで受けられる人はいませんでした
 SOMEONE SHARED A LOCATION|誰かが場所を共有
 YOUR DISCORD STAYS YOURS|DISCORDはあなたのもののまま
 THIS LINK CAN ONLY POST TO THAT ONE CHANNEL. IT CAN'T READ MESSAGES, SEE MEMBERS OR CHANGE YOUR SERVER. IT'S STORED SCRAMBLED, NEVER SHOWN TO ANYONE, AND USED ONLY FOR WHAT YOU TICK. DELETE THE WEBHOOK IN DISCORD AND IT STOPS STRAIGHT AWAY.|このリンクでできるのは、そのチャンネルへの投稿だけです。メッセージを読むことも、メンバーを見ることも、サーバーを変更することもできません。リンクは暗号化して保存され、誰にも表示されず、チェックした項目にだけ使われます。DISCORDでウェブフックを削除すれば、すぐに止まります。
@@ -2686,6 +2697,8 @@ CANCEL JUST THIS ONE|この回だけ中止
 CANCEL THIS AND ALL LATER|この回以降すべて中止
 SAME AS YOUR PC|PCと同じにする
 ONE DASH ON BOTH SCREENS: WHAT YOU CHANGE ON ONE CHANGES ON THE OTHER · OFF: THIS DEVICE'S OWN DASH COMES BACK|2つの画面で1つのダッシュボード：片方で変えるともう片方も変わります · オフ：このデバイス独自の表示に戻ります
+GO TO THE PAGE FOR WHAT YOU'RE DOING, ON THIS DEVICE ONLY · OFF: IT STAYS ON ITS TAB WHEN YOUR PC SWITCHES|今していることのページへ移動（この端末だけ） · オフ：PCが切り替わってもタブはそのまま
+AUTO SWITCH OFF: THE DEVICE STAYS ON ITS TAB WHEN YOUR PC SWITCHES BY ITSELF.|自動切替オフ：PCが自動で切り替わっても、端末のタブはそのままです。
 SAME TAB TOO|タブも同じにする
 CHANGE TABS ON ONE AND THE OTHER FOLLOWS · OFF: EACH SCREEN KEEPS ITS OWN TAB|片方でタブを変えるともう片方も切り替わります · オフ：画面ごとに別のタブ
 CHANGED FROM ANOTHER DEVICE|別のデバイスから変更

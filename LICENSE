@@ -199,6 +199,10 @@ It only sends something in these cases:
   org goals, locations members share with the org, and who joined, applied,
   was promoted, left, was removed or was banned, with player names. A shared
   location is posted with the marker's name, where it is and its code.
+  Beacons and groups members make for the org can be posted too. A beacon's
+  post has its type, the player's name and their star system, not the exact
+  place. A group's post has the player's name and the group's details, such as
+  its message, start time and roles.
   Deleting the webhook in Discord stops it straight away. Posts already made
   are on that Discord, and its owners look after them.
 - None of this needs your real name, email, passwords or payment details.
@@ -212,7 +216,11 @@ It only sends something in these cases:
   Windows username taken out, plus your player name, the language your game is
   set to and any language pack in it (with the start of contract messages the
   app couldn't read), anything you typed and any
-  pictures you add. REPORT MINING SCANNER ISSUE also takes a picture of your
+  pictures you add. SEND REPORT also includes your Windows version, the name
+  and memory of your graphics card, and the version and date of its driver.
+  For each crash of the app, it adds whether the game was running or stopped
+  around then, and which graphics driver events Windows recorded in the two
+  minutes before and after it. REPORT MINING SCANNER ISSUE also takes a picture of your
   game screen, and shows it to you before anything is sent.
 - Reading your screen (MINING > AUTO-READ, off until you switch it on): this
   sends nothing. The app looks at the screen for mining scan and refinery

@@ -449,6 +449,9 @@ SIGN OUT EVERYWHERE|在所有设备上退出
 TAP AGAIN TO SIGN OUT EVERYWHERE|再点一次即可在所有设备上退出
 SIGNED OUT ON EVERY PC AND DEVICE|已在所有电脑和设备上退出
 A TAB ON THE LEFT OF FLIGHT|FLIGHT 左侧的标签
+A TAB ON THE LEFT OF THESE PAGES|这些页面左侧的标签
+SLIDES OUT ON THE PAGES YOU CHOOSE, NEVER OVER THE GAME|在你选择的页面上滑出，绝不覆盖游戏
+THE LANDING CAMERA IS ON THE LEFT SIDE|着陆摄像头在左侧
 TAP IT AND THE LANDING CAMERA SLIDES OUT|点一下，着陆摄像头就会滑出
 COMES OUT WITH THE LANDING GEAR|随起落架一起滑出
 OFF: ONLY WHEN YOU TAP ITS TAB|关闭：仅在点击标签时
@@ -1651,6 +1654,13 @@ ON YOUR MARKERS|已在你的标记中
 ADD TO MY MARKERS|添加到我的标记
 EXACT SPOT NOT SHARED YET|尚未共享准确位置
 LOCATION NOT SHARED YET|尚未共享位置
+BEACON PARTY|信号队伍
+CALLED THE BEACON|发出了信号
+COMING TO YOU|正在赶来
+ON YOUR WAY|你正在路上
+ON THEIR WAY|在路上
+THEIR LOCATION|对方位置
+NEEDS A RIDE|需要搭载
 WITH YOU NOW|已到你身边
 WITH THEM NOW|已到现场
 JUMPING|跃迁中
@@ -2671,6 +2681,7 @@ Counts itself. Friends and org mates don't count.|自动计数。好友和组织
 ~SHARE MY COMPLETED CONTRACTS WITH {}|将我完成的合约数共享给 {}
 Only the total is sent, from when you turned it on. Whoever signs off promotions can see it. Turn it off any time.|只发送总数，从你开启时算起。负责确认晋升的人可以看到。随时可以关闭。
 Off: contracts don't count for you until you turn it on. Only the total is sent, and whoever signs off promotions can see it.|已关闭：开启之前，合约不会为你计数。只发送总数，负责确认晋升的人可以看到。
+POSTED TO YOUR ORG'S DISCORD. NOBODY IN THE APP COULD TAKE IT|已发布到你组织的 DISCORD。应用内没有人能接受
 SOMEONE SHARED A LOCATION|有人共享了位置
 YOUR DISCORD STAYS YOURS|你的 DISCORD 仍由你掌控
 THIS LINK CAN ONLY POST TO THAT ONE CHANNEL. IT CAN'T READ MESSAGES, SEE MEMBERS OR CHANGE YOUR SERVER. IT'S STORED SCRAMBLED, NEVER SHOWN TO ANYONE, AND USED ONLY FOR WHAT YOU TICK. DELETE THE WEBHOOK IN DISCORD AND IT STOPS STRAIGHT AWAY.|此链接只能在那一个频道发帖。它不能读取消息、查看成员或更改你的服务器。链接加密保存，绝不向任何人显示，且只用于你勾选的内容。在 DISCORD 中删除该 WEBHOOK，就会立即停止。
@@ -2686,6 +2697,8 @@ CANCEL JUST THIS ONE|仅取消这一次
 CANCEL THIS AND ALL LATER|取消这一次及以后所有
 SAME AS YOUR PC|与你的电脑一致
 ONE DASH ON BOTH SCREENS: WHAT YOU CHANGE ON ONE CHANGES ON THE OTHER · OFF: THIS DEVICE'S OWN DASH COMES BACK|两个屏幕同一个面板：在一边更改，另一边也会改变 · 关闭：恢复此设备自己的面板
+GO TO THE PAGE FOR WHAT YOU'RE DOING, ON THIS DEVICE ONLY · OFF: IT STAYS ON ITS TAB WHEN YOUR PC SWITCHES|跳到你正在做的事的页面，仅此设备 · 关：电脑切换时它留在自己的标签
+AUTO SWITCH OFF: THE DEVICE STAYS ON ITS TAB WHEN YOUR PC SWITCHES BY ITSELF.|自动切换关：电脑自动切换时，设备留在自己的标签。
 SAME TAB TOO|标签页也相同
 CHANGE TABS ON ONE AND THE OTHER FOLLOWS · OFF: EACH SCREEN KEEPS ITS OWN TAB|在一边切换标签页，另一边会跟随 · 关闭：每个屏幕保持自己的标签页
 CHANGED FROM ANOTHER DEVICE|由其他设备更改

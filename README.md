@@ -10,7 +10,7 @@ flight data, contracts and your own vitals on a second screen or in a floating
 window, so you can hide the in-game HUD and still see everything. Tap its
 buttons to press your own keybinds in the game.
 
-**Beta 0.2 (0.2.15): one version for everyone. The app updates itself to it, whichever version you were on.**
+**Beta 0.2 (0.2.16): one version for everyone. The app updates itself to it, whichever version you were on.**
 
 Unofficial and fan-made: not affiliated with, endorsed or supported by Cloud
 Imperium or Corsair (please don't ask CIG support about it). Star Citizen(R),
@@ -128,6 +128,9 @@ Good to know:
 - It's one dash on two screens. The device shows what your PC shows: the same tab, layouts,
   colours, language, favourites, map markers and lists. With **ALLOW CONTROLS** it works the
   other way too: what you change on the device changes on your PC.
+- When your PC goes to another tab by itself (**AUTO SWITCH**), the device stays on the one it's on.
+  Want it to switch too? Turn on **AUTO SWITCH** for it: next to the device under **DEVICES** on your
+  PC, or in Settings > GENERAL on the device.
 - Want the device to show another tab than your PC? Switch **SAME TAB TOO** off (Settings >
   GENERAL on the device). To give the device a dash of its own, switch **SAME AS YOUR PC** off.
 - Rearranged a page from the device? Your PC can put it back as it was for a day: Settings >

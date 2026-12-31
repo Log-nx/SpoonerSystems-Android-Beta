@@ -449,6 +449,9 @@ SIGN OUT EVERYWHERE|ВЫЙТИ ВЕЗДЕ
 TAP AGAIN TO SIGN OUT EVERYWHERE|НАЖМИТЕ ЕЩЁ РАЗ, ЧТОБЫ ВЫЙТИ ВЕЗДЕ
 SIGNED OUT ON EVERY PC AND DEVICE|ВЫ ВЫШЛИ НА ВСЕХ ПК И УСТРОЙСТВАХ
 A TAB ON THE LEFT OF FLIGHT|ВКЛАДКА СЛЕВА НА FLIGHT
+A TAB ON THE LEFT OF THESE PAGES|ВКЛАДКА СЛЕВА НА ЭТИХ СТРАНИЦАХ
+SLIDES OUT ON THE PAGES YOU CHOOSE, NEVER OVER THE GAME|ВЫЕЗЖАЕТ НА ВЫБРАННЫХ СТРАНИЦАХ, НИКОГДА ПОВЕРХ ИГРЫ
+THE LANDING CAMERA IS ON THE LEFT SIDE|ПОСАДОЧНАЯ КАМЕРА СЛЕВА
 TAP IT AND THE LANDING CAMERA SLIDES OUT|НАЖМИТЕ, И ПОСАДОЧНАЯ КАМЕРА ВЫДВИНЕТСЯ
 COMES OUT WITH THE LANDING GEAR|ВЫДВИГАЕТСЯ ВМЕСТЕ С ШАССИ
 OFF: ONLY WHEN YOU TAP ITS TAB|ВЫКЛ: ТОЛЬКО ПО НАЖАТИЮ НА ВКЛАДКУ
@@ -1651,6 +1654,13 @@ ON YOUR MARKERS|В ТВОИХ МЕТКАХ
 ADD TO MY MARKERS|ДОБАВИТЬ В МЕТКИ
 EXACT SPOT NOT SHARED YET|ТОЧНОЕ МЕСТО ЕЩЁ НЕ ОТПРАВЛЕНО
 LOCATION NOT SHARED YET|МЕСТО ЕЩЁ НЕ ОТПРАВЛЕНО
+BEACON PARTY|ГРУППА СИГНАЛА
+CALLED THE BEACON|ОТПРАВИТЕЛЬ СИГНАЛА
+COMING TO YOU|ЛЕТИТ К ТЕБЕ
+ON YOUR WAY|ТЫ В ПУТИ
+ON THEIR WAY|В ПУТИ
+THEIR LOCATION|ИХ МЕСТОПОЛОЖЕНИЕ
+NEEDS A RIDE|НУЖЕН ТРАНСПОРТ
 WITH YOU NOW|УЖЕ РЯДОМ С ТОБОЙ
 WITH THEM NOW|УЖЕ НА МЕСТЕ
 JUMPING|В ПРЫЖКЕ
@@ -2671,6 +2681,7 @@ Counts itself. Friends and org mates don't count.|Считается само. �
 ~SHARE MY COMPLETED CONTRACTS WITH {}|ДЕЛИТЬСЯ ВЫПОЛНЕННЫМИ КОНТРАКТАМИ С ОРГОЙ {}
 Only the total is sent, from when you turned it on. Whoever signs off promotions can see it. Turn it off any time.|Отправляется только итоговое число, с момента включения. Его видят те, кто одобряет повышения. Выключить можно в любой момент.
 Off: contracts don't count for you until you turn it on. Only the total is sent, and whoever signs off promotions can see it.|Выключено: контракты не засчитываются тебе, пока не включишь. Отправляется только итоговое число, его видят те, кто одобряет повышения.
+POSTED TO YOUR ORG'S DISCORD. NOBODY IN THE APP COULD TAKE IT|ОПУБЛИКОВАНО В DISCORD ВАШЕЙ ОРГИ. В ПРИЛОЖЕНИИ НИКТО НЕ МОГ ЕГО ПРИНЯТЬ
 SOMEONE SHARED A LOCATION|КТО-ТО ПОДЕЛИЛСЯ МЕСТОМ
 YOUR DISCORD STAYS YOURS|ТВОЙ DISCORD ОСТАЁТСЯ ТВОИМ
 THIS LINK CAN ONLY POST TO THAT ONE CHANNEL. IT CAN'T READ MESSAGES, SEE MEMBERS OR CHANGE YOUR SERVER. IT'S STORED SCRAMBLED, NEVER SHOWN TO ANYONE, AND USED ONLY FOR WHAT YOU TICK. DELETE THE WEBHOOK IN DISCORD AND IT STOPS STRAIGHT AWAY.|ЭТА ССЫЛКА МОЖЕТ ТОЛЬКО ПИСАТЬ В ЭТОТ ОДИН КАНАЛ. ОНА НЕ МОЖЕТ ЧИТАТЬ СООБЩЕНИЯ, ВИДЕТЬ УЧАСТНИКОВ ИЛИ МЕНЯТЬ ТВОЙ СЕРВЕР. ОНА ХРАНИТСЯ В ЗАШИФРОВАННОМ ВИДЕ, НИКОМУ НЕ ПОКАЗЫВАЕТСЯ И ИСПОЛЬЗУЕТСЯ ТОЛЬКО ДЛЯ ТОГО, ЧТО ТЫ ОТМЕТИШЬ. УДАЛИ ВЕБХУК В DISCORD, И ВСЁ СРАЗУ ПРЕКРАТИТСЯ.
@@ -2686,6 +2697,8 @@ CANCEL JUST THIS ONE|ОТМЕНИТЬ ТОЛЬКО ЭТУ
 CANCEL THIS AND ALL LATER|ОТМЕНИТЬ ЭТУ И ВСЕ СЛЕДУЮЩИЕ
 SAME AS YOUR PC|КАК НА ВАШЕМ ПК
 ONE DASH ON BOTH SCREENS: WHAT YOU CHANGE ON ONE CHANGES ON THE OTHER · OFF: THIS DEVICE'S OWN DASH COMES BACK|ОДНА ПАНЕЛЬ НА ДВУХ ЭКРАНАХ: ЧТО МЕНЯЕШЬ НА ОДНОМ, МЕНЯЕТСЯ НА ДРУГОМ · ВЫКЛ.: ВЕРНЁТСЯ СОБСТВЕННАЯ ПАНЕЛЬ ЭТОГО УСТРОЙСТВА
+GO TO THE PAGE FOR WHAT YOU'RE DOING, ON THIS DEVICE ONLY · OFF: IT STAYS ON ITS TAB WHEN YOUR PC SWITCHES|ПЕРЕХОД НА СТРАНИЦУ ТОГО, ЧЕМ ТЫ ЗАНЯТ, ТОЛЬКО НА ЭТОМ УСТРОЙСТВЕ · ВЫКЛ: ОСТАЁТСЯ НА СВОЕЙ ВКЛАДКЕ, КОГДА ПК ПЕРЕКЛЮЧАЕТСЯ
+AUTO SWITCH OFF: THE DEVICE STAYS ON ITS TAB WHEN YOUR PC SWITCHES BY ITSELF.|АВТОСМЕНА ВЫКЛ: УСТРОЙСТВО ОСТАЁТСЯ НА СВОЕЙ ВКЛАДКЕ, КОГДА ПК ПЕРЕКЛЮЧАЕТСЯ САМ.
 SAME TAB TOO|И ТА ЖЕ ВКЛАДКА
 CHANGE TABS ON ONE AND THE OTHER FOLLOWS · OFF: EACH SCREEN KEEPS ITS OWN TAB|СМЕНИ ВКЛАДКУ НА ОДНОМ, И ДРУГОЙ ПОСЛЕДУЕТ · ВЫКЛ.: У КАЖДОГО ЭКРАНА СВОЯ ВКЛАДКА
 CHANGED FROM ANOTHER DEVICE|ИЗМЕНЕНО С ДРУГОГО УСТРОЙСТВА

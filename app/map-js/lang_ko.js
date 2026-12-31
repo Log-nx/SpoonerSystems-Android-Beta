@@ -449,6 +449,9 @@ SIGN OUT EVERYWHERE|모든 곳에서 로그아웃
 TAP AGAIN TO SIGN OUT EVERYWHERE|다시 탭하면 모든 곳에서 로그아웃
 SIGNED OUT ON EVERY PC AND DEVICE|모든 PC와 기기에서 로그아웃됨
 A TAB ON THE LEFT OF FLIGHT|FLIGHT 왼쪽의 탭
+A TAB ON THE LEFT OF THESE PAGES|이 페이지들 왼쪽의 탭
+SLIDES OUT ON THE PAGES YOU CHOOSE, NEVER OVER THE GAME|선택한 페이지에서 나오며, 게임 위에는 절대 표시되지 않습니다
+THE LANDING CAMERA IS ON THE LEFT SIDE|착륙 카메라가 왼쪽에 있습니다
 TAP IT AND THE LANDING CAMERA SLIDES OUT|누르면 착륙 카메라가 나옵니다
 COMES OUT WITH THE LANDING GEAR|랜딩 기어와 함께 나옴
 OFF: ONLY WHEN YOU TAP ITS TAB|끔: 탭을 누를 때만
@@ -1651,6 +1654,13 @@ ON YOUR MARKERS|내 마커에 있음
 ADD TO MY MARKERS|내 마커에 추가
 EXACT SPOT NOT SHARED YET|정확한 위치 아직 없음
 LOCATION NOT SHARED YET|위치 아직 없음
+BEACON PARTY|신호 파티
+CALLED THE BEACON|신호를 보냄
+COMING TO YOU|당신에게 오는 중
+ON YOUR WAY|당신은 가는 중
+ON THEIR WAY|가는 중
+THEIR LOCATION|상대 위치
+NEEDS A RIDE|이동 수단 필요
 WITH YOU NOW|옆에 있음
 WITH THEM NOW|도착함
 JUMPING|점프 중
@@ -2671,6 +2681,7 @@ Counts itself. Friends and org mates don't count.|자동 집계. 친구와 조�
 ~SHARE MY COMPLETED CONTRACTS WITH {}|내가 완료한 계약 공유: {}
 Only the total is sent, from when you turned it on. Whoever signs off promotions can see it. Turn it off any time.|켠 시점부터의 합계만 전송됩니다. 진급을 승인하는 사람이 볼 수 있습니다. 언제든 끌 수 있습니다.
 Off: contracts don't count for you until you turn it on. Only the total is sent, and whoever signs off promotions can see it.|꺼짐: 켜기 전에는 계약이 집계되지 않습니다. 합계만 전송되며, 진급을 승인하는 사람이 볼 수 있습니다.
+POSTED TO YOUR ORG'S DISCORD. NOBODY IN THE APP COULD TAKE IT|조직의 DISCORD에 게시했습니다. 앱에서 받을 수 있는 사람이 없었습니다
 SOMEONE SHARED A LOCATION|누군가 위치를 공유함
 YOUR DISCORD STAYS YOURS|DISCORD는 그대로 당신의 것입니다
 THIS LINK CAN ONLY POST TO THAT ONE CHANNEL. IT CAN'T READ MESSAGES, SEE MEMBERS OR CHANGE YOUR SERVER. IT'S STORED SCRAMBLED, NEVER SHOWN TO ANYONE, AND USED ONLY FOR WHAT YOU TICK. DELETE THE WEBHOOK IN DISCORD AND IT STOPS STRAIGHT AWAY.|이 링크는 그 채널 하나에 글을 올리는 것만 가능합니다. 메시지를 읽거나, 멤버를 보거나, 서버를 변경할 수 없습니다. 링크는 암호화되어 저장되고, 누구에게도 표시되지 않으며, 체크한 항목에만 사용됩니다. DISCORD에서 웹후크를 삭제하면 바로 중단됩니다.
@@ -2686,6 +2697,8 @@ CANCEL JUST THIS ONE|이번만 취소
 CANCEL THIS AND ALL LATER|이번과 이후 모두 취소
 SAME AS YOUR PC|PC와 동일하게
 ONE DASH ON BOTH SCREENS: WHAT YOU CHANGE ON ONE CHANGES ON THE OTHER · OFF: THIS DEVICE'S OWN DASH COMES BACK|두 화면에 하나의 대시: 한쪽에서 바꾸면 다른 쪽도 바뀝니다 · 끄기: 이 기기의 원래 대시로 돌아갑니다
+GO TO THE PAGE FOR WHAT YOU'RE DOING, ON THIS DEVICE ONLY · OFF: IT STAYS ON ITS TAB WHEN YOUR PC SWITCHES|지금 하는 일의 페이지로 이동, 이 기기에서만 · 끔: PC가 전환해도 탭 유지
+AUTO SWITCH OFF: THE DEVICE STAYS ON ITS TAB WHEN YOUR PC SWITCHES BY ITSELF.|자동 전환 꺼짐: PC가 스스로 전환해도 기기는 자기 탭에 머뭅니다.
 SAME TAB TOO|탭도 같게
 CHANGE TABS ON ONE AND THE OTHER FOLLOWS · OFF: EACH SCREEN KEEPS ITS OWN TAB|한쪽에서 탭을 바꾸면 다른 쪽도 따라갑니다 · 끄기: 화면마다 다른 탭
 CHANGED FROM ANOTHER DEVICE|다른 기기에서 변경됨

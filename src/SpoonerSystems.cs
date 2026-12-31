@@ -3691,6 +3691,8 @@ sealed class InputStrip : Form
     static double Num(Dictionary<string, object> m, string k, double def) { object o; double v; return m.TryGetValue(k, out o) && o != null && double.TryParse(Convert.ToString(o, System.Globalization.CultureInfo.InvariantCulture), System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture, out v) ? v : def; }
 
     // ------------------------------------------------ values
+    // a mouse button pressed since this was last asked (reading it clears it): only whether, never where or what
+    public static bool ClickedSince() { bool a = (GetAsyncKeyState(1) & 0x8001) != 0, b = (GetAsyncKeyState(2) & 0x8001) != 0; return a || b; }
     static bool Down(int vk) { return (GetAsyncKeyState(vk) & 0x8000) != 0; }
     bool Held(Hold h)
     {
@@ -4608,7 +4610,7 @@ class DashForm : Form
         // go back where they were.
         if (m.Msg == 0x0246)                                                                                   // WM_POINTERDOWN
         {
-            touching = true;
+            touching = true; touchAt = Environment.TickCount; everTouched = true;
             string g = Keys.GameInFront();
             touchInGame = haveHome && g != null;
             if (touchInGame) Pin();
@@ -5253,6 +5255,41 @@ class DashForm : Form
     // when you're done. The click that started it went to this window, so
     // Windows lets it come to the front.
     IntPtr typingFrom = IntPtr.Zero;
+    int backTries, backAt, touchAt; bool everTouched;
+    // THE KEYBOARD SLIPPED OUT OF A BOX YOU'RE STILL IN (31 Dec, a member: a marker's name took one letter, then nothing till the next click). Taken back when
+    // this window is still the one in front, or when something else came to the front though you had only just clicked or typed here, the pointer
+    // is still on this window and no button or modifier is down (so you didn't click away or switch windows). Three times at most, then it's let go.
+    public static bool KeysBack(bool oursInFront, bool fresh, bool pointerHere, bool buttonOrModifier, int tries)
+    {
+        return tries < 3 && (oursInFront || fresh && pointerHere && !buttonOrModifier);
+    }
+    // Still here? The pointer is on this window - or it can't say: a finger was the last thing used here (the pointer stays in the game), or the game
+    // hid the pointer as it came to the front and no mouse button was pressed since the box was given the keyboard.
+    public static bool StillHere(bool pointerOn, bool pointerHidden, bool touchedHere, bool clickedSince)
+    {
+        return pointerOn || touchedHere || pointerHidden && !clickedSince;
+    }
+    bool PointerHidden()
+    {
+        var ci = new Native.CURSORINFO(); ci.cbSize = Marshal.SizeOf(typeof(Native.CURSORINFO));
+        return Native.GetCursorInfo(ref ci) && (ci.flags & 1) == 0;
+    }
+    void KeysSlipped(bool fresh)
+    {
+        if (unchecked(Environment.TickCount - backAt) > 4000) backTries = 0;
+        bool front = Native.GetForegroundWindow() == Handle;
+        string who = front ? "this window is still in front" : OursInFront() ? "another of the app's windows is in front" : Keys.GameInFront() != null ? "Star Citizen came to the front" : "another program came to the front";
+        bool on = MouseOver(), hid = PointerHidden(), touch = everTouched && unchecked(Environment.TickCount - touchAt) < 8000, click = InputStrip.ClickedSince();
+        who += on ? ", pointer here" : touch ? ", touch" : hid ? ", pointer hidden" : ", pointer elsewhere";
+        if (KeysBack(front, fresh, StillHere(on, hid, touch, click), Control.MouseButtons != MouseButtons.None || Control.ModifierKeys != Keys_None, backTries))
+        {
+            backTries++; backAt = Environment.TickCount;
+            Log("typing: the text box lost the keyboard (" + who + ") - taken back, try " + backTries);
+            TakeKeys(true);
+        }
+        else { Log("typing: the text box lost the keyboard (" + who + ")"); TakeKeys(false); }
+    }
+    const System.Windows.Forms.Keys Keys_None = System.Windows.Forms.Keys.None;
     void TakeKeys(bool on)
     {
         long ex = (long)Native.GetWindowLongPtr(Handle, -20);
@@ -5260,6 +5297,7 @@ class DashForm : Form
         {
             IntPtr fg = Native.GetForegroundWindow();
             if (fg != Handle) typingFrom = fg;
+            InputStrip.ClickedSince();      // (from here on: a press after this one)
             Native.SetWindowLongPtr(Handle, -20, new IntPtr(ex & ~(long)WS_EX_NOACTIVATE));
             Native.SetForegroundWindow(Handle);
             try { ctl.MoveFocus(CoreWebView2MoveFocusReason.Programmatic); } catch { }
@@ -5543,7 +5581,7 @@ class DashForm : Form
             else if (!Solo && DashMsg(msg)) { }
             // an org window asked for from a solo window (the ORG tab popped out, SOCIAL's cards): the main window opens it
             else if (msg.Contains("\"type\":\"popout\"") && Solo) { string m3 = msg; if (owner != null && !owner.IsDisposed) owner.BeginInvoke((Action)delegate { string t = TabFrom(m3); if (IsOrgWin(t) || IsPanelWin(t) || IsGroupWin(t)) owner.PopOut(t); }); }
-            else if (msg.Contains("\"type\":\"keys\"")) { bool on = msg.Contains("\"on\":true"); BeginInvoke((Action)delegate { TakeKeys(on); }); }
+            else if (msg.Contains("\"type\":\"keys\"")) { bool on = msg.Contains("\"on\":true"), slip = !on && msg.Contains("\"still\":true"), fresh = msg.Contains("\"fresh\":true"); BeginInvoke((Action)delegate { if (slip) KeysSlipped(fresh); else TakeKeys(on); }); }
             else if (msg.Contains("\"type\":\"drag\"")) BeginInvoke((Action)BeginMove);
             // the top bar's minimise button (29 Dec): a window goes to the taskbar; a dash that fills a screen has no taskbar button, so it gets one until it's back (31 Dec: hidden, people couldn't find it again)
             else if (msg.Contains("\"type\":\"minimise\"") && !Solo) BeginInvoke((Action)delegate { Log("minimised from the top bar"); if (Windowed) WindowState = FormWindowState.Minimized; else Tuck(true); });
