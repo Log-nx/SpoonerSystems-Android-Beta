@@ -113,8 +113,9 @@ It only sends something in these cases:
   from this PC. It doesn't go through the party server or the internet. The
   link isn't encrypted, so use it only on a network you trust, such as your
   own home. A device can only look until you press ALLOW CONTROLS for it; it can
-  then press the dash's buttons, switch its alerts, and change your BLUEPRINTS
-  list. Which devices you added is saved on this PC only (data\remote.json),
+  then press the dash's buttons, switch its alerts, and change your tabs, pages,
+  most of the dash's settings and your lists (such as BLUEPRINTS, cargo and map
+  markers). Which devices you added is saved on this PC only (data\remote.json),
   and REMOVE shuts one out.
 - Counting (Settings > COUNT ME, on unless you switch it off): once a day, the
   app tells the party server it's running, with a random number it made for

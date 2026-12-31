@@ -4146,6 +4146,7 @@ class DashForm : Form
     protected override void WndProc(ref Message m)
     {
         if (m.Msg == 0x0218 && !Solo) Power((long)m.WParam);                  // WM_POWERBROADCAST: sleep and wake (see EngineDead)
+        if (tucked && m.Msg == 0x0112 && ((long)m.WParam & 0xFFF0) == 0xF060) { BeginInvoke((Action)Quit); m.Result = IntPtr.Zero; return; }      // Close on its taskbar button
         if (Windowed)
         {
             if (m.Msg == 0x0084 && !locked)                                 // WM_NCHITTEST: the edges resize
@@ -4190,6 +4191,7 @@ class DashForm : Form
             if (m.Msg >= 0x0245 && m.Msg <= 0x024A && ForwardPointer(m)) { m.Result = IntPtr.Zero; return; }
         }
         base.WndProc(ref m);
+        if (tucked && !tucking && m.Msg == 0x0005 && (long)m.WParam != 1) BeginInvoke((Action)delegate { Tuck(false); });      // WM_SIZE, not minimised: its taskbar button was clicked
         if (m.Msg == WM_DISPLAYCHANGE || m.Msg == WM_DPICHANGED) { Place(); if (m.Msg == WM_DISPLAYCHANGE) TellHost(); }
     }
 
@@ -4714,6 +4716,28 @@ class DashForm : Form
         ApplyCorner();
     }
 
+    // MINIMISE FOR A DASH THAT FILLS A SCREEN: such a window has no taskbar button, so it is given one while it's away. Windows only looks at
+    // which kind a window is when it's shown, so it's hidden for the change, both ways
+    bool tucked, tucking;
+    void Tuck(bool away)
+    {
+        if (Windowed || Solo || tucking || tucked == away || IsDisposed || !IsHandleCreated) return;
+        tucking = true;
+        try
+        {
+            Hide();
+            long ex = Native.GetWindowLongPtr(Handle, -20).ToInt64(), st = Native.GetWindowLongPtr(Handle, -16).ToInt64();
+            ex = away ? ex & ~0x80L | 0x40000L : ex & ~0x40000L | 0x80L;                          // WS_EX_TOOLWINDOW / WS_EX_APPWINDOW
+            st = away ? st | 0x20000L : st & ~0x20000L;                                           // WS_MINIMIZEBOX: the taskbar's click
+            Native.SetWindowLongPtr(Handle, -20, new IntPtr(ex)); Native.SetWindowLongPtr(Handle, -16, new IntPtr(st));
+            tucked = away;
+            if (away) Native.ShowWindow(Handle, 7);                                               // SW_SHOWMINNOACTIVE: no focus taken from the game
+            else { if (WindowState == FormWindowState.Minimized) Native.ShowWindow(Handle, 4); Show(); Place(); }      // SW_SHOWNOACTIVATE
+        }
+        catch (Exception e) { Log("minimise: " + e.Message); if (!away) tucked = false; Show(); }
+        finally { tucking = false; }
+    }
+
     // ------------------------------------------------------------ where it goes
     Screen Target() { return Picked() ?? AutoScreen(); }
     // the screen picked in the tray, Settings > SCREEN or at first start; null = automatic, or it's unplugged
@@ -4754,6 +4778,7 @@ class DashForm : Form
     void Place()
     {
         if (Windowed) { PlaceWindow(); return; }
+        if (tucked) return;                             // minimised: it goes back to its screen when it comes back
         Rectangle b = Target().Bounds;
         if (Bounds != b) Bounds = b;
     }
@@ -5520,8 +5545,8 @@ class DashForm : Form
             else if (msg.Contains("\"type\":\"popout\"") && Solo) { string m3 = msg; if (owner != null && !owner.IsDisposed) owner.BeginInvoke((Action)delegate { string t = TabFrom(m3); if (IsOrgWin(t) || IsPanelWin(t) || IsGroupWin(t)) owner.PopOut(t); }); }
             else if (msg.Contains("\"type\":\"keys\"")) { bool on = msg.Contains("\"on\":true"); BeginInvoke((Action)delegate { TakeKeys(on); }); }
             else if (msg.Contains("\"type\":\"drag\"")) BeginInvoke((Action)BeginMove);
-            // the top bar's minimise button (29 Dec): a window goes to the taskbar; the touch strip has no taskbar button, so it hides and the tray icon brings it back
-            else if (msg.Contains("\"type\":\"minimise\"") && !Solo) BeginInvoke((Action)delegate { Log("minimised from the top bar"); if (Windowed) WindowState = FormWindowState.Minimized; else Hide(); });
+            // the top bar's minimise button (29 Dec): a window goes to the taskbar; a dash that fills a screen has no taskbar button, so it gets one until it's back (31 Dec: hidden, people couldn't find it again)
+            else if (msg.Contains("\"type\":\"minimise\"") && !Solo) BeginInvoke((Action)delegate { Log("minimised from the top bar"); if (Windowed) WindowState = FormWindowState.Minimized; else Tuck(true); });
             else if (msg.Contains("\"type\":\"group-ready\"")) BeginInvoke((Action)TellGroup);
             else if (msg.Contains("\"type\":\"group\"")) { string m6 = msg; BeginInvoke((Action)delegate { GroupMsg(m6); }); }
             else if (msg.Contains("\"type\":\"panelsize\"")) { string m5 = msg; BeginInvoke((Action)delegate { PanelSize(m5); }); }
@@ -6381,6 +6406,7 @@ class DashForm : Form
     // the tray icon, double-clicked: the window in front, on a screen
     void BringBack()
     {
+        if (tucked) { Tuck(false); return; }
         if (WindowState == FormWindowState.Minimized) WindowState = FormWindowState.Normal;
         if (Windowed) PlaceWindow();
         Show();
