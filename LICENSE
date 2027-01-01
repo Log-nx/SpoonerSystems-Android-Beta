@@ -311,7 +311,7 @@ Apart from what is listed above (player names and friend codes, shared scan
 numbers, signed-in accounts with their player cards, ratings, places you add, Community Rep,
 waiting friend requests, who is in a party, looking-for-group groups,
 orgs, blocks and the counts), the party server saves nothing. It backs up what
-it saves at every restart and once a day, and keeps the newest 40 backups, so
+it saves at every restart and once a day, and keeps the newest 14 backups, so
 something deleted can stay in those for a while. The developer runs the party
 server, on a hosting company's computers (Railway). Game logs can hold other players' names; if you
 share screenshots or files from Spooner Systems, what's in them is yours to
