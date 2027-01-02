@@ -1,7 +1,7 @@
 # Spooner Systems Android Beta
 
 [![Android 11 and newer](https://img.shields.io/badge/Android-11%2B-26734d?style=flat-square&logo=android&logoColor=white&labelColor=202733)](android/README.md#install-and-connect)
-[![Published Android beta 0.2.8](https://img.shields.io/badge/Android%20beta-0.2.8-326c9e?style=flat-square&labelColor=202733)](https://github.com/Log-nx/SpoonerSystems-Android-Beta/releases/tag/v0.2.8-android.16)
+[![Published Android beta 0.2.17](https://img.shields.io/badge/Android%20beta-0.2.17-326c9e?style=flat-square&labelColor=202733)](https://github.com/Log-nx/SpoonerSystems-Android-Beta/releases/tag/v0.2.17-android.17)
 [![Security review notes](https://img.shields.io/badge/Security-review%20notes-694ca8?style=flat-square&labelColor=202733)](android/SECURITY-0.2.6.md)
 [![Original project by CitizenSpooner](https://img.shields.io/badge/Upstream-CitizenSpooner-53677f?style=flat-square&logo=github&logoColor=white&labelColor=202733)](https://github.com/citizenspooner/SpoonerSystems-Beta)
 
@@ -11,6 +11,7 @@ A standalone Android tablet dashboard for Star Citizen, based on [CitizenSpooner
 
 | Version | Availability |
 | --- | --- |
+| **0.2.17 · Android build 17** | [Download the signed APK](https://github.com/Log-nx/SpoonerSystems-Android-Beta/releases/download/v0.2.17-android.17/SpoonerSystems-0.2.17-android.17-Beta.apk) · [Pre-release notes](https://github.com/Log-nx/SpoonerSystems-Android-Beta/releases/tag/v0.2.17-android.17) |
 | **0.2.8 · Android build 16** | [Download the signed APK](https://github.com/Log-nx/SpoonerSystems-Android-Beta/releases/download/v0.2.8-android.16/SpoonerSystems-0.2.8-android.16-Beta.apk) · [Pre-release notes](https://github.com/Log-nx/SpoonerSystems-Android-Beta/releases/tag/v0.2.8-android.16) |
 | **0.1.79 · Android build 9** | [Download the signed APK](https://github.com/Log-nx/SpoonerSystems-Android-Beta/releases/download/v0.1.79-android.9/SpoonerSystems-Android-0.1.79-Beta.apk) · [Pre-release notes](https://github.com/Log-nx/SpoonerSystems-Android-Beta/releases/tag/v0.1.79-android.9) |
 
@@ -20,7 +21,7 @@ To update an earlier signed beta from this fork, open the new APK and tap **Upda
 
 - **Direct game telemetry and actions.** The tablet connects to Star Citizen’s built-in telemetry service over your LAN. The app saves your endpoint and passphrase for reconnecting, and the **Actions** menu lists the controls the game advertises.
 - **Tablet layout optimizations.** The dashboard fits landscape, portrait, and split-screen windows. Compact layouts use a page picker and scrollable panels.
-- **Standalone Social and market data.** Friends and parties use the original Spooner party service. **Cargo** and **Shops** load community-reported data from UEX, even with Social switched off. The **Mining sessions** panel keeps a local history of time spent in mining mode.
+- **Standalone Social and market data.** Friends and parties use the original Spooner party service. **Cargo**, **Trading**, and **Shops** load community-reported data from UEX, even with Social switched off. The **Mining sessions** panel keeps a local history of time spent in mining mode.
 - **Security checks.** The Android WebView limits network access, the game passphrase is protected by Android Keystore, and the release checks cover dependencies, APK contents, permissions, and signing. [Android security review](android/SECURITY-0.2.6.md)
 
 ## Connect your tablet
