@@ -46,7 +46,7 @@ The build copies the dashboard from `app/`, adds the Android assets from `androi
 
 ## Checks
 
-See the [Android beta release process](RELEASING.md) for upstream sync and signed beta builds, and the [Android security review](SECURITY-0.2.6.md) for the standalone app and its market integration.
+See the [Android beta release process](RELEASING.md) for upstream sync and signed beta builds, and the [security and privacy review](../SECURITY.md) for the standalone app, its market integration, and the original Windows project files in this repository.
 
 Dashboard 0.2.17 adds Cargo, Trading, Hangar, Salvage, and Deck. Cargo and Trading use the tablet’s UEX client. Hangar reads the bundled blueprint catalog. Salvage and Deck use game telemetry. Social Away synchronization stays on the Windows host. Cargo, Shops, and Trading continue to use UEX HTTPS GET requests when Social is off.
 

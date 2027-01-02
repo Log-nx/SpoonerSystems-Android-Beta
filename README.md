@@ -2,7 +2,7 @@
 
 [![Android 11 and newer](https://img.shields.io/badge/Android-11%2B-26734d?style=flat-square&logo=android&logoColor=white&labelColor=202733)](android/README.md#install-and-connect)
 [![Published Android beta 0.2.17](https://img.shields.io/badge/Android%20beta-0.2.17-326c9e?style=flat-square&labelColor=202733)](https://github.com/Log-nx/SpoonerSystems-Android-Beta/releases/tag/v0.2.17-android.17)
-[![Security review notes](https://img.shields.io/badge/Security-review%20notes-694ca8?style=flat-square&labelColor=202733)](android/SECURITY-0.2.6.md)
+[![Security last checked 2 January 2027](https://img.shields.io/badge/Security-last%20checked%202%20Jan%202027-694ca8?style=flat-square&labelColor=202733)](SECURITY.md)
 [![Original project by CitizenSpooner](https://img.shields.io/badge/Upstream-CitizenSpooner-53677f?style=flat-square&logo=github&logoColor=white&labelColor=202733)](https://github.com/citizenspooner/SpoonerSystems-Beta)
 
 A standalone Android tablet dashboard for Star Citizen, based on [CitizenSpooner’s original Spooner Systems](https://github.com/citizenspooner/SpoonerSystems-Beta). This independently maintained fork focuses on Android builds, additional dashboard optimizations, and documented security checks.
@@ -22,7 +22,7 @@ To update an earlier signed beta from this fork, open the new APK and tap **Upda
 - **Direct game telemetry and actions.** The tablet connects to Star Citizen’s built-in telemetry service over your LAN. The app saves your endpoint and passphrase for reconnecting, and the **Actions** menu lists the controls the game advertises.
 - **Tablet layout optimizations.** The dashboard fits landscape, portrait, and split-screen windows. Compact layouts use a page picker and scrollable panels.
 - **Standalone Social and market data.** Friends and parties use the original Spooner party service. **Cargo**, **Trading**, and **Shops** load community-reported data from UEX, even with Social switched off. The **Mining sessions** panel keeps a local history of time spent in mining mode.
-- **Security checks.** The Android WebView limits network access, the game passphrase is protected by Android Keystore, and the release checks cover dependencies, APK contents, permissions, and signing. [Android security review](android/SECURITY-0.2.6.md)
+- **Security checks.** The Android WebView limits network access, the game passphrase is protected by Android Keystore, and the public review covers what the tablet app and the original Windows project do with data. [Security and privacy](SECURITY.md)
 
 ## Connect your tablet
 
