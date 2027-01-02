@@ -209,6 +209,30 @@ const androidMarket = document.documentElement.hasAttribute('data-direct-dashboa
     [IO.File]::WriteAllText($file, $code)
 }
 
+$file = Join-Path $WebRoot 'js/pages/cargo.js'
+$code = @'
+import { loadCargoMarket } from '/js/direct-market.js';
+const androidCargo = document.documentElement.hasAttribute('data-direct-dashboard');
+const cargoPrices = () => androidCargo ? loadCargoMarket() : fetch("/api/cargo").then(response => response.json());
+
+'@ + [IO.File]::ReadAllText($file)
+Replace-DashboardCode 'const n=await(await fetch("/api/cargo")).json();Array.isArray(n.ships)' 'const n=await cargoPrices();Array.isArray(n.ships)'
+Replace-DashboardCode 'const n=await(await fetch("/api/cargo")).json(),l=await import("/map-js/map_cargo.js")' 'const n=await cargoPrices(),l=await import("/map-js/map_cargo.js")'
+Replace-DashboardCode 'const t=await fetch("/api/cargo");if(t.status===403)' 'const t=androidCargo?{ok:!0,status:200,json:async()=>loadCargoMarket()}:await fetch("/api/cargo");if(t.status===403)'
+Replace-DashboardCode 'else window.open("https://uexcorp.space/","_blank","noopener")' 'else if(androidCargo)location.assign("https://uexcorp.space/");else window.open("https://uexcorp.space/","_blank","noopener")'
+[IO.File]::WriteAllText($file, $code)
+
+$file = Join-Path $WebRoot 'js/pages/trade.js'
+$code = @'
+import { loadTradeMarket, searchTradeMarket } from '/js/direct-market.js';
+const androidTrade = document.documentElement.hasAttribute('data-direct-dashboard');
+
+'@ + [IO.File]::ReadAllText($file)
+Replace-DashboardCode 'const s=await fetch("/api/market?q="+encodeURIComponent(a));s.ok&&(e=await s.json())' 'const s=androidTrade?{ok:!0,json:async()=>searchTradeMarket(a)}:await fetch("/api/market?q="+encodeURIComponent(a));s.ok&&(e=await s.json())'
+Replace-DashboardCode 'const t=await fetch("/api/market");if(t.status===403)' 'const t=androidTrade?{ok:!0,status:200,json:async()=>loadTradeMarket()}:await fetch("/api/market");if(t.status===403)'
+Replace-DashboardCode 'else window.open(f,"_blank","noopener")' 'else if(androidTrade)location.assign(f);else window.open(f,"_blank","noopener")'
+[IO.File]::WriteAllText($file, $code)
+
 $file = Join-Path $WebRoot 'js/pages/mining.js'
 $code = @'
 import { buildMiningLog, renderMiningLog } from '/js/mining-log.js';

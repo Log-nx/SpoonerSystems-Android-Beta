@@ -21,10 +21,11 @@ Starting with Android build 16, Spooner checks this fork’s public GitHub relea
 
 When a newer Android beta is available, choose **Download APK** to open the download in your tablet’s browser. Open the downloaded file and confirm **Update** in Android. The update uses the same signing key as the prior beta so your saved settings carry over. Install the first build with this feature from [the fork’s Releases page](https://github.com/Log-nx/SpoonerSystems-Android-Beta/releases).
 
-## Cargo, shops, and mining
+## Cargo, trading, shops, and mining
 
-- On **Map → Cargo**, choose **Get Prices** to load the latest community-reported prices and estimate cargo routes. The app refreshes prices as you use the map. Reports can lag behind the game’s current inventory.
-- On **Map**, select a location and use **Show Shops** or **Check for Shops**. Prices and shop locations come directly from UEX over HTTPS. [UEX API](https://uexcorp.space/api/documentation/)
+- On **Map → Cargo** and the **Cargo** page, choose **Get Prices** to load the latest community-reported prices and estimate cargo routes. The Cargo page also loads ship hold sizes from UEX. Reports can lag behind the game’s current inventory.
+- On **Trading**, choose **Get Listings** to load current UEX player listings. Search looks up matching items and their listings. Photos load from the UEX image host, and **Open on UEX** uses the tablet browser.
+- On **Map**, select a location and use **Show Shops** or **Check for Shops**. Prices, listings, and shop locations come directly from UEX over HTTPS. [UEX API](https://uexcorp.space/api/documentation/)
 - **Mining → Mining sessions** records the time spent in mining mode, ship, and location when provided by game telemetry. The app keeps the most recent 50 sessions on the tablet. Ore scans, haul quantities, and refinery orders are outside the game telemetry feed. [RSI Telemetry API](https://developers.robertsspaceindustries.com/sc/sdk/5.0.0/api/)
 
 ## Social
@@ -47,9 +48,9 @@ The build copies the dashboard from `app/`, adds the Android assets from `androi
 
 See the [Android beta release process](RELEASING.md) for upstream sync and signed beta builds, and the [Android security review](SECURITY-0.2.6.md) for the standalone app and its market integration.
 
-In Android build 14, dashboard 0.2.8 retains direct Android Social and browser sign-in. The new Social Away synchronization belongs to the Windows host. Cargo and Shops continue to use UEX HTTPS GET requests when Social is off.
+Dashboard 0.2.17 adds Cargo, Trading, Hangar, Salvage, and Deck. Cargo and Trading use the tablet’s UEX client. Hangar reads the bundled blueprint catalog. Salvage and Deck use game telemetry. Social Away synchronization stays on the Windows host. Cargo, Shops, and Trading continue to use UEX HTTPS GET requests when Social is off.
 
-Run the telemetry projection tests with Node.js 22 or later. The dashboard check covers 12 pages at four tablet sizes, the page and panel pickers, Android Back, and simulated telemetry, contracts, game actions, and Social. Run it against the `assets/www` directory from the current build. It uses headless Microsoft Edge by default. Set `SPOONER_TEST_BROWSER` to use another Chromium executable.
+Run the telemetry projection tests with Node.js 22 or later. The dashboard check covers 17 pages at four tablet sizes, the page and panel pickers, Android Back, and simulated telemetry, contracts, game actions, Cargo, Trading, and Social. Run it against the `assets/www` directory from the current build. It uses headless Microsoft Edge by default. Set `SPOONER_TEST_BROWSER` to use another Chromium executable.
 
 ```powershell
 node --test android/tests/direct-telemetry.test.mjs

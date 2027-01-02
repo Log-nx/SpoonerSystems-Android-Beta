@@ -9,6 +9,7 @@
     <domain-config cleartextTrafficPermitted="false">
         <domain>party.citizenspooner.com</domain>
         <domain>api.uexcorp.uk</domain>
+        <domain>cdn.uexcorp.space</domain>
         <domain>api.github.com</domain>
         <trust-anchors>
             <certificates src="system" />

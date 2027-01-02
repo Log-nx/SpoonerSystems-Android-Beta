@@ -62,6 +62,11 @@ public final class StandaloneActivity extends Activity {
     private static final String SOCIAL_ORIGIN = "https://" + SOCIAL_HOST;
     private static final String MARKET_HOST = "api.uexcorp.uk";
     private static final String MARKET_ORIGIN = "https://" + MARKET_HOST;
+    private static final String MARKET_CDN_HOST = "cdn.uexcorp.space";
+    private static final String MARKET_CDN_ORIGIN = "https://" + MARKET_CDN_HOST;
+    private static final String MARKET_SITE_HOST = "uexcorp.space";
+    private static final Pattern MARKET_ITEM_QUERY = Pattern.compile("id_category=[1-9][0-9]{0,5}");
+    private static final Pattern MARKET_LISTING_QUERY = Pattern.compile("(?:operation=(?:buy|sell)|id_item=[1-9][0-9]{0,8}(?:&operation=(?:buy|sell))?)");
     private static final String PREFS = "direct-game";
     private static final int BACKGROUND = Color.rgb(12, 20, 28);
     private static final Pattern ASSET = Pattern.compile("[A-Za-z0-9_-]+(?:\\.[A-Za-z0-9_-]+)*(?:/[A-Za-z0-9_-]+(?:\\.[A-Za-z0-9_-]+)*)*");
@@ -304,11 +309,13 @@ public final class StandaloneActivity extends Activity {
         dashboard.setWebViewClient(new WebViewClient() {
             @Override public boolean shouldOverrideUrlLoading(WebView view, WebResourceRequest request) {
                 Uri url = request.getUrl();
-                if (request.isForMainFrame() && request.hasGesture() && isSocialSignIn(url)) {
+                if (request.isForMainFrame() && request.hasGesture() && (isSocialSignIn(url) || isMarketListing(url))) {
                     try {
                         startActivity(new Intent(Intent.ACTION_VIEW, url).addCategory(Intent.CATEGORY_BROWSABLE));
                     } catch (ActivityNotFoundException unavailable) {
-                        Toast.makeText(StandaloneActivity.this, "Install a browser to sign in.", Toast.LENGTH_LONG).show();
+                        Toast.makeText(StandaloneActivity.this, isMarketListing(url)
+                                ? "Install a browser to open the UEX listing."
+                                : "Install a browser to sign in.", Toast.LENGTH_LONG).show();
                     }
                     return true;
                 }
@@ -318,6 +325,10 @@ public final class StandaloneActivity extends Activity {
             @Override public WebResourceResponse shouldInterceptRequest(WebView view, WebResourceRequest request) {
                 Uri url = request.getUrl();
                 if (!request.isForMainFrame() && isMarketEndpoint(url) && "GET".equals(request.getMethod())) {
+                    return null;
+                }
+                if (!request.isForMainFrame() && isHttpsHost(url, MARKET_CDN_HOST) && "GET".equals(request.getMethod())
+                        && url.getEncodedFragment() == null) {
                     return null;
                 }
                 if (!request.isForMainFrame() && isHttpsHost(url, SOCIAL_HOST)) {
@@ -434,9 +445,21 @@ public final class StandaloneActivity extends Activity {
     }
 
     private static boolean isMarketEndpoint(Uri url) {
-        if (!isHttpsHost(url, MARKET_HOST) || url.getEncodedQuery() != null || url.getEncodedFragment() != null) return false;
+        if (!isHttpsHost(url, MARKET_HOST) || url.getEncodedFragment() != null) return false;
         String path = url.getEncodedPath();
-        return "/2.0/terminals".equals(path) || "/2.0/commodities".equals(path) || "/2.0/commodities_prices_all".equals(path);
+        String query = url.getEncodedQuery();
+        if ("/2.0/terminals".equals(path) || "/2.0/commodities".equals(path) || "/2.0/commodities_prices_all".equals(path)
+                || "/2.0/vehicles".equals(path) || "/2.0/categories".equals(path) || "/2.0/star_systems".equals(path)
+                || "/2.0/marketplace_listings".equals(path)) {
+            return query == null || ("/2.0/marketplace_listings".equals(path) && MARKET_LISTING_QUERY.matcher(query).matches());
+        }
+        return "/2.0/items".equals(path) && query != null && MARKET_ITEM_QUERY.matcher(query).matches();
+    }
+
+    private static boolean isMarketListing(Uri url) {
+        String path = url.getEncodedPath();
+        return isHttpsHost(url, MARKET_SITE_HOST) && path != null
+                && (path.equals("/") || path.isEmpty() || path.equals("/marketplace") || path.startsWith("/marketplace/"));
     }
 
     private static boolean isSocialSignIn(Uri url) {
@@ -484,6 +507,7 @@ public final class StandaloneActivity extends Activity {
             Map<String, String> headers = new HashMap<>();
             headers.put("Content-Security-Policy", "default-src 'none'; script-src 'self' 'wasm-unsafe-eval'" + hashes
                     + "; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob: " + SOCIAL_ORIGIN
+                    + " " + MARKET_CDN_ORIGIN
                     + "; media-src 'self' blob:; connect-src 'self' " + SOCIAL_ORIGIN + " " + MARKET_ORIGIN
                     + "; worker-src 'self' blob:; frame-ancestors 'none'; form-action 'none'");
             return text("text/html", html, headers);

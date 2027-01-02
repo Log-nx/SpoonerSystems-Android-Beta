@@ -17,6 +17,7 @@ const hashes = [...index.matchAll(/<script(?: type="importmap")?>([\s\S]*?)<\/sc
 const observed = [];
 const socialOrigin = 'https://party.citizenspooner.com';
 const marketOrigin = 'https://api.uexcorp.uk';
+const marketCdnOrigin = 'https://cdn.uexcorp.space';
 const socialRequests = [];
 const marketRequests = [];
 const account = { provider: 'twitch', name: 'Tablet Fixture' };
@@ -35,7 +36,30 @@ const marketFixture = new Map([
     { id_terminal: 1, id_commodity: 7, price_buy: 100, scu_buy: 50, date_modified: quoteTime },
     { id_terminal: 2, id_commodity: 7, price_sell: 150, scu_sell: 40, date_modified: quoteTime },
   ]],
+  ['/2.0/vehicles', [{ id: 11, name: '100i', name_full: 'Origin 100i', scu: 2, is_concept: 0 }]],
+  ['/2.0/categories', [{ id: 32, type: 'item', section: 'Ship Weapons', name: 'Guns' }]],
+  ['/2.0/star_systems', [{ id: 64, name: 'Stanton' }]],
+  ['/2.0/marketplace_listings', [{
+    id: 9, slug: 'fixture-repeater', title: 'Fixture Repeater', operation: 'sell', location: 'Area18',
+    user_username: 'Seller Fixture', id_star_system: 64, id_category: 32, price: '1500',
+    date_added: quoteTime, date_expiration: quoteTime + 86400, is_sold_out: 0, in_stock: 1, quality: 500,
+    description: 'Fixture listing', photos: 'https://cdn.uexcorp.space/fixture/listing.jpg',
+  }]],
+  ['/2.0/marketplace_listings?operation=buy', [{
+    id: 10, slug: 'fixture-wanted', title: 'Fixture Wanted Repeater', operation: 'buy', location: 'Lorville',
+    user_username: 'Buyer Fixture', id_star_system: 64, id_category: 32, price: '1800',
+    date_added: quoteTime, date_expiration: quoteTime + 86400, is_sold_out: 0, in_stock: 1, quality: 0,
+    description: 'Fixture wanted listing', photos: null,
+  }]],
+  ['/2.0/items?id_category=32', [{ id: 47, name: 'Fixture Repeater' }]],
+  ['/2.0/marketplace_listings?id_item=47', [{
+    id: 12, slug: 'fixture-search-repeater', title: 'Fixture Search Repeater', operation: 'sell', location: 'Area18',
+    user_username: 'Search Fixture', id_star_system: 64, id_category: 32, price: '1600',
+    date_added: quoteTime, date_expiration: quoteTime + 86400, is_sold_out: 0, in_stock: 1, quality: 400,
+    description: 'Fixture search listing', photos: null,
+  }]],
 ]);
+const cargoMarketPaths = ['/2.0/terminals', '/2.0/commodities', '/2.0/commodities_prices_all', '/2.0/vehicles'];
 const assetTypes = new Map([
   ['js', 'text/javascript'], ['css', 'text/css'], ['woff2', 'font/woff2'], ['json', 'application/json'],
   ['png', 'image/png'], ['webp', 'image/webp'], ['glb', 'model/gltf-binary'], ['mp3', 'audio/mpeg']
@@ -44,7 +68,7 @@ const server = createServer((request,response) => {
   observed.push(request.url);
   if (request.url === '/app/') {
     response.setHeader('Content-Type', 'text/html');
-    response.setHeader('Content-Security-Policy', `default-src 'none'; script-src 'self' 'wasm-unsafe-eval' ${hashes}; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob: ${socialOrigin}; media-src 'self' blob:; connect-src 'self' ${socialOrigin} ${marketOrigin}; worker-src 'self' blob:; frame-ancestors 'none'; form-action 'none'`);
+    response.setHeader('Content-Security-Policy', `default-src 'none'; script-src 'self' 'wasm-unsafe-eval' ${hashes}; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob: ${socialOrigin} ${marketCdnOrigin}; media-src 'self' blob:; connect-src 'self' ${socialOrigin} ${marketOrigin}; worker-src 'self' blob:; frame-ancestors 'none'; form-action 'none'`);
     response.end(index);
     return;
   }
@@ -101,14 +125,23 @@ try {
   async function mockRemoteRequest({ requestId, networkId, request }) {
     const url = new URL(request.url);
     if (url.origin === marketOrigin) {
-      const data = marketFixture.get(url.pathname);
-      assert.ok(data && request.method === 'GET' && !url.search && !request.postData, 'Unexpected UEX request');
+      const data = marketFixture.get(url.pathname + url.search);
+      assert.ok(data && request.method === 'GET' && !request.postData, 'Unexpected UEX request');
       assert.ok(!Object.keys(request.headers).some(name => /^(authorization|cookie|referer)$/i.test(name)));
-      marketRequests.push(url.pathname);
+      marketRequests.push(url.pathname + url.search);
       await command('Fetch.fulfillRequest', {
         requestId, responseCode: 200,
         responseHeaders: [{ name: 'Access-Control-Allow-Origin', value: '*' }, { name: 'Content-Type', value: 'application/json' }],
         body: Buffer.from(JSON.stringify({ status: 'ok', data })).toString('base64'),
+      });
+      return;
+    }
+    if (url.origin === marketCdnOrigin) {
+      assert.equal(request.method, 'GET');
+      await command('Fetch.fulfillRequest', {
+        requestId, responseCode: 200,
+        responseHeaders: [{ name: 'Content-Type', value: 'image/jpeg' }],
+        body: Buffer.from('/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAP//////////////////////////////////////////////////////////////////////////////////////wgALCAABAAEBAREA/8QAFBABAAAAAAAAAAAAAAAAAAAAAP/aAAgBAQABPxA=', 'base64').toString('base64'),
       });
       return;
     }
@@ -183,7 +216,7 @@ try {
     await evalJs(`document.querySelector('.mp-side [data-shops]:enabled')?.click()`);
     await until(() => evalJs(`document.querySelector('.mp-side .mp-shops')?.textContent.includes('Fixture Supply')`),
       `Shop lookup did not reach the map with Social ${mode}`);
-    assert.deepEqual(marketRequests.slice(firstRequest).sort(), [...marketFixture.keys()].sort(),
+    assert.deepEqual([...new Set(marketRequests.slice(firstRequest))].sort(), [...cargoMarketPaths].sort(),
       `Cargo and Shops should share the terminals request with Social ${mode}`);
   };
   await command('Runtime.enable');
@@ -243,7 +276,7 @@ try {
   await viewport(720, 1000);
   await viewport(540, 720);
   await viewport(1180, 800);
-  const dashboardPages = ['custom', 'foot', 'flight', 'ground', 'mfd', 'map', 'social', 'org', 'keybinds', 'mining', 'blueprints', 'server'];
+  const dashboardPages = ['custom', 'foot', 'flight', 'ground', 'mfd', 'map', 'social', 'org', 'keybinds', 'mining', 'blueprints', 'server', 'cargo', 'trade', 'hangar', 'salvage', 'deck'];
   for (const [width, height] of [[1280, 732], [800, 1180], [640, 480], [360, 420]]) {
     await viewport(width, height);
     for (const page of dashboardPages) {
@@ -314,6 +347,29 @@ try {
   assert.equal(await evalJs(`document.querySelector('#picker').hidden`), true);
   await viewport(1180, 800);
   await checkMarketViews('on', 0);
+  await evalJs(`window.__psa.setPage('cargo')`);
+  await until(() => evalJs(`!!document.querySelector('.board[data-page="cargo"] [data-px]')`), 'Cargo page did not offer Get Prices');
+  await evalJs(`document.querySelector('.board[data-page="cargo"] [data-px]').click()`);
+  await until(() => evalJs(`document.querySelector('.board[data-page="cargo"]')?.textContent.includes('Fixture Titanium')`),
+    'Cargo page did not load UEX prices');
+  await until(() => evalJs(`!!document.querySelector('.board[data-page="cargo"] [data-ships]')`), 'Cargo page did not offer ship sizes');
+  await evalJs(`document.querySelector('.board[data-page="cargo"] [data-ships]').click()`);
+  await until(() => evalJs(`document.querySelector('.board[data-page="cargo"]')?.textContent.includes('Origin 100i')`),
+    'Cargo page did not load UEX ship sizes');
+  await evalJs(`window.__psa.setPage('trade')`);
+  await until(() => evalJs(`!!document.querySelector('.board[data-page="trade"] [data-get]')`), 'Trading page did not offer Get Listings');
+  await evalJs(`document.querySelector('.board[data-page="trade"] [data-get]').click()`);
+  await until(() => evalJs(`document.querySelector('.board[data-page="trade"]')?.textContent.includes('Fixture Repeater')`),
+    'Trading page did not load UEX listings');
+  await evalJs(`(() => {
+    const field = document.querySelector('.board[data-page="trade"] input[type="search"]');
+    field.value = 'repeater';
+    field.dispatchEvent(new Event('input'));
+  })()`);
+  await until(() => evalJs(`document.querySelector('.board[data-page="trade"]')?.textContent.includes('Fixture Search Repeater')`),
+    'Trading search did not load matching UEX listings');
+  await evalJs(`window.__psa.setPage('hangar')`);
+  await until(() => observed.some(path => path.endsWith('/bp/blueprints.json')), 'Hangar did not load the bundled catalog');
   await evalJs(`window.__psa.setPage('blueprints')`);
   await until(() => observed.some(path => path.endsWith('/bp/blueprints.json')), 'Blueprints did not load the bundled catalog');
 
@@ -476,6 +532,16 @@ try {
   assert.ok(offlineLoader);
   await evalJs(`window.dismissSpoonerDashboardMenu()`);
   await checkMarketViews('off', marketRequestsBeforeReload);
+  await evalJs(`window.__psa.setPage('cargo')`);
+  await until(() => evalJs(`!!document.querySelector('.board[data-page="cargo"] [data-px]')`), 'Cargo page did not offer Get Prices with Social off');
+  await evalJs(`document.querySelector('.board[data-page="cargo"] [data-px]').click()`);
+  await until(() => evalJs(`document.querySelector('.board[data-page="cargo"]')?.textContent.includes('Fixture Titanium')`),
+    'Cargo page did not load UEX prices with Social off');
+  await evalJs(`window.__psa.setPage('trade')`);
+  await until(() => evalJs(`!!document.querySelector('.board[data-page="trade"] [data-get]')`), 'Trading page did not offer Get Listings with Social off');
+  await evalJs(`document.querySelector('.board[data-page="trade"] [data-get]').click()`);
+  await until(() => evalJs(`document.querySelector('.board[data-page="trade"]')?.textContent.includes('Fixture Repeater')`),
+    'Trading page did not load UEX listings with Social off');
   assert.deepEqual(socialRequests.filter(({ networkId }) => requestLoaders.get(networkId) === offlineLoader).map(({ pathname }) => pathname), [],
     'Social made requests with the saved preference off');
   await openSocialSettings();
@@ -483,9 +549,9 @@ try {
   await until(() => socialRequests.slice(requestsBeforeReload).some(({ pathname, payload }) =>
     pathname === '/friends/hello' && payload.session === 'fixture-session'), 'Saved Social session did not reconnect');
 
-  assert.ok(!observed.some(path=>/\/api\/(?:stream|action|binds|contracts\/remove|cargo|shops|social)(?:[/?]|$)/.test(path)),JSON.stringify(observed));
+  assert.ok(!observed.some(path=>/\/api\/(?:stream|action|binds|contracts\/remove|cargo|shops|market|social)(?:[/?]|$)/.test(path)),JSON.stringify(observed));
   assert.deepEqual(errors,[]);
-  console.log('Packaged dashboard passes Custom tab isolation, all 12 layouts, Cargo and Shops with Social on and off, persisted mining sessions, tracked contracts, game actions, Back, and simulated sign-in and parties.');
+  console.log('Packaged dashboard passes Custom tab isolation, all 17 layouts, Cargo, Shops, and Trading with Social on and off, persisted mining sessions, tracked contracts, game actions, Back, and simulated sign-in and parties.');
 } finally {
   if (ws?.readyState===WebSocket.OPEN) { ws.send(JSON.stringify({id:9999,method:'Browser.close'})); await delay(300); }
   ws?.close();

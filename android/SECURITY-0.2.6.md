@@ -33,3 +33,9 @@ The upstream Social client sends party presence data such as pilot name, ship, a
 The WebView allows three public HTTPS GET endpoints at `api.uexcorp.uk` for terminals, commodities, and commodity prices. Requests omit credentials and referrers, reject redirects, and time out after 15 seconds. The market integration sends no game telemetry or account identifiers. Android trusts system certificates for this host.
 
 The mining log uses the official mining-mode signal and stores time, vehicle, and location locally. It does not read Windows logs, capture the game screen, or upload sessions.
+
+## Dashboard 0.2.17 in Android build 17
+
+The Android dashboard now includes the 0.2.17 Cargo, Trading, Hangar, Salvage, and Deck pages. Cargo and Trading no longer call the Windows `/api/cargo` or `/api/market` routes. They use the same credential-free UEX HTTPS client as Map Cargo and Shops.
+
+The WebView allowlist adds GET requests for vehicles, categories, star systems, marketplace listings, and category item catalogs. Query strings are limited to `id_category`, `id_item`, and `operation=buy|sell`. Listing photos may load from `https://cdn.uexcorp.space`. A user tap can open `https://uexcorp.space/` or a `/marketplace/` listing in the tablet browser. The package still requests only `INTERNET`, keeps backup disabled, and serves the dashboard from the packaged origin.
