@@ -115,6 +115,7 @@ html[data-tablet-dashboard] { -webkit-text-size-adjust: 100%; text-size-adjust: 
 .tablet-sign-in::backdrop { background: #020508bd; }
 .tablet-sign-in h2 { margin: 0; }
 .tablet-sign-in p { margin: 12px 0 18px; }
+.tablet-sign-in-code { font-size: 1.15rem; letter-spacing: 0.08em; }
 .tablet-sign-in a, .tablet-sign-in button {
   display: inline-flex;
   align-items: center;

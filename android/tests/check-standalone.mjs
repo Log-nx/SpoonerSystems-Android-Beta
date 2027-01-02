@@ -124,7 +124,7 @@ try {
     if (!preflight) {
       socialRequests.push({ pathname, payload, networkId });
       if (pathname === '/auth/start') {
-        body = { state: payload.provider, poll: 'fixture-poll', url: payload.provider === 'discord'
+        body = { state: payload.provider, poll: 'fixture-poll', code: '4821', url: payload.provider === 'discord'
           ? `${socialOrigin}/auth/go?fixture=1` : 'https://id.twitch.tv/oauth2/authorize?fixture=1' };
       } else if (pathname === '/auth/poll') {
         body = payload.state === 'twitch'
@@ -421,6 +421,8 @@ try {
   await evalJs(`document.querySelector('[data-acct="discord"]').click()`);
   await until(() => evalJs(`document.querySelector('.tablet-sign-in[open] a')?.href === '${socialOrigin}/auth/go?fixture=1'`),
     'Discord browser prompt missing');
+  assert.equal(await evalJs(`document.querySelector('.tablet-sign-in-code')?.textContent`),
+    'Confirm this code in the browser: 4821');
   assert.equal(await evalJs(`window.dismissSpoonerDashboardMenu()`), true);
   assert.equal(await evalJs(`!!document.querySelector('.tablet-sign-in')`), false);
   await evalJs(`document.querySelector('[data-acct="twitch"]').click()`);

@@ -39,17 +39,17 @@ function revealAndroidTab() {
 
 '@ + [IO.File]::ReadAllText($file)
 # The Android navigation row can scroll, so the desktop toolbar fitting loop is unnecessary.
-Replace-DashboardCode '}{const e=new ResizeObserver(Lt);' '}if (!androidDashboard){const e=new ResizeObserver(Lt);'
-Replace-DashboardCode 'H.value=$||y.REMOTE?"fit":localStorage.getItem("psa.monitor")||"fit"' 'H.value=androidDashboard||$||y.REMOTE?"fit":localStorage.getItem("psa.monitor")||"fit"'
-Replace-DashboardCode 'dt.sizes={list:xe,get:()=>H.value,set:e=>{H.value=e,H.onchange(),c&&requestAnimationFrame(()=>c.fit())}};' 'androidDashboard||(dt.sizes={list:xe,get:()=>H.value,set:e=>{H.value=e,H.onchange(),c&&requestAnimationFrame(()=>c.fit())}});'
+Replace-DashboardCode '}{const e=new ResizeObserver(Dt);' '}if (!androidDashboard){const e=new ResizeObserver(Dt);'
+Replace-DashboardCode 'D.value=H||S.REMOTE?"fit":localStorage.getItem("psa.monitor")||"fit"' 'D.value=androidDashboard||H||S.REMOTE?"fit":localStorage.getItem("psa.monitor")||"fit"'
+Replace-DashboardCode 'J.sizes={list:Fe,get:()=>D.value,set:e=>{D.value=e,D.onchange(),c&&requestAnimationFrame(()=>c.fit())}};' 'androidDashboard||(J.sizes={list:Fe,get:()=>D.value,set:e=>{D.value=e,D.onchange(),c&&requestAnimationFrame(()=>c.fit())}});'
 Replace-DashboardCode ')),f("#pageName").textContent=' ')),androidDashboard&&revealAndroidTab(),f("#pageName").textContent='
-Replace-DashboardCode 'kt.appendChild(this.el),this.els={}' '(androidDashboard||kt.appendChild(this.el)),this.els={}'
-Replace-DashboardCode 'showing(t){this.el.hidden=!t;for(const i of Object.values(this.els)){const s=h[i.dataset.id],n=t?s.show:s.hide;n&&n(i.firstElementChild,i._ctx)}}' @'
+Replace-DashboardCode 'K.appendChild(this.el),this.els={}' '(androidDashboard||K.appendChild(this.el)),this.els={}'
+Replace-DashboardCode 'showing(t){this.el.hidden=!t;for(const s of Object.values(this.els)){const i=h[s.dataset.id],n=t?i.show:i.hide;n&&n(s.firstElementChild,s._ctx)}}' @'
 showing(t) {
     if (androidDashboard && !t) this.savedScrollTop = this.el.scrollTop;
     this.el.hidden = !t;
     if (androidDashboard && t) {
-        kt.appendChild(this.el);
+        K.appendChild(this.el);
         this.el.scrollTop = this.savedScrollTop ?? 0;
     }
     for (const panel of Object.values(this.els)) {
@@ -62,32 +62,32 @@ showing(t) {
     }
 }
 '@
-Replace-DashboardCode 'this.shape=Xt(t,i);' 'this.shape=androidDashboard&&matchMedia("(max-width: 700px)").matches?"tall":Xt(t,i);'
-Replace-DashboardCode 'const n=(i-U*(t-1))/t;this.el.style.gridTemplateColumns=' @'
-const minRow = androidDashboard && this.shape === "tall" ? 60 : Pt;
-const n=(i-U*(t-1))/t;this.el.style.gridTemplateColumns=
+Replace-DashboardCode 'this.shape=oe(t,s);' 'this.shape=androidDashboard&&matchMedia("(max-width: 700px)").matches?"tall":oe(t,s);'
+Replace-DashboardCode 'const n=(s-U*(t-1))/t;this.el.style.gridTemplateColumns=' @'
+const minRow = androidDashboard && this.shape === "tall" ? 60 : At;
+const n=(s-U*(t-1))/t;this.el.style.gridTemplateColumns=
 '@
-Replace-DashboardCode 'n<Pt?`repeat(${t}, ${Pt}px)`' 'n<minRow?`repeat(${t}, ${minRow}px)`'
-Replace-DashboardCode 'classList.toggle("scroll",n<Pt)' 'classList.toggle("scroll",n<minRow)'
+Replace-DashboardCode 'n<At?`repeat(${t}, ${At}px)`' 'n<minRow?`repeat(${t}, ${minRow}px)`'
+Replace-DashboardCode 'classList.toggle("scroll",n<At)' 'classList.toggle("scroll",n<minRow)'
 [IO.File]::WriteAllText($file, $code)
 
 $file = Join-Path $WebRoot 'js/device.js'
 $code = [IO.File]::ReadAllText($file)
-Replace-DashboardCode 'html:()=>(G()?' 'html:()=>(document.documentElement.hasAttribute("data-direct-dashboard")||G()?'
+Replace-DashboardCode 'html:()=>(f()?' 'html:()=>(document.documentElement.hasAttribute("data-direct-dashboard")||f()?'
 [IO.File]::WriteAllText($file, $code)
 
 $file = Join-Path $WebRoot 'js/settings.js'
 $code = [IO.File]::ReadAllText($file)
-Replace-DashboardCode 'export const cfg={..._,...g};' @'
-export const cfg={..._,...g};
+Replace-DashboardCode 'export const cfg={...DEF,...A};' @'
+export const cfg={...DEF,...A};
 if (document.documentElement.hasAttribute('data-direct-dashboard')) {
-    if (!g.source) cfg.source = 'auto';
+    if (!A.source) cfg.source = 'auto';
     try {
         const prior = JSON.parse(localStorage.getItem('spooner.cfg') || '{}');
-        if (!g.source && ['auto', 'live', 'demo'].includes(prior.source)) cfg.source = prior.source;
-        if (g.social === undefined && prior.social === false) {
+        if (!A.source && ['auto', 'live', 'demo'].includes(prior.source)) cfg.source = prior.source;
+        if (A.social === undefined && prior.social === false) {
             cfg.social = false;
-            localStorage.setItem('psa.cfg', JSON.stringify({...g, social: false}));
+            localStorage.setItem('psa.cfg', JSON.stringify({...A, social: false}));
         }
     } catch { }
 }
@@ -103,7 +103,7 @@ const directGame = document.documentElement.hasAttribute('data-direct-dashboard'
 let androidStatus = 'connecting';
 
 '@ + [IO.File]::ReadAllText($file)
-Replace-DashboardCode 'R.then(()=>{g||X()});' @'
+Replace-DashboardCode 'R.then(()=>{v||X()});' @'
 if (directGame) {
     const project = createDirectTelemetryProjector();
     subscribeDirectTelemetry({
@@ -123,16 +123,16 @@ if (directGame) {
             S.fail = false;
         }
     });
-} else R.then(()=>{g||X()});
+} else R.then(()=>{v||X()});
 '@
-Replace-DashboardCode 'e==="source"&&(S.snap=null,S.at=0,M())' 'e==="source"&&!directGame&&(S.snap=null,S.at=0,M())'
-Replace-DashboardCode 'function M(){h.source' 'function M(){if(directGame)return;h.source'
-Replace-DashboardCode 'h.source==="auto"?ee():S.source==="demo"?b():O()' @'
-directGame ? (h.source === 'demo' ? b() : S.snap ? O() : E(H(null), 'none', ({
+Replace-DashboardCode 'e==="source"&&(S.snap=null,S.at=0,L())' 'e==="source"&&!directGame&&(S.snap=null,S.at=0,L())'
+Replace-DashboardCode 'function L(){w.source' 'function L(){if(directGame)return;w.source'
+Replace-DashboardCode 'w.source==="auto"?ee():S.source==="demo"?x():O()' @'
+directGame ? (w.source === 'demo' ? x() : S.snap ? O() : E(H(null), 'none', ({
     connecting: 'CONNECTING TO GAME', authentication: 'CHECK GAME PASSPHRASE',
     unavailable: 'GAME UNREACHABLE', unsupported: 'UNSUPPORTED GAME TELEMETRY',
     live: 'WAITING FOR GAME FRAME'
-})[androidStatus] || 'WAITING FOR GAME', '')) : h.source==="auto"?ee():S.source==="demo"?b():O()
+})[androidStatus] || 'WAITING FOR GAME', '')) : w.source==="auto"?ee():S.source==="demo"?x():O()
 '@
 [IO.File]::WriteAllText($file, $code)
 
@@ -143,39 +143,39 @@ const directGame = document.documentElement.hasAttribute('data-direct-dashboard'
 export let rebuild = !directGame;
 export const ready = directGame ? Promise.resolve() : fetch("/psa-host").then(e=>e.ok?e.json():null).then(e=>{rebuild=!!(e&&e.rebuild)}).catch(()=>{rebuild=!1}),
 '@
-Replace-DashboardCode 'export function feed(e,n){if(p=e,rebuild)return;' @'
-export function feed(e,n){
+Replace-DashboardCode 'export function feed(e,t){if(p=e,rebuild)return;' @'
+export function feed(e,t){
     if (directGame) {
         p = e;
         if (e.source !== 'live' || !document.documentElement.hasAttribute('data-game-actions')) {
             c = null;
-            T = 0;
+            l = 0;
             return;
         }
-        if (Date.now() - T >= 5000) {
-            const requestedAt = T = Date.now();
+        if (Date.now() - l >= 5000) {
+            const requestedAt = l = Date.now();
             directRequest('capabilities').then(reply => {
-                if (T === requestedAt && p?.source === 'live') c = {game: new Set(reply.game || []), hold: new Set(reply.holdable || [])};
-            }).catch(() => { if (T === requestedAt) T = 0; });
+                if (l === requestedAt && p?.source === 'live') c = {game: new Set(reply.game || []), hold: new Set(reply.holdable || [])};
+            }).catch(() => { if (l === requestedAt) l = 0; });
         }
         return;
     }
     if(p=e,rebuild)return;
 '@
-Replace-DashboardCode 'fetch("api/action",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({action:e,hold:c&&c.hold.has(e)?t:void 0})}).then(s=>s.json())' @'
-(directGame ? directRequest("action",e,c?.hold.has(e)?t:void 0)
-    : fetch("api/action",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({action:e,hold:c&&c.hold.has(e)?t:void 0})}).then(s=>s.json()))
+Replace-DashboardCode 'fetch("api/action",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({action:e,hold:c&&c.hold.has(e)?s:void 0})}).then(o=>o.json())' @'
+(directGame ? directRequest("action",e,c?.hold.has(e)?s:void 0)
+    : fetch("api/action",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({action:e,hold:c&&c.hold.has(e)?s:void 0})}).then(o=>o.json()))
 '@
-Replace-DashboardCode 'export function pressGame(e,n){return REMOTE?' @'
+Replace-DashboardCode 'export function pressGame(e,t){return REMOTE?' @'
 function pressAndroid(action, button, hold) {
     if (!document.documentElement.hasAttribute('data-game-actions')) { r('GAME ACTIONS ARE OFF ON THIS TABLET'); return false; }
     if (p?.source !== 'live') { r('WAITING FOR LIVE GAME TELEMETRY'); return false; }
     if (!c?.game.has(action)) { r('THIS ACTION IS UNAVAILABLE THROUGH GAME TELEMETRY'); return false; }
     return R(action, button, hold);
 }
-export function pressGame(e,n){return directGame?pressAndroid(e,n):REMOTE?
+export function pressGame(e,t){return directGame?pressAndroid(e,t):REMOTE?
 '@
-Replace-DashboardCode 'export function press(e,n,t){if(REMOTE)' 'export function press(e,n,t){if(directGame)return pressAndroid(e,n,t);if(REMOTE)'
+Replace-DashboardCode 'export function press(e,t,s){if(REMOTE)' 'export function press(e,t,s){if(directGame)return pressAndroid(e,t,s);if(REMOTE)'
 [IO.File]::WriteAllText($file, $code)
 
 $file = Join-Path $WebRoot 'js/pages/social.js'
@@ -186,13 +186,13 @@ const androidSocial = document.documentElement.hasAttribute('data-direct-dashboa
 '@ + [IO.File]::ReadAllText($file)
 Replace-DashboardCode '&&(S.REMOTE||S.inExe||new URLSearchParams(location.search).has("relay"))' '&&(androidSocial||S.REMOTE||S.inExe||new URLSearchParams(location.search).has("relay"))'
 Replace-DashboardCode 'shown:()=>!S.REMOTE&&(S.inExe||LIVE)&&!S.PANEL' 'shown:()=>!S.REMOTE&&(androidSocial||S.inExe||LIVE)&&!S.PANEL'
-Replace-DashboardCode 'setTimeout(Ne,2500)' '!androidSocial&&setTimeout(Ne,2500)'
+Replace-DashboardCode 'setTimeout(pe,2500)' '!androidSocial&&setTimeout(pe,2500)'
 # Social Away syncs desktop and remote views through the Windows server.
 Replace-DashboardCode '(e||S.REMOTE)&&import("../socialaway.js")' '!androidSocial&&(e||S.REMOTE)&&import("../socialaway.js")'
-Replace-DashboardCode 'return n(O)?o(c,l):(t("fetch",O)' @'
+Replace-DashboardCode 'return n(O)?o(c,d):(t("fetch",O)' @'
 const marketRequest = androidSocial && isTabletMarketUrl(O) &&
-    String(l?.method ?? c?.method ?? 'GET').toUpperCase() === 'GET';
-return (n(O)||marketRequest)?o(c,l):(t("fetch",O)
+    String(d?.method ?? c?.method ?? 'GET').toUpperCase() === 'GET';
+return (n(O)||marketRequest)?o(c,d):(t("fetch",O)
 '@
 [IO.File]::WriteAllText($file, $code)
 
@@ -205,7 +205,7 @@ const androidMarket = document.documentElement.hasAttribute('data-direct-dashboa
 '@ + [IO.File]::ReadAllText($file)
     Replace-DashboardCode 'const t=await(await fetch("/api/cargo")).json();' 'const t=androidMarket?await loadCargoMarket():await(await fetch("/api/cargo")).json();'
     Replace-DashboardCode 'const t=await(await fetch("/api/shops")).json();' 'const t=androidMarket?await loadShopLocations():await(await fetch("/api/shops")).json();'
-    Replace-DashboardCode 'a&&!fa?`${yl?' '(a||androidMarket)&&!fa?`${yl?'
+    Replace-DashboardCode 'a&&!Ta?`${cc?' '(a||androidMarket)&&!Ta?`${cc?'
     [IO.File]::WriteAllText($file, $code)
 }
 
@@ -238,41 +238,42 @@ import { openTabletSignIn } from '/js/tablet-social.js';
 let activeSignIn;
 
 '@ + [IO.File]::ReadAllText($file)
-Replace-DashboardCode 'if(!state.signing){state.signing=!0,c();try{const n=await l("/auth/start",{provider:e});try{window.chrome&&chrome.webview&&window.__hostBrowser?chrome.webview.postMessage(JSON.stringify({type:"openurl",url:n.url})):window.open(n.url,"_blank","width=520,height=760")}catch{}' @'
+Replace-DashboardCode 'if(!state.signing){state.signing=!0,l();try{const n=await f("/auth/start",{provider:e});/^\d{4}$/.test(n.code||"")&&(state.signing=n.code,l());try{window.chrome&&chrome.webview&&window.__hostBrowser?chrome.webview.postMessage(JSON.stringify({type:"openurl",url:n.url})):window.open(n.url,"_blank","width=520,height=760")}catch{}' @'
 if (!state.signing) {
     const attempt = activeSignIn = {};
     const waiting = () => activeSignIn === attempt && state.signing;
     let closePrompt;
     state.signing = true;
-    c();
+    l();
     try {
-        const n = await l("/auth/start",{provider:e});
+        const n = await f("/auth/start",{provider:e});
         if (!waiting()) return;
+        if (/^\d{4}$/.test(n.code||"")) { state.signing = n.code; l(); }
         closePrompt = openTabletSignIn(n.url, () => {
-            if (waiting()) { state.signing = false; c(); }
-        });
+            if (waiting()) { state.signing = false; l(); }
+        }, n.code);
 '@
-Replace-DashboardCode 'for(let i=0;i<300&&state.signing;i++){await Et(2e3);let o;' 'for(let i=0;i<300&&waiting();i++){await Et(2e3);if(!waiting())break;let o;'
+Replace-DashboardCode 'for(let i=0;i<300&&state.signing;i++){await bt(2e3);let o;' 'for(let i=0;i<300&&waiting();i++){await bt(2e3);if(!waiting())break;let o;'
 Replace-DashboardCode 'if(!o.waiting){if(o.error)' 'if(!waiting())break;if(!o.waiting){if(o.error)'
-Replace-DashboardCode '}state.signing=!1,c()}}async function Tt()' @'
+Replace-DashboardCode '}state.signing=!1,l()}}async function kt(' @'
 } finally {
         closePrompt?.();
-        if (activeSignIn === attempt) { activeSignIn = undefined; state.signing = false; c(); }
+        if (activeSignIn === attempt) { activeSignIn = undefined; state.signing = false; l(); }
     }
-}}async function Tt()
+}}async function kt(
 '@
 [IO.File]::WriteAllText($file, $code)
 
 $file = Join-Path $WebRoot 'js/pages/flight.js'
 $code = [IO.File]::ReadAllText($file)
 # The direct client only sends game actions in response to a player tap.
-Replace-DashboardCode 'const l=a&&!(s.qt&&s.qt.state==="traveling");' 'const l=!document.documentElement.hasAttribute("data-direct-dashboard")&&a&&!(s.qt&&s.qt.state==="traveling");'
-Replace-DashboardCode 'function Ke(t){const e=t._q.ap' 'function Ke(t){if(document.documentElement.hasAttribute("data-direct-dashboard"))return;const e=t._q.ap'
+Replace-DashboardCode 'const l=a&&!(n.qt&&n.qt.state==="traveling");' 'const l=!document.documentElement.hasAttribute("data-direct-dashboard")&&a&&!(n.qt&&n.qt.state==="traveling");'
+Replace-DashboardCode 'function as(t){const e=t._q.ap' 'function as(t){if(document.documentElement.hasAttribute("data-direct-dashboard"))return;const e=t._q.ap'
 [IO.File]::WriteAllText($file, $code)
 
 $file = Join-Path $WebRoot 'js/pages/mfd.js'
 $code = [IO.File]::ReadAllText($file)
-Replace-DashboardCode 'function Y(){document.hidden||' 'function Y(){document.documentElement.hasAttribute("data-direct-dashboard")||document.hidden||'
+Replace-DashboardCode 'function j(){document.hidden||' 'function j(){document.documentElement.hasAttribute("data-direct-dashboard")||document.hidden||'
 [IO.File]::WriteAllText($file, $code)
 
 $file = Join-Path $WebRoot 'js/pages/keybinds.js'
@@ -292,5 +293,5 @@ Replace-DashboardCode 'update(e){if(!i||n!==e)' 'update(e){if(androidControls)re
 $file = Join-Path $WebRoot 'js/pages/foot.js'
 $code = [IO.File]::ReadAllText($file)
 # The Windows dashboard can hide tracked contracts in its service. Android reads the tracked contract from the game.
-Replace-DashboardCode 'mt=i.mid||i.tracked&&i.source==="game"?' 'mt=!document.documentElement.hasAttribute("data-direct-dashboard")&&(i.mid||i.tracked&&i.source==="game")?'
+Replace-DashboardCode 'Lt=i.mid||i.tracked&&i.source==="game"?' 'Lt=!document.documentElement.hasAttribute("data-direct-dashboard")&&(i.mid||i.tracked&&i.source==="game")?'
 [IO.File]::WriteAllText($file, $code)

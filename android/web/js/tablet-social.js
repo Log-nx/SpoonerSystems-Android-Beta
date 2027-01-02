@@ -4,7 +4,7 @@ const providerRoutes = new Map([
   ['discord.com', ['/oauth2/authorize', '/api/oauth2/authorize']],
 ]);
 
-export function openTabletSignIn(address, cancel) {
+export function openTabletSignIn(address, cancel, code) {
   const url = new URL(address);
   const authRoute = url.hostname === relayHost ? url.pathname === '/auth/go'
     : providerRoutes.get(url.hostname)?.includes(url.pathname);
@@ -32,7 +32,14 @@ export function openTabletSignIn(address, cancel) {
     event.preventDefault();
     dismiss();
   });
-  dialog.append(heading, instructions, link, close);
+  dialog.append(heading, instructions);
+  if (/^\d{4}$/.test(code || '')) {
+    const confirm = document.createElement('p');
+    confirm.className = 'tablet-sign-in-code';
+    confirm.textContent = `Confirm this code in the browser: ${code}`;
+    dialog.append(confirm);
+  }
+  dialog.append(link, close);
   document.body.append(dialog);
   dialog.showModal();
   return () => dialog.remove();
