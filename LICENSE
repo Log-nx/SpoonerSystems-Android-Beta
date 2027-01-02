@@ -113,8 +113,9 @@ It only sends something in these cases:
   from this PC. It doesn't go through the party server or the internet. The
   link isn't encrypted, so use it only on a network you trust, such as your
   own home. A device can only look until you press ALLOW CONTROLS for it; it can
-  then press the dash's buttons, switch its alerts, and change your BLUEPRINTS
-  list. Which devices you added is saved on this PC only (data\remote.json),
+  then press the dash's buttons, switch its alerts, and change your tabs, pages,
+  most of the dash's settings and your lists (such as BLUEPRINTS, cargo and map
+  markers). Which devices you added is saved on this PC only (data\remote.json),
   and REMOVE shuts one out.
 - Counting (Settings > COUNT ME, on unless you switch it off): once a day, the
   app tells the party server it's running, with a random number it made for
@@ -146,6 +147,9 @@ It only sends something in these cases:
   list follows you to another PC or a reinstall. Signing in with both links
   them to the one account. It never gets your email or password, and the
   sign-in key Twitch or Discord gives it is used once and handed straight back.
+  Before anything is signed in, a page in your browser asks whether it was
+  you, with a code the app shows too. A sign-in that isn't used for 90 days
+  runs out, and SIGN OUT EVERYWHERE ends it on every PC at once.
   Signing out on a PC removes it from that PC; to have your account deleted
   from the party server, ask on the Issues page. Linking apps with a move code
   (Settings > MOVE TO A NEW APP) keeps the same on the party server - your
@@ -154,9 +158,10 @@ It only sends something in these cases:
   are and your party code go to your friends (or your org: your friends in it,
   or everyone in it if your rank may send org beacons) who have switched
   that kind of beacon on; sent to ALL, also to anyone on your game server who
-  takes beacons from everyone there. Getting beacons is off until you switch
-  it on. While "also from anyone on my server" is on, and when you send to
-  ALL, the game server you're on (its id from the game's log, not its
+  takes beacons from everyone there. Getting beacons, and "also from anyone
+  on my server", are on unless you switch them off (SOCIAL > BEACON >
+  SETTINGS). While "also from anyone on my server" is on, and when you send
+  to ALL, the game server you're on (its id from the game's log, not its
   address) goes to the party server.
 - Looking for group (SOCIAL > LOOKING FOR GROUP): a group you create (its
   activity, message, size, roles, time, game build and your name) is kept on
@@ -171,6 +176,36 @@ It only sends something in these cases:
   has marked hostile. A PUBLIC org's member list can be seen by anyone signed
   in (a member can hide themselves from it); a PRIVATE org's only by its
   members and the players it invited. Leaving an org takes you out of it.
+- Org chart and goals: the party server also keeps an org's chart, its goals
+  and each member's progress: days in the org, ops attended and led, beacons
+  answered, goals signed off and by whom, and any note a member adds when
+  asking for a sign-off. Members see the chart and the org's shared goals.
+  Your own progress is for you and the people above you in your org who handle
+  promotions and sign-offs. Leaving the org deletes your progress.
+- Sharing your completed contracts (ORG > PROMOTIONS, off until you switch it
+  on): sends one number, how many contracts you've completed, and only what
+  you complete from then on is counted. The people above you who handle
+  promotions and sign-offs can see it, and it adds to the org's shared goals.
+  You can switch it off at any time.
+- Sharing a location with your org (MAP > MARKERS > SEND): the marker's name,
+  a short code for it and your player name go in the org's activity log, where
+  its members can see them and open the marker.
+- An org's own Discord stays its own: an org's leader, or a member they give
+  the right to, can connect the org to Discord channels by pasting a webhook
+  link. That link can only be used to post to the one channel it was made for:
+  it can't read messages, see members or change the Discord server. The party
+  server stores it scrambled (encrypted), never shows it to anyone, and uses
+  it only for a test post and the posts that were ticked. Those can be ops,
+  org goals, locations members share with the org, and who joined, applied,
+  was promoted, left, was removed or was banned, with player names. A shared
+  location is posted with the marker's name, where it is and its code.
+  Beacons and groups members make for the org can be posted too. A beacon's
+  post has its type, the player's name and their star system, not the exact
+  place. A group's post has the player's name and the group's details, such as
+  its message, start time and roles.
+  Deleting the webhook in Discord stops it straight away. Posts already made
+  are on that Discord, and its owners look after them.
+- None of this needs your real name, email, passwords or payment details.
 - Player cards, blocking and reporting: tapping a player's name shows their
   name, org and the friends you share. Who you block (by their friend code)
   is kept on the party server so it works on every PC. Reporting a player or
@@ -181,7 +216,11 @@ It only sends something in these cases:
   Windows username taken out, plus your player name, the language your game is
   set to and any language pack in it (with the start of contract messages the
   app couldn't read), anything you typed and any
-  pictures you add. REPORT MINING SCANNER ISSUE also takes a picture of your
+  pictures you add. SEND REPORT also includes your Windows version, the name
+  and memory of your graphics card, and the version and date of its driver.
+  For each crash of the app, it adds whether the game was running or stopped
+  around then, and which graphics driver events Windows recorded in the two
+  minutes before and after it. REPORT MINING SCANNER ISSUE also takes a picture of your
   game screen, and shows it to you before anything is sent.
 - Reading your screen (MINING > AUTO-READ, off until you switch it on): this
   sends nothing. The app looks at the screen for mining scan and refinery
@@ -272,7 +311,7 @@ Apart from what is listed above (player names and friend codes, shared scan
 numbers, signed-in accounts with their player cards, ratings, places you add, Community Rep,
 waiting friend requests, who is in a party, looking-for-group groups,
 orgs, blocks and the counts), the party server saves nothing. It backs up what
-it saves at every restart and once a day, and keeps the newest 40 backups, so
+it saves at every restart and once a day, and keeps the newest 14 backups, so
 something deleted can stay in those for a while. The developer runs the party
 server, on a hosting company's computers (Railway). Game logs can hold other players' names; if you
 share screenshots or files from Spooner Systems, what's in them is yours to

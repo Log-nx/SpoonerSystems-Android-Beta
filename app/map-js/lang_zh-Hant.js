@@ -425,6 +425,219 @@ GOOD IS HARD TO SEE ON YOUR PANELS|正常色在面板上不明顯
 WARNINGS LOOK LIKE YOUR COLOUR|警告色和你的顏色太像
 DANGER LOOKS LIKE YOUR COLOUR|危險色和你的顏色太像
 WARNINGS AND DANGER LOOK ALIKE|警告色和危險色太像
+THE SCANNER'S GUESS. CHECK IT AGAINST THE PICTURE|掃描器的猜測。請對照圖片核對
+ADD PICKUP|新增取貨點
+SET DROP-OFF|設定送貨點
+COLLECT FROM|取貨地點
+DELIVER TO|送貨地點
+THE GAME DOESN'T SAY WHERE TO COLLECT THIS: ADD IT FROM THE CONTRACT|遊戲沒有說明取貨地點：請依合約新增
+THE GAME ONLY GIVES THE SYSTEM: SET THE DROP-OFF FROM THE CONTRACT|遊戲只給出星系：請依合約設定送貨點
+MANIFEST|貨物清單
+COMMODITY|商品
+SPACE LEFT|剩餘空間
+NOTHING ABOARD YET|船上還沒有貨物
+ADD WHAT YOU LOAD TO KEEP TRACK OF IT|新增你裝載的貨物以便記錄
+OVER YOUR CARGO SPACE BY|超出貨艙：
+THE MANIFEST IS FULL|貨物清單已滿
+RING|環線
+A RING ENDS WHERE IT STARTS|環線會回到起點
+NOTHING TO BUY WHERE YOU ARE: THE RING STARTS AT ITS FIRST STOP|此處無貨可買：環線從第一站開始
+LEFT OUT: PUT IT BACK IN HAULING CONTRACTS|已排除：可在貨運合約中放回
+BY LAST UPDATED|依更新時間
+YOUR BROWSER MUST SHOW THIS CODE:|瀏覽器必須顯示此代碼：
+SIGN OUT EVERYWHERE|在所有裝置上登出
+TAP AGAIN TO SIGN OUT EVERYWHERE|再點一次即可在所有裝置上登出
+SIGNED OUT ON EVERY PC AND DEVICE|已在所有電腦和裝置上登出
+A TAB ON THE LEFT OF FLIGHT|FLIGHT 左側的標籤
+A TAB ON THE LEFT OF THESE PAGES|這些頁面左側的分頁
+SLIDES OUT ON THE PAGES YOU CHOOSE, NEVER OVER THE GAME|在你選擇的頁面上滑出，絕不覆蓋遊戲
+THE LANDING CAMERA IS ON THE LEFT SIDE|著陸攝影機在左側
+TAP IT AND THE LANDING CAMERA SLIDES OUT|點一下，著陸攝影機就會滑出
+COMES OUT WITH THE LANDING GEAR|隨起落架一起滑出
+OFF: ONLY WHEN YOU TAP ITS TAB|關閉：僅在點擊標籤時
+SLIDES OUT ON THE FLIGHT PAGE, NEVER OVER THE GAME|在 FLIGHT 頁面上滑出，絕不覆蓋遊戲
+CALIBRATING: SIT STILL|校準中：請保持靜止
+NOT CALIBRATED YET: LAND ONCE|尚未校準：請先降落一次
+TRADING|交易
+MARKET|市場
+LISTING|刊登
+PICKUP DIARY|取貨日誌
+PLAYER LISTINGS FROM UEX|來自UEX的玩家刊登
+FOR SALE|出售
+WANTED|徵求
+FOR RENT|出租
+SWAP|交換
+GET LISTINGS|取得刊登
+LISTINGS COME FROM UEXCORP.SPACE WHEN YOU PRESS THIS. PHOTOS ARE SHOWN, NEVER KEPT|按下後從uexcorp.space取得刊登。圖片僅顯示，不儲存
+KIND|類型
+SYSTEM|星系
+ANY SYSTEM|任意星系
+CATEGORY|分類
+ALL CATEGORIES|全部分類
+CHEAPEST FIRST|最便宜優先
+NEWEST FIRST|最新優先
+HIDE SOLD OUT|隱藏已售完
+NO LISTINGS MATCH|沒有符合的刊登
+PICK A LISTING|選擇一則刊登
+SELLER|賣家
+BUYER|買家
+PICKUP|取貨點
+IN STOCK|庫存
+LISTED|上架
+ENDS|截止
+SOLD OUT|已售完
+PLOT COURSE|規劃航線
+ADD TO PICKUP DIARY|加入取貨日誌
+IN THE DIARY|已在日誌中
+OPEN ON UEX|在UEX開啟
+TO MESSAGE THEM, OPEN THE LISTING ON UEX: MESSAGES GO THROUGH UEX, NOT THROUGH US|要聯絡對方，請在UEX開啟刊登。訊息經由UEX，不經過我們
+NOTHING TO COLLECT YET|尚無待取物品
+ADD A LISTING AND IT WAITS HERE|加入刊登後會顯示在這裡
+TO COLLECT|待取
+COLLECTED|已取
+ONE RUN FOR ALL|一趟取完
+THE DIARY IS KEPT ON THIS PC ONLY|日誌僅儲存在這台電腦上
+PLACE NOT ON THE MAP|地點不在地圖上
+NO PLACE GIVEN|未提供地點
+COULDN'T REACH UEXCORP.SPACE|無法連線到uexcorp.space
+LISTINGS ARE ON YOUR PC ONLY|刊登僅儲存在你的電腦上
+NO PHOTO|無圖片
+PICKUPS|取貨清單
+HOLD A TAB ON THE BAR TO MOVE IT|長按分頁列上的分頁即可移動
+MESSAGE SELLER|聯絡賣家
+MESSAGE BUYER|聯絡買家
+MESSAGED|已聯絡
+MESSAGES ARE SENT ON UEX'S WEBSITE WITH YOUR OWN UEX ACCOUNT: THIS OPENS THE LISTING THERE|訊息需在 UEX 網站上用你自己的 UEX 帳號傳送：點擊將在那裡開啟該商品頁
+PICKUP IN 15 MINUTES|15 分鐘後取貨
+TIME TO PICK UP YOUR ITEM|該去取貨了
+CHOOSE A SHIP|選擇艦船
+PICKUP REMINDERS|取貨提醒
+A NOTICE 15 MINUTES BEFORE A PICKUP IN YOUR TRADING DIARY, AND AT ITS TIME|在取貨日誌中的取貨前 15 分鐘及到點時提醒
+OFF: NO NOTICE AT ALL|關閉：完全不提醒
+ALERT ME|提醒我
+HOLOGRAM|全像圖
+NOTHING IN THE RUN YET|行程裡還沒有內容
+PICK A TRADE RUN, OR ACCEPT A HAULING CONTRACT IN THE GAME|選擇一條貿易路線，或在遊戲中接受運輸合約
+TRADE RUN|貿易路線
+FASTEST|最快
+AVOID PIRATES|避開海盜
+DANGER REPORT ON THIS WAY|這條路上有危險回報
+DANGER REPORTS ON THIS WAY|這條路上有危險回報
+GOES THROUGH PYRO: NO LAW THERE|途經派羅：那裡沒有法律
+DROP OUT EARLY AND JUMP AGAIN, OFF THE BUSY LINE: LOWER RISK, NEVER SAFE|提前退出量子並在繁忙航線之外再次跳躍：風險較低，但並不安全
+NO QUIETER WAY FOR THIS RUN|這趟行程沒有更安靜的路線
+SHOW THE ROUTE ON THE MAP|在地圖上顯示路線
+RUN DONE|行程完成
+CLEAR THE RUN|清空行程
+DO THIS RUN|跑這一趟
+IN THE RUN: SEE THE RUN FOR EVERY STOP|已加入行程：每一站都在行程裡
+SORT BY|排序
+LENGTH|長度
+FILTER|篩選
+THE MAP COULD NOT SHOW THE RUN|地圖無法顯示這趟行程
+UNLOAD AND LOAD|卸貨並裝貨
+GAME TELEMETRY DEBUG INFO IS OFF. TURN IT ON IN THE GAME: OPTIONS › COMMS, FOIP, VR & HEAD TRACKING|GAME TELEMETRY DEBUG INFO 已關閉。請在遊戲中開啟：OPTIONS › COMMS, FOIP, VR & HEAD TRACKING
+NO SERVER NUMBERS FROM THE GAME. TURN ON GAME TELEMETRY DEBUG INFO: OPTIONS › COMMS, FOIP, VR & HEAD TRACKING|遊戲沒有傳送伺服器數據。請開啟 GAME TELEMETRY DEBUG INFO：OPTIONS › COMMS, FOIP, VR & HEAD TRACKING
+SIGN IN WITH TWITCH OR DISCORD TO SEND A BEACON|使用 Twitch 或 Discord 登入後才能發送信標
+SIGN IN WITH TWITCH OR DISCORD TO JOIN A GROUP|使用 Twitch 或 Discord 登入後才能加入隊伍
+SIGN IN TO ADD THEM, OR ASK FOR THEIR FRIEND CODE|登入後才能新增，或向對方索取好友碼
+YOU CAN'T DO THAT: YOUR ACCOUNT WAS BANNED|無法操作：你的帳號已被封鎖
+COMMODITIES|商品
+TRADE RUNS|貿易路線
+COULDN'T GET PRICES|無法取得價格
+COULDN'T GET NEW PRICES: THESE ARE THE LAST ONES|無法取得新價格：這是上次的價格
+PRICES ARE ON YOUR PC ONLY|價格僅在你的電腦上可用
+WHAT EVERY SHOP PAYS, TODAY|今天各商店的價格
+PRICES REPORTED BY PLAYERS|玩家回報的價格
+REFRESH|重新整理
+BOTH WAYS|可買可賣
+SELL ONLY|僅可出售
+BY NAME|依名稱
+BY MARGIN|依價差
+NO PRICES REPORTED|無價格回報
+ALL COMMODITIES|全部商品
+BUY AT|購買地點
+SELL AT|出售地點
+WANTS|需求
+NOT ON THE MAP YET|尚未在地圖上
+PLAYER OWNED|玩家所有
+OLD PRICE|舊價格
+BEST RUN|最佳路線
+PROFIT|利潤
+NOTHING FOUND|未找到
+QUICK PROFIT|快速獲利
+ONE RUN|單次貿易
+THREE IN A ROW|連續三次
+FROM WHERE I AM|從我的位置出發
+THIS SYSTEM ONLY|僅限本星系
+TO SPEND|可用資金
+SET YOUR CARGO SPACE FIRST|請先設定貨艙空間
+NOTHING PAYS WITH THESE CHOICES|依這些條件沒有可獲利的路線
+WHERE YOU ARE ISN'T KNOWN YET: RUNS FROM ANYWHERE ARE SHOWN|尚不知道你的位置：顯示從任何地方出發的路線
+COSTS|成本
+AN HOUR|每小時
+ALL PRICES|全部價格
+IN ALL|合計
+THE RUN|運輸路線
+HAULING CONTRACTS|貨運合約
+STOPS|站
+WORKING OUT THE RUN|正在計算路線
+THE MAP DATA DID NOT LOAD|地圖資料未能載入
+CLOSE AND REOPEN THE APP|請關閉並重新開啟應用程式
+NO HAULING CONTRACTS|沒有貨運合約
+ACCEPT ONE IN THE GAME AND IT SHOWS HERE|在遊戲中接受一個，就會顯示在這裡
+DROP-OFF NOT ON THE MAP YET|卸貨點尚未在地圖上
+PICKUP NOT ON THE MAP YET|取貨點尚未在地圖上
+NO WAY THERE FROM HERE|從這裡無法到達
+ALL DELIVERED|全部已送達
+START OVER|重新開始
+ONE RUN FOR ALL OF THEM, SAVING|合併成一條路線，節省
+NOTHING TO ROUTE YET|暫時沒有可規劃的內容
+SEE HAULING CONTRACTS FOR WHY|原因請看貨運合約
+UNLOAD|卸貨
+YOU ARE HERE|你在這裡
+SHOW ON MAP|在地圖上顯示
+A LOT OF CARGO: THIS IS A GOOD ORDER, MAYBE NOT THE VERY BEST|貨物很多：這是不錯的順序，但未必最佳
+WHERE YOU ARE ISN'T KNOWN YET: THE RUN STARTS AT ITS FIRST STOP|尚不知道你的位置：路線從第一站開始
+TAP A CARGO WHEN IT'S LOADED, AND AGAIN WHEN IT'S DELIVERED|裝好後點一下貨物，送達後再點一下
+LEFT OUT|已排除
+IN THE RUN|在路線中
+DELIVERED|已送達
+WAITING|等待中
+TOO BIG FOR ONE TRIP|一趟裝不下
+TRIPS|趟
+NOT SET: THE RUN WON'T CHECK IT FITS|未設定：路線不會檢查是否裝得下
+SET BY YOU|由你設定
+USE MY SHIP'S|使用我的飛船的數值
+FROM YOUR SHIP|來自你的飛船
+LOOKING IT UP|正在查詢
+LOOK UP MY SHIP'S|查詢我的飛船
+FROM UEXCORP.SPACE, ONLY WHEN YOU PRESS THIS|來自 uexcorp.space，僅在你按下時取得
+FULLEST|最滿時
+THE MAP COULD NOT OPEN|無法開啟地圖
+THAT SHIP ISN'T ON THE LIST: TYPE WHAT IT HOLDS|清單裡沒有這艘飛船：請輸入它的載貨量
+COULDN'T GET SHIP SIZES|無法取得飛船尺寸
+LANDING CAMERA|著陸相機
+STANDBY|待機
+COMES ON WITH THE LANDING GEAR|放下起落架時開啟
+NO GROUND BELOW YET|下方還沒有地面
+GOOD DESCENT|下降良好
+EASE OFF|放慢下降
+SLOW DOWN|減速
+HOLDING HEIGHT|保持高度
+HEIGHT|高度
+DESCENT|下降
+TOUCHDOWN IN|接地還有
+GROUND SPEED|對地速度
+TOO FAST OVER THE GROUND|貼地速度過快
+SWITCHES ON|開啟時機
+ALWAYS|始終
+AHEAD|前方
+STRAIGHT DOWN|正下方
+VIEW|視圖
+ALLOW CONTROLS FOR THIS DEVICE FIRST: SETTINGS ON YOUR PC|請先允許此裝置進行操作：在電腦的設定中
+THAT ONE CAN ONLY BE DONE ON YOUR PC|此操作只能在電腦上完成
+TOO QUICK. ONE AT A TIME|太快了。請一次一個
 PEOPLE ANSWERED|應答人數
 REINFORCED|增援到達
 REFUELLED|已加油
@@ -592,6 +805,7 @@ NOT NOW|稍後再說
 TAP AGAIN|再點一次
 COUPLED|耦合
 DECOUPLED|解耦
+DECOUPLE|解耦
 ON, BUT ALL VOICES ARE OFF|已開啟，但所有語音皆關閉
 SIX IS THE MOST - TAP A FILLED STAR TO FREE A PLACE|最多六個 - 點實心星號可空出位置
 TAP A BUTTON TO ADD IT TO CONTROLS OR TAKE IT OFF|點按鈕即可加入控制或移除
@@ -628,6 +842,16 @@ NOT A BLUEPRINT LIST|不是藍圖清單
 USE AN SCMDB OR SMART CITIZEN EXPORT|請使用 SCMDB 或 SMART CITIZEN 的匯出檔
 THAT FILE COULD NOT BE READ|無法讀取該檔案
 SHIELDS DOWN|護盾失效
+LOW BOOST|加力不足
+BOOST DEPLETED|加力耗盡
+SLIDE-OUT|滑出式
+LANDING CAMERA TAKEN OFF · EDIT LAYOUT PUTS IT BACK|著陸相機已移除 · 可在「編輯版面」中恢復
+THE LANDING CAMERA IS BACK ON THE SIDE|著陸相機已回到側邊
+CLEAR ALL|全部清除
+TAP AGAIN TO CLEAR|再次點擊以清除
+CLEAR EVERY ALERT|清除所有警報
+REMOVES ALL YOUR SOUNDS AND LOADOUTS FROM THE APP. THE FILES ON YOUR PC STAY|從應用程式移除你的全部聲音和方案，電腦上的檔案保留
+YOUR SOUNDS ARE CLEARED|你的聲音已清除
 VOICE: {}|語音：{}
 ONLY FOR THE GAME, NEVER THE DEMO|僅用於遊戲，DEMO 不播報
 PULL UP NEEDS THE RADAR TO SEE THE GROUND|拉升警示需要雷達偵測到地面
@@ -1389,6 +1613,12 @@ CREATE A BEACON|建立信號
 AVAILABLE|可接受
 MINE|我的
 SEND TO|傳送給
+DESTINATION|目的地
+EVERYONE WHO SEES YOUR BEACON SEES THIS|看到你信標的人都會看到這裡
+SEND BEACON|傳送信標
+SEND WITHOUT A DESTINATION|不帶目的地傳送
+NO PLACE BY THAT NAME ON THE MAP|地圖上沒有這個名稱的地點
+PICK A PLACE FROM THE LIST, OR CLEAR THE BOX|請從清單中選擇地點，或清空輸入框
 MY ORG|我的組織
 MY SERVER|我的伺服器
 TAP AGAIN TO SEND|再點一次傳送
@@ -1424,6 +1654,13 @@ ON YOUR MARKERS|已在你的標記中
 ADD TO MY MARKERS|加入我的標記
 EXACT SPOT NOT SHARED YET|尚未分享準確位置
 LOCATION NOT SHARED YET|尚未分享位置
+BEACON PARTY|信號隊伍
+CALLED THE BEACON|發出了信號
+COMING TO YOU|正在趕來
+ON YOUR WAY|你正在路上
+ON THEIR WAY|在路上
+THEIR LOCATION|對方位置
+NEEDS A RIDE|需要搭載
 WITH YOU NOW|已到你身邊
 WITH THEM NOW|已到現場
 JUMPING|躍遷中
@@ -2037,4 +2274,436 @@ YOUR BIO IS GONE|你的簡介已刪除
 KEEP IT CLEAN: ONE OF THOSE WORDS ISN'T ALLOWED|請文明用語：其中有不允許的詞
 CHANGE THE ICON|變更圖示
 Hauler by day, bounty hunter by night|白天跑貨運，晚上獵賞金
+# orgtr45: the org chart, goals, promotions and the Discord feed, and the words beside them (30 Dec)
+APPLICATIONS|加入申請
+RANKS & PERMISSIONS|軍階與權限
+DIPLOMACY|外交
+BANS|封鎖名單
+ORG CHART|組織架構圖
+SET GOALS|設定目標
+SIGN OFF GOALS|確認目標
+DISCORD FEED|DISCORD 動態
+ORG GOALS|組織目標
+PROMOTIONS|晉升
+LIST|列表
+LEADS THE ORG|領導本組織
+NOT ON THE CHART|未在架構圖中
+SEE IN CHART|在架構圖中查看
+SEE IN CHART ▸|在架構圖中查看 ▸
+REPORTS TO|上級
+CHANGING THE CHART|正在變更架構圖
++ ADD A BRANCH|+ 新增部門
+AUTO-ARRANGE|自動排列
+ONLY REPORT TO A HIGHER RANK|上級的軍階必須更高
+{#} CHANGE NOT SAVED|{#} 項變更未儲存
+{#} CHANGES NOT SAVED|{#} 項變更未儲存
+DRAG SOMEONE ONTO WHO THEY REPORT TO|將成員拖曳到其上級身上
+SAVE CHART|儲存架構圖
+SAVING…|正在儲存…
+TAP AGAIN TO DROP {#} CHANGE|再點一次放棄 {#} 項變更
+TAP AGAIN TO DROP {#} CHANGES|再點一次放棄 {#} 項變更
+◂ WHOLE CHART|◂ 完整架構圖
+{#} MEMBERS ·|{#} 名成員 ·
+· THIS ONE MADE ITSELF FROM YOUR RANKS: CHANGE IT TO MAKE IT YOURS|· 此圖依你們的軍階自動產生：變更後即為你們自己的版本
+THIS ONE MADE ITSELF FROM YOUR RANKS: CHANGE IT TO MAKE IT YOURS|此圖依你們的軍階自動產生：變更後即為你們自己的版本
+· MADE FROM YOUR RANKS|· 依軍階產生
+MADE FROM YOUR RANKS|依軍階產生
+· {#} BRANCH|· {#} 個部門
+· {#} BRANCHES|· {#} 個部門
+{#} NOT ON THE CHART|{#} 人未在架構圖中
+CHANGE THE CHART|變更架構圖
+LEAD WANTED|徵求負責人
+{#} PERSON|{#} 人
+{#} PEOPLE|{#} 人
+NAME ME|請命名
+UNDER|隸屬於
+IN IT|部門成員
+DIRECT REPORTS|直屬下級
+· {#} IN ALL|· 共 {#} 人
+NOBODY IN IT YET|還沒有人
+NOBODY REPORTS TO THEM|沒有下級
+MOVE UNDER…|變更上級…
+NOBODY OF A HIGHER RANK IS LEFT|沒有軍階更高的人了
+TAKE OFF THE CHART|移出架構圖
+PLAYER CARD|玩家卡片
+YOUR ROLE ▸|你的職責 ▸
+IN THE LIST ▸|在列表中查看 ▸
+THIS BRANCH|此部門
+LOOKING FOR A LEAD|正在尋找負責人
+REMOVE THIS BRANCH|移除此部門
+ITS PEOPLE MOVE UP TO WHO IT'S UNDER|部門成員將移到上一級之下
+~{} PUT THEMSELVES FORWARD|{} 自薦擔任負責人
+TAKE MY NAME BACK|撤回自薦
+I'D LIKE TO LEAD IT|我想擔任負責人
+BRANCH|部門
+DRAG SOMEONE HERE TO TAKE THEM OFF|拖曳到這裡即可移出架構圖
+NOBODY MATCHES|沒有符合的人
+BRANCH NAME|部門名稱
+Find someone|尋找成員
+LET GO: OFF THE CHART|放開：移出架構圖
+~LET GO: UNDER {}|放開：歸入 {} 之下
+GREEN: THEY CAN REPORT THERE|綠色：可以設為上級
+ALREADY THERE|已經在這裡了
+~{} IS UNDER THEM|{} 是其下級
+~{} ISN'T A HIGHER RANK|{} 的軍階並沒有更高
+TAKEN BACK|已撤回
+YOUR LEADERS WILL SEE IT|你的管理層會看到
+CHART SAVED|架構圖已儲存
+EVERY BRANCH NEEDS A NAME|每個部門都需要名稱
+~{} WOULD BREAK THAT RULE - MOVE THEM FIRST|{} 會違反該規則 - 請先移動該成員
+SOMEONE ELSE CHANGED THE CHART - CANCEL TO SEE THEIRS|其他人變更了架構圖 - 取消即可查看對方的版本
+DAYS IN THE ORG|加入組織天數
+OPS ATTENDED|參加的行動
+OPS LED|帶領的行動
+BEACONS ANSWERED|回應的信號
+CONTRACTS COMPLETED|完成的合約
+Counts itself: since they joined|自動計數：從對方加入時算起
+Counts itself: they said GOING and were in the op party|自動計數：對方選擇了「參加」，並在行動隊伍中
+Counts itself: an op they posted, with others in its party|自動計數：對方發布的行動，且隊伍中有其他人
+Counts itself: they really reached someone who called (not friends or org mates)|自動計數：對方確實趕到了求助者身邊（好友和組織成員不算）
+Counts itself: only for members who share it|自動計數：僅限分享此資料的成員
+Counts itself: since you joined|自動計數：從你加入時算起
+Counts itself: say GOING and be in the op party|自動計數：選擇「參加」，並在行動隊伍中
+Counts itself: an op you post, with others in its party|自動計數：你發布的行動，且隊伍中有其他人
+Counts itself: really reach someone who called (not friends or org mates)|自動計數：確實趕到求助者身邊（好友和組織成員不算）
+Counts itself: once you share it, below the steps|自動計數：在步驟下方開啟分享後生效
+NOBODY, THEY TICK IT|無需確認，自己勾選
+WHO THEY REPORT TO|直屬上級
+ANY OFFICER|任一軍官
+ONLY THE LEADER|僅限領袖
+NOT NEEDED|不需要
+A NOTE OR LINK|備註或連結
+POSTED IN DISCORD|發布在 DISCORD
+Read the org rules|閱讀組織規則
+Say hi in voice chat|在語音聊天中打聲招呼
+Fly with an officer|與一名軍官一起飛行
+Help a new member|幫助一名新成員
+ANYTHING|任何內容
+OPS|行動
+You write it, you count it.|內容由你寫，進度由你記。
+Counts itself: ops that happened, two or more in the party.|自動計數：實際進行過、隊伍至少兩人的行動。
+Counts itself.|自動計數。
+Counts itself, from members who share it.|自動計數，來自分享此資料的成員。
+OF {#}|/ {#}
+OF {#} OPS|/ {#} 次行動
+OF {#} BEACONS|/ {#} 個信號
+OF {#} CONTRACTS|/ {#} 份合約
+NEW OP|新行動
+OP CHANGED OR CANCELLED|行動變更或取消
+OP STARTING SOON|行動即將開始
+NEW ORG GOAL|新組織目標
+ORG GOAL REACHED|組織目標達成
+SOMEONE JOINED|有人加入
+SOMEONE PROMOTED|有人晉升
+SOMEONE LEFT|有人離開
+NEW APPLICATION|新加入申請
+MEMBER REMOVED|成員被移除
+MEMBER BANNED|成員被封鎖
+LEADERS ONLY|僅限管理層
+NO END DATE|無截止日期
+TIME'S UP|時間到
+ENDS SOON|即將結束
+{#} HOURS LEFT|剩餘 {#} 小時
+{#} DAYS LEFT|剩餘 {#} 天
+THE LEADER|領袖
+THE LEADER ⟳|領袖 ⟳
+~{#} × {} OR HIGHER|{#} × {} 以上
+~{} OR HIGHER ⟳|{} 以上 ⟳
+~{} OR HIGHER|{} 以上
+WHOLE ORG|整個組織
+✓ MARK IT DONE|✓ 標記為完成
++1 I DID ONE|+1 我完成了一次
+NOT DONE AFTER ALL|其實還沒完成
+CHANGE|變更
+✓ JUST POSTED|✓ 剛剛發布
+✓ DONE TOGETHER|✓ 共同完成
+NOT DONE YET|尚未完成
+~BY {} · THEY KEEP COUNT|由 {} 發布 · 由發布者計數
+~BY {} · ANYONE CAN ADD TO IT|由 {} 發布 · 任何人都能增加進度
+~BY {} · COUNTS ITSELF|由 {} 發布 · 自動計數
+~BY {} · LAST: {}|由 {} 發布 · 最近：{}
+CHANGE THIS GOAL|變更此目標
+WHO IS IT FOR?|對象是誰？
+THE WHOLE ORG|整個組織
+Branches you add on the org chart show here too.|你在組織架構圖中新增的部門也會顯示在這裡。
+WHAT KIND?|什麼類型？
+WHAT IS THE GOAL?|目標是什麼？
+NAME (OPTIONAL)|名稱（選填）
+HOW MANY?|數量多少？
+A NUMBER|設定數量
+NO NUMBER, JUST DONE OR NOT|不設數量，只看是否完成
+WHO ADDS TO IT?|誰來增加進度？
+ONLY WHO CAN SET GOALS|僅限能設定目標的人
+ANY MEMBER|任何成員
+UNTIL WHEN?|截止到何時？
+AS IT IS|維持不變
+1 WEEK|1 週
+2 WEEKS|2 週
+1 MONTH|1 個月
+DAYS…|天數…
+DAYS|天
+MORE ABOUT IT|詳細說明
+WHAT EVERYONE WILL SEE|所有人將看到的內容
+ONE MOMENT…|請稍候…
+SAVE THE CHANGES|儲存變更
+POST THIS GOAL|發布此目標
+e.g. Sell 20 boxes of quantanium|例如：賣出 20 箱 Quantanium
+Optional: how, where, or what everyone gets for it|選填：怎麼做、在哪裡，或大家能得到什麼
+Your goal|你的目標
+~{#} ops|{#} 次行動
+~{#} beacons answered|回應 {#} 個信號
+~{#} contracts completed|完成 {#} 份合約
++ NEW ORG GOAL|+ 新組織目標
+GOALS YOU ALL WORK ON TOGETHER. EVERY MEMBER SEES THEM|大家共同努力的目標，每位成員都能看到
+WHAT YOUR ORG IS WORKING ON TOGETHER|你的組織正在共同努力的目標
+NO GOALS RIGHT NOW|目前沒有目標
+POST ONE FOR THE WHOLE ORG OR FOR A BRANCH, AND WATCH IT FILL UP AS PEOPLE PLAY.|為整個組織或某個部門發布一個目標，看著進度隨大家的遊玩不斷增加。
+WHEN YOUR LEADERS POST ONE, IT SHOWS HERE.|管理層發布目標後，會顯示在這裡。
+FINISHED LATELY|最近完成
+YOU LEAD THE ORG, SO THERE IS NO NEXT RANK FOR YOU.|你是組織的領袖，沒有更高的軍階了。
+THE NEXT RANK UP IS THE LEADER'S OWN. THEY HAND IT OVER THEMSELVES.|再上一級就是領袖本人的軍階，只能由其親自移交。
+NO GOALS FOR YOUR RANK YET. ADD THEM IN SET UP.|你的軍階還沒有目標。請在「配置」中新增。
+YOUR LEADERS HAVEN'T SET ANY GOALS FOR YOUR RANK.|你的管理層還沒有為你的軍階設定目標。
+~✓ SIGNED OFF BY {}|✓ 已由 {} 確認
+✓ DONE|✓ 已完成
+~WAITING FOR {}|等待 {}
+TAKE BACK|撤回
+ASK FOR SIGN-OFF|請求確認
+Add one each time you do it|每完成一次就加一
+Tick it when you have|完成後勾選
+~Add one each time you do it, then {} signs it off|每完成一次就加一，然後由 {} 確認
+Who you report to signs it off|由你的上級確認
+The leader signs it off|由領袖確認
+An officer signs it off|由軍官確認
+~{} signs it off|由 {} 確認
+needs a note or link|需要備註或連結
+post your proof in Discord first|請先在 DISCORD 發布證明
+What did you do? Add a link if you have one|你做了什麼？如有連結請附上
+DO THE GOAL|完成目標
+DO ALL {#} GOALS|完成全部 {#} 項目標
+DO ANY {#} OF THE {#} GOALS|完成任意 {#} 項目標（共 {#} 項）
+~{#} of {#} done|已完成 {#} / {#}
+ASK FOR IT|申請晉升
+TAKE IT BACK|撤回申請
+~ASK TO BE {}|申請晉升為 {}
+NOT YET|暫不同意
+THE LEADER SAYS YES|領袖同意
+~{#} × {} OR HIGHER SAYS YES|{#} × {} 以上同意
+~{#} × {} OR HIGHER SAY YES|{#} × {} 以上同意
+They have been told. You get a message.|已通知對方。你會收到訊息。
+By itself, the moment the goals are done|目標一完成就自動晉升
+HOW YOU GET THERE|晉升方式
+YOU REPORT TO|你的上級
+SIGN IT OFF|確認完成
+~WANTS TO BE {}|希望晉升為 {}
+PROMOTE|晉升
+✓ YOU SAID YES|✓ 你已同意
+WAITING FOR SOMEONE ELSE|等待其他人
+~{#} of {#} goals done|已完成 {#} / {#} 項目標
+~step {#} of {#}: the leader|第 {#} 步，共 {#} 步：領袖
+~step {#} of {#}: {#} × {} or higher|第 {#} 步，共 {#} 步：{#} × {} 以上
+~yes from {}|{} 同意
+Their proof is posted in Discord|對方的證明已發布在 DISCORD
+WAITING FOR AN ANSWER|等待答覆
+ALL CLEAR|全部處理完畢
+NOBODY IS WAITING FOR YOU.|沒有人在等你。
+EVERYONE'S PROGRESS|所有人的進度
+Find a member|尋找成員
+ALMOST THERE|即將達成
+~READY FOR {}|可以晉升為 {}
+NO GOALS FOR THIS RANK|此軍階沒有目標
+TICK IT OFF|勾選完成
+~REPORTS TO {}|上級：{}
+SHOW MORE|顯示更多
+{#} LEFT|剩餘 {#}
+NOBODY BY THAT NAME BELOW YOUR RANK|在你的軍階之下沒有叫這個名字的人
+NOBODY HERE|這裡沒有人
+COULD NOT GET THAT. TRY AGAIN|無法取得，請重試
+NO RANKS BELOW YOURS TO SET|沒有低於你的軍階可設定
+GOALS LEAD FROM ONE RANK TO THE NEXT. THE LAST STEP, TO LEADER, IS ALWAYS HANDED OVER.|目標用於從一個軍階晉升到下一個。最後一步，也就是領袖之位，一律由本人移交。
+WHICH PROMOTION?|哪一次晉升？
+● LIVE|● 已生效
+{#} GOAL|{#} 項目標
+{#} GOALS|{#} 項目標
+○ NOTHING SET|○ 未設定
+FOR THE WHOLE ORG|適用於整個組織
+SHOW A CARD WHEN PROMOTED|晉升時顯示卡片
+BUDDY FOR NEW MEMBERS|新成員的引路人
+Whoever a new member reports to gets one message to say hi.|新成員的上級會收到一則訊息，提醒去打聲招呼。
+DONE OR NOT|是否完成
+They tick it themselves|由本人勾選
+Who they report to signs it off|由其上級確認
+Only the leader signs it off|僅由領袖確認
+Any officer signs it off|任一軍官皆可確認
+with a note or link|附備註或連結
+proof posted in Discord|證明發布在 DISCORD
+✓ SAVED|✓ 已儲存
+~EVERY {} SEES THIS NOW|每位 {} 現在都能看到
+TAP AGAIN TO REMOVE THEM ALL|再點一次全部移除
+~{} BECOMES {} WHEN THIS IS DONE, BY ITSELF.|{} 晉升為 {}：完成此目標後自動晉升。
+~{} BECOMES {} WHEN THIS IS DONE AND THEY ASK.|{} 晉升為 {}：完成此目標並由本人申請。
+~{} BECOMES {} WHEN THIS IS DONE AND {} SAYS YES.|{} 晉升為 {}：完成此目標並由 {} 同意。
+~{} BECOMES {} WHEN THIS IS DONE AND {} SAY YES.|{} 晉升為 {}：完成此目標並由 {} 同意。
+~{} BECOMES {} WHEN ALL {#} ARE DONE, BY ITSELF.|{} 晉升為 {}：完成全部 {#} 項後自動晉升。
+~{} BECOMES {} WHEN ALL {#} ARE DONE AND THEY ASK.|{} 晉升為 {}：完成全部 {#} 項並由本人申請。
+~{} BECOMES {} WHEN ALL {#} ARE DONE AND {} SAYS YES.|{} 晉升為 {}：完成全部 {#} 項並由 {} 同意。
+~{} BECOMES {} WHEN ALL {#} ARE DONE AND {} SAY YES.|{} 晉升為 {}：完成全部 {#} 項並由 {} 同意。
+~{} BECOMES {} WHEN ANY {#} OF {#} ARE DONE, BY ITSELF.|{} 晉升為 {}：完成任意 {#} 項（共 {#} 項）後自動晉升。
+~{} BECOMES {} WHEN ANY {#} OF {#} ARE DONE AND THEY ASK.|{} 晉升為 {}：完成任意 {#} 項（共 {#} 項）並由本人申請。
+~{} BECOMES {} WHEN ANY {#} OF {#} ARE DONE AND {} SAYS YES.|{} 晉升為 {}：完成任意 {#} 項（共 {#} 項）並由 {} 同意。
+~{} BECOMES {} WHEN ANY {#} OF {#} ARE DONE AND {} SAY YES.|{} 晉升為 {}：完成任意 {#} 項（共 {#} 項）並由 {} 同意。
+^{}, THEN {}|{}，再由 {}
+NOT SAVED YET|尚未儲存
+CHANGING|正在變更
+~{}S DON'T SEE THIS UNTIL YOU SAVE|儲存之前，{} 看不到這些內容
+~WHAT DOES A {} DO TO BECOME {}?|{} 要做什麼才能晉升為 {}？
+WHO CHECKS IT?|由誰確認？
+PROOF?|需要證明嗎？
+JUST DONE OR NOT|只看是否完成
+ADD YOUR OWN|新增自訂目標
++ WRITE ONE|+ 寫一個目標
+ADD ONE THE APP COUNTS|新增由 App 計數的目標
+Nobody has to say yes. They move up the moment the goals are done.|無需任何人同意。目標一完成就晉升。
+FIRST|首先
+THEN|然後
+Nobody has to say yes: they ask, and they're up.|無需任何人同意：本人申請後即可晉升。
++ THEN SOMEONE ELSE|+ 再由另一人同意
++ SOMEONE SAYS YES|+ 需要有人同意
+Tap a rank to change it. The leader's yes is always enough.|點擊軍階即可變更。只要領袖同意就一定足夠。
+Nothing yet. Pick from below: the counted ones look after themselves, your own can be anything.|還沒有內容。從下方選擇：有計數的目標會自動更新，自訂目標可以是任何內容。
+HOW MANY OF THEM?|要完成其中幾項？
+ANY…|任意幾項…
+All of them.|全部。
+WHO SAYS YES?|由誰同意？
+PEOPLE DO|由人同意
+NOBODY, BY ITSELF|無需同意，自動晉升
+What do they have to do?|對方需要做什麼？
+MY PROMOTION|我的晉升
+REVIEW|審核
+SET UP|配置
+IT'S ALL YOUR CHOICE. LEAVE A STEP EMPTY AND PROMOTING WORKS AS IT DOES NOW|一切由你決定。某一步留空，晉升方式就和現在一樣
+SIGN THINGS OFF, AND SEE HOW ANYONE IS DOING|確認目標，並查看每個人的進展
+ONLY YOU AND WHOEVER SIGNS OFF SEE THIS|只有你和負責確認的人能看到
+YOU'VE BEEN PROMOTED|你已晉升
+LEADERS CHANNEL|管理層頻道
+ORG CHANNEL|組織頻道
+FOR A CHANNEL ONLY YOUR OFFICERS CAN READ: WHO JOINED, LEFT, APPLIED, WAS REMOVED.|適合僅軍官可讀的頻道：誰加入、離開、申請或被移除。
+FOR A CHANNEL EVERYONE READS: OPS AND GOOD NEWS.|適合所有人可讀的頻道：行動和好消息。
+● CONNECTED|● 已連線
+○ NOT CONNECTED|○ 未連線
+● PAUSED: SEND A TEST POST|● 已暫停：請傳送一則測試訊息
+● STOPPED: DISCORD REFUSED THE LINK|● 已停止：DISCORD 拒絕了該連結
+Paste the webhook link from Discord|貼上 Discord 的 WEBHOOK 連結
+REPLACE|取代
+CONNECT|連線
+SEND A TEST POST|傳送測試訊息
+REPLACE LINK|取代連結
+DISCONNECT|中斷連線
+HOW TO GET A LINK|如何取得連結
+IN DISCORD: THE CHANNEL'S SETTINGS › INTEGRATIONS › WEBHOOKS › NEW WEBHOOK › COPY URL. ANYONE WITH THAT LINK CAN POST THERE, SO PASTE IT ONLY HERE.|在 DISCORD 中：頻道設定 › 整合 › WEBHOOK › 新 WEBHOOK › 複製 WEBHOOK 網址。任何擁有該連結的人都能在那裡發訊息，所以只貼到這裡。
+WHAT GOES WHERE|哪些內容發到哪裡
+ONE WAY: THE APP TELLS DISCORD, NOTHING COMES BACK|單向：App 向 DISCORD 傳送，不會接收任何內容
+LEADERS|管理層
+HOW A POST LOOKS|訊息的樣子
+IT NEVER PINGS ANYONE. A CHANGED OP CHANGES ITS OWN POST. AN APPLICATION SENDS THE NAME ONLY. TEN POSTS A MINUTE AT MOST. IF DISCORD REFUSES A LINK THE FEED STOPS AND TELLS YOU. A NEW LINK SHOWS IN ORG ACTIVITY, SO NOBODY CAN MOVE IT QUIETLY.|絕不會 @ 任何人。行動變更時，原訊息會隨之更新。加入申請只傳送名字。每分鐘最多十則訊息。如果 DISCORD 拒絕連結，動態會停止並通知你。新連結會顯示在組織動態紀錄中，因此沒人能悄悄更換。
+NOT SAVED YET: IT WAITS FOR YOU IN SET UP|尚未儲存：內容在「配置」中等著你
+NOT SHARED ANY MORE|已停止分享
+SHARING FROM NOW ON|從現在起分享
+ASKED - YOU'LL GET A MESSAGE|已申請 - 你會收到訊息
+YOU'RE UP!|你已晉升！
+SIGNED OFF|已確認
+PROMOTED|已晉升
+YOUR YES IS IN|你的同意已送出
+THEY'VE BEEN TOLD: NOT YET|已告知對方：暫不同意
+WRITE WHAT THE GOAL IS FIRST|請先寫明目標是什麼
+POSTED: EVERYONE SEES IT NOW|已發布：所有人現在都能看到
+NOT SAVED YET: TAP AGAIN TO DROP YOUR CHANGES|尚未儲存：再點一次放棄變更
+ONE OF YOUR GOALS HAS NO WORDS YET|你有一項目標還沒有填寫內容
+SAVED: THEY SEE IT NOW|已儲存：對方現在就能看到
+NO GOALS FOR THAT STEP NOW|這一步現在沒有目標
+PASTE THE LINK FIRST|請先貼上連結
+CONNECTED - SEND A TEST POST|已連線 - 傳送一則測試訊息吧
+DISCONNECTED|已中斷連線
+SENT - LOOK IN DISCORD|已傳送 - 去 DISCORD 看看
+THAT IS NOT A DISCORD WEBHOOK LINK|這不是 DISCORD WEBHOOK 連結
+DISCORD DOES NOT KNOW THAT LINK|DISCORD 不認得該連結
+DISCORD DID NOT ANSWER - TRY AGAIN|DISCORD 沒有回應 - 請重試
+ONE TEST A MINUTE|每分鐘只能測試一次
+POP OUT ⧉|彈出 ⧉
++ ADD A RANK|+ 新增軍階
++ ADD ROLE|+ 新增職責
++ INVITE A FRIEND|+ 邀請好友
+ACCEPT & INVITE|核准與邀請
+REMOVE MEMBERS|移除成員
+BAN|封鎖
+PROMOTE & DEMOTE|晉升與降級
+SET ROLES|設定職責
+POST OPS|發布行動
+EDIT ANY OP|編輯所有行動
+ORG BEACON|組織信號
+ORG LFG|組織 LFG
+ORG ACTIVITY|組織動態紀錄
+JOIN ONE AS AN AFFILIATE|以附屬成員身分加入
+AS YOUR MAIN ORG|作為你的主組織
+RANK|軍階
+RANK NAME|軍階名稱
+ROLE|職責
+NO ROLE|無職責
+ROLE TYPES|職責類型
+RIGHT NOW|此刻
+JOINED|加入時間
+FOUNDER|創辦人
+MANAGE|管理
+SET ROLE…|設定職責…
+MAKE LEADER|設為領袖
+SAVE RANKS|儲存軍階
+UNDO CHANGES|復原變更
+RANKS SAVED|軍階已儲存
+EVERY RANK NEEDS A NAME|每個軍階都需要名稱
+ALL {#}|全部 {#}
+ONLINE {#}|線上 {#}
+{#} OPS|{#} 次行動
+~LAST SEEN {} AGO|上次上線：{}前
+REMOVE FROM ORG|移出組織
+BAN FROM ORG…|從組織封鎖…
+Search members|搜尋成員
+A new role, e.g. Torpedo tech|新職責，例如：魚雷技師
+ADD YOUR ORG'S OWN ROLES - GIVE THEM WITH SET ROLE… ON A MEMBER|新增組織自己的職責 - 在成員上用「設定職責…」指派
+THE TOP RANK IS THE LEADER'S AND HOLDS EVERY RIGHT. NEW MEMBERS START AT THE BOTTOM ONE. A RANK YOU TAKE AWAY MOVES ITS PEOPLE TO THE BOTTOM.|最高軍階屬於領袖，擁有全部權限。新成員從最低軍階開始。移除某個軍階後，其成員會移到最低軍階。
+ONLY THE LEADER CHANGES RANKS AND RIGHTS. NOBODY CAN ACT ON SOMEONE OF THEIR OWN RANK OR HIGHER.|只有領袖能變更軍階和權限。任何人都不能對與自己軍階相同或更高的人進行操作。
+NOTHING YOU CAN CHANGE - THEY ARE YOUR RANK OR HIGHER|沒有你能變更的內容 - 對方的軍階與你相同或更高
+TAP A NAME FOR THEIR CARD|點擊名字查看其卡片
+NOBODY TO SHOW|沒有可顯示的人
+GOING|參加
+MAYBE|待定
+CAN'T MAKE IT|無法參加
+Counts itself. Friends and org mates don't count.|自動計數。好友和組織成員不算。
+~SHARE MY COMPLETED CONTRACTS WITH {}|將我完成的合約數分享給 {}
+Only the total is sent, from when you turned it on. Whoever signs off promotions can see it. Turn it off any time.|只傳送總數，從你開啟時算起。負責確認晉升的人可以看到。隨時可以關閉。
+Off: contracts don't count for you until you turn it on. Only the total is sent, and whoever signs off promotions can see it.|已關閉：開啟之前，合約不會為你計數。只傳送總數，負責確認晉升的人可以看到。
+POSTED TO YOUR ORG'S DISCORD. NOBODY IN THE APP COULD TAKE IT|已發布到你組織的 DISCORD。應用程式內沒有人能接受
+SOMEONE SHARED A LOCATION|有人分享了位置
+YOUR DISCORD STAYS YOURS|你的 DISCORD 仍由你掌控
+THIS LINK CAN ONLY POST TO THAT ONE CHANNEL. IT CAN'T READ MESSAGES, SEE MEMBERS OR CHANGE YOUR SERVER. IT'S STORED SCRAMBLED, NEVER SHOWN TO ANYONE, AND USED ONLY FOR WHAT YOU TICK. DELETE THE WEBHOOK IN DISCORD AND IT STOPS STRAIGHT AWAY.|此連結只能在那一個頻道發文。它不能讀取訊息、查看成員或更改你的伺服器。連結加密儲存，絕不向任何人顯示，且只用於你勾選的內容。在 DISCORD 中刪除該 WEBHOOK，就會立即停止。
+THE DISCORD FEED IS NOT SWITCHED ON YET|DISCORD 推送尚未開啟
+EVERY WEEK|每週
+EVERY MONTH|每月
+REPEATS EVERY WEEK|每週重複
+REPEATS EVERY MONTH|每月重複
+SAME DATE EACH MONTH|每月同一日期
+SAVE JUST THIS ONE|僅儲存這一次
+SAVE THIS AND ALL LATER|儲存這一次及之後所有
+CANCEL JUST THIS ONE|僅取消這一次
+CANCEL THIS AND ALL LATER|取消這一次及之後所有
+SAME AS YOUR PC|與你的電腦一致
+ONE DASH ON BOTH SCREENS: WHAT YOU CHANGE ON ONE CHANGES ON THE OTHER · OFF: THIS DEVICE'S OWN DASH COMES BACK|兩個螢幕同一個面板：在一邊更改，另一邊也會改變 · 關閉：恢復此裝置自己的面板
+GO TO THE PAGE FOR WHAT YOU'RE DOING, ON THIS DEVICE ONLY · OFF: IT STAYS ON ITS TAB WHEN YOUR PC SWITCHES|跳到你正在做的事的頁面，僅此裝置 · 關：電腦切換時它留在自己的分頁
+AUTO SWITCH OFF: THE DEVICE STAYS ON ITS TAB WHEN YOUR PC SWITCHES BY ITSELF.|自動切換關：電腦自動切換時，裝置留在自己的分頁。
+SAME TAB TOO|分頁也相同
+CHANGE TABS ON ONE AND THE OTHER FOLLOWS · OFF: EACH SCREEN KEEPS ITS OWN TAB|在一邊切換分頁，另一邊會跟隨 · 關閉：每個螢幕保持自己的分頁
+CHANGED FROM ANOTHER DEVICE|由其他裝置更改
+PAGES YOU REARRANGED THERE TODAY · PUTS THEM BACK AS THEY WERE HERE|今天在那邊重新排列的頁面 · 恢復為這裡原來的樣子
+YOUR PAGE IS BACK AS IT WAS|頁面已恢復原樣
+IT CAN ALSO CHANGE YOUR TABS, PAGES AND LISTS HERE.|它還可以更改此處的分頁、頁面和清單。
+IS YOUR CHAT SHOWING IN THE GAME? IT DOESN'T WORK IN 3RD PERSON|遊戲中的聊天視窗顯示了嗎？第三人稱視角下無法使用
 `,FIRST={terms:"開始之前",screen:"螢幕",sign:"登入",alerts:"通知",lang:"語言",langAuto:"已依你的 Windows 語言選擇。可隨時在 設定 > 語言 變更。",langNote:"可隨時在 設定 > 語言 變更。",screenTitle:"要顯示在哪裡？",screenSub:"這是你在 Windows 中的螢幕排列。選一個螢幕，再選擇顯示方式。",yourScreens:"你的螢幕",identify:"識別 · 顯示各螢幕編號",suggestNote:"建議順序：2560 × 720 的 32:9 螢幕（Xeneon Edge），其次是非主螢幕的 32:9 螢幕。沒有 32:9 螢幕時，則使用浮動視窗。",howOn:"在螢幕 {n} 上的顯示方式",fill:"填滿螢幕",fillSub:"完整儀表板，填滿整個畫面。最適合放在遊戲旁的 32:9 觸控螢幕。COCKPIT LOCK 可防止滑鼠移入。",float:"浮動視窗",floatSub:"可移動、調整大小，也能釘選在遊戲上層的視窗。最適合只有一個螢幕，或該螢幕還有其他用途時使用。",mainWarn:"這是你的主螢幕。填滿會蓋住遊戲：請選擇浮動視窗或其他螢幕。",orientTitle:"水平或垂直",wide:"水平",upright:"垂直",orientNote:"垂直會讓 App 視窗變成直式：可放在大螢幕側邊，或填滿直立擺放的螢幕。可隨時在 設定 > 螢幕 變更。",signTitle:"登入以使用社交功能",signSub:"其他功能不登入也能用：步行、飛行、地面、MFD 與按鍵綁定。",friends:"好友",friendsSub:"查看誰在線上、人在哪裡，並新增好友。換到另一台電腦，好友名單也會跟著你。",party:"隊伍",partySub:"隊友的生命值、飛船與護盾。",lfg:"尋找隊伍",lfgSub:"尋找隊友，或發布自己的隊伍。",orgs:"組織",orgsSub:"在 ORG 分頁加入或建立組織。",signNote:"其他人會看到從遊戲讀取的 Star Citizen 名稱；Twitch 或 Discord 只會顯示為小圖示。登入會在瀏覽器中進行，因此 App 絕不會看到你的密碼。隊伍伺服器只保存你的 Twitch 或 Discord 使用者編號與名稱、好友代碼和好友名單。",signWith:"登入方式",linkNote:"之後兩個都登入，就會互相連結：共用一份好友名單、一個組織。",skip:"不登入直接使用",skipNote:"好友資料將只留在這台電腦。之後可在 設定 > 社交與帳號 登入，或關閉社交功能。",signedIn:"已登入 ✓",finishBrowser:"請在瀏覽器完成登入",opensBrowser:"將開啟瀏覽器",loading:"載入中…",alertsTitle:"在遊戲上層顯示通知",alertsSub:"邀請、好友申請與求救信標會在遊戲畫面上方跳出，提醒你到這裡回應。",overGame:"遊戲上層",on:"開",off:"關",size:"大小",small:"小",medium:"中",large:"大",test:"測試 · 立即在遊戲中顯示通知",alertsNote:"通知無法點擊，也絕不會搶走滑鼠或鍵盤。遊戲必須使用 Borderless 模式。可隨時在 設定 > 遊戲上層 變更。",looks:"顯示效果",sample:"<b>KESTREL</b> 邀請你加入隊伍 · 請在 Spooner 螢幕上回應",offNote:"遊戲上層不顯示任何內容。邀請仍會顯示在 App 中。",accept:"我同意",acceptNext:"我同意 · 下一步",showHere:"在此顯示",finish:"完成",next:"下一步",back:"上一步",stepOf:"步驟 {i} / {n}",changeScreen:"· 可隨時在 設定 > 螢幕 或從系統匣圖示變更",suggested:"建議",main:"主螢幕",scrTitle:"螢幕 {n}：{w} x {h}",scrMain:"，你的主螢幕",toastSwitch:"切換中 - App 將在你選擇的螢幕上重新啟動",toastWaitSign:"完成登入後，App 就會切換",toastTest:"主螢幕上方正在顯示測試通知",termsBody:["Spooner Systems 是非官方的玩家自製軟體：與 Cloud Imperium 或 Corsair 沒有任何關係，也未獲其認可或支援，因此請勿向 CIG 客服詢問本軟體的問題。Star Citizen、其飛船（包括模型）、名稱及所有其他遊戲內容均屬 Cloud Imperium 所有。","本軟體免費、絕不販售、按現狀提供，且為測試版：使用風險由你自行承擔，遵守 Star Citizen 本身的條款也是你的責任。只有在你按下相關按鈕時，它才會變更遊戲設定與按鍵綁定；只有在 Star Citizen 位於最前方且你點了按鈕時，它才會按下綁定的按鍵。遊戲改版可能使部分功能失效。它只會為了隊伍、好友、尋找隊伍、組織、你選擇傳送的回報以及檢查更新而傳送資料。如果你開啟「在其他裝置上使用」，你在自己網路中加入的裝置也能顯示儀表板，並在你允許後按下其中的按鈕。","完整條款，以及究竟有哪些資料會離開你的電腦，都寫在 App 資料夾的 LICENSE 檔案中。該檔案為英文，並以英文條款為準。本說明會保留在 設定 > 說明與更新 > 關於。"]};

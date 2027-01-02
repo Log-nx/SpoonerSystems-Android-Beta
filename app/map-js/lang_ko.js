@@ -425,6 +425,219 @@ GOOD IS HARD TO SEE ON YOUR PANELS|패널에서 양호 색상이 잘 안 보여�
 WARNINGS LOOK LIKE YOUR COLOUR|경고 색상이 내 색상과 비슷해요
 DANGER LOOKS LIKE YOUR COLOUR|위험 색상이 내 색상과 비슷해요
 WARNINGS AND DANGER LOOK ALIKE|경고와 위험 색상이 서로 비슷해요
+THE SCANNER'S GUESS. CHECK IT AGAINST THE PICTURE|스캐너의 추측입니다. 그림과 비교해 확인하세요
+ADD PICKUP|수령지 추가
+SET DROP-OFF|배송지 설정
+COLLECT FROM|수령지
+DELIVER TO|배송지
+THE GAME DOESN'T SAY WHERE TO COLLECT THIS: ADD IT FROM THE CONTRACT|게임이 수령지를 알려주지 않습니다: 계약서를 보고 추가하세요
+THE GAME ONLY GIVES THE SYSTEM: SET THE DROP-OFF FROM THE CONTRACT|게임이 성계만 알려줍니다: 계약서를 보고 배송지를 설정하세요
+MANIFEST|적하 목록
+COMMODITY|상품
+SPACE LEFT|남은 공간
+NOTHING ABOARD YET|아직 실린 것이 없습니다
+ADD WHAT YOU LOAD TO KEEP TRACK OF IT|실은 화물을 추가해 관리하세요
+OVER YOUR CARGO SPACE BY|화물 공간 초과:
+THE MANIFEST IS FULL|적하 목록이 가득 찼습니다
+RING|순환
+A RING ENDS WHERE IT STARTS|순환은 출발한 곳에서 끝납니다
+NOTHING TO BUY WHERE YOU ARE: THE RING STARTS AT ITS FIRST STOP|현재 위치에서 살 것이 없습니다: 순환은 첫 정거장에서 시작합니다
+LEFT OUT: PUT IT BACK IN HAULING CONTRACTS|제외됨: 운송 계약에서 다시 넣을 수 있습니다
+BY LAST UPDATED|최근 업데이트순
+YOUR BROWSER MUST SHOW THIS CODE:|브라우저에 이 코드가 표시되어야 합니다:
+SIGN OUT EVERYWHERE|모든 곳에서 로그아웃
+TAP AGAIN TO SIGN OUT EVERYWHERE|다시 탭하면 모든 곳에서 로그아웃
+SIGNED OUT ON EVERY PC AND DEVICE|모든 PC와 기기에서 로그아웃됨
+A TAB ON THE LEFT OF FLIGHT|FLIGHT 왼쪽의 탭
+A TAB ON THE LEFT OF THESE PAGES|이 페이지들 왼쪽의 탭
+SLIDES OUT ON THE PAGES YOU CHOOSE, NEVER OVER THE GAME|선택한 페이지에서 나오며, 게임 위에는 절대 표시되지 않습니다
+THE LANDING CAMERA IS ON THE LEFT SIDE|착륙 카메라가 왼쪽에 있습니다
+TAP IT AND THE LANDING CAMERA SLIDES OUT|누르면 착륙 카메라가 나옵니다
+COMES OUT WITH THE LANDING GEAR|랜딩 기어와 함께 나옴
+OFF: ONLY WHEN YOU TAP ITS TAB|끔: 탭을 누를 때만
+SLIDES OUT ON THE FLIGHT PAGE, NEVER OVER THE GAME|FLIGHT 페이지 위에 나옵니다. 게임 위에는 나오지 않습니다
+CALIBRATING: SIT STILL|보정 중: 움직이지 마세요
+NOT CALIBRATED YET: LAND ONCE|아직 보정 안 됨: 한 번 착륙하세요
+TRADING|거래
+MARKET|마켓
+LISTING|매물
+PICKUP DIARY|수령 일지
+PLAYER LISTINGS FROM UEX|UEX 플레이어 매물
+FOR SALE|판매
+WANTED|구매 희망
+FOR RENT|대여
+SWAP|교환
+GET LISTINGS|매물 불러오기
+LISTINGS COME FROM UEXCORP.SPACE WHEN YOU PRESS THIS. PHOTOS ARE SHOWN, NEVER KEPT|이 버튼을 누르면 uexcorp.space에서 매물을 가져옵니다. 사진은 표시만 하고 저장하지 않습니다
+KIND|종류
+SYSTEM|항성계
+ANY SYSTEM|모든 항성계
+CATEGORY|카테고리
+ALL CATEGORIES|모든 카테고리
+CHEAPEST FIRST|최저가순
+NEWEST FIRST|최신순
+HIDE SOLD OUT|품절 숨기기
+NO LISTINGS MATCH|일치하는 매물 없음
+PICK A LISTING|매물을 선택하세요
+SELLER|판매자
+BUYER|구매자
+PICKUP|수령 장소
+IN STOCK|재고
+LISTED|등록일
+ENDS|종료
+SOLD OUT|품절
+PLOT COURSE|항로 설정
+ADD TO PICKUP DIARY|수령 일지에 추가
+IN THE DIARY|일지에 있음
+OPEN ON UEX|UEX에서 열기
+TO MESSAGE THEM, OPEN THE LISTING ON UEX: MESSAGES GO THROUGH UEX, NOT THROUGH US|메시지를 보내려면 UEX에서 매물을 여세요. 메시지는 UEX를 통해 전달되며 이 앱을 거치지 않습니다
+NOTHING TO COLLECT YET|아직 수령할 것이 없습니다
+ADD A LISTING AND IT WAITS HERE|매물을 추가하면 여기에 표시됩니다
+TO COLLECT|수령 예정
+COLLECTED|수령 완료
+ONE RUN FOR ALL|한 번에 모두 수령
+THE DIARY IS KEPT ON THIS PC ONLY|일지는 이 PC에만 저장됩니다
+PLACE NOT ON THE MAP|지도에 없는 장소
+NO PLACE GIVEN|장소 미지정
+COULDN'T REACH UEXCORP.SPACE|uexcorp.space에 연결할 수 없습니다
+LISTINGS ARE ON YOUR PC ONLY|매물은 이 PC에만 있습니다
+NO PHOTO|사진 없음
+PICKUPS|수령 목록
+HOLD A TAB ON THE BAR TO MOVE IT|바의 탭을 길게 눌러 이동
+MESSAGE SELLER|판매자에게 메시지
+MESSAGE BUYER|구매자에게 메시지
+MESSAGED|메시지 보냄
+MESSAGES ARE SENT ON UEX'S WEBSITE WITH YOUR OWN UEX ACCOUNT: THIS OPENS THE LISTING THERE|메시지는 UEX 웹사이트에서 본인 UEX 계정으로 보냅니다: 누르면 해당 게시물이 열립니다
+PICKUP IN 15 MINUTES|15분 후 수령
+TIME TO PICK UP YOUR ITEM|물품을 수령할 시간입니다
+CHOOSE A SHIP|함선 선택
+PICKUP REMINDERS|수령 알림
+A NOTICE 15 MINUTES BEFORE A PICKUP IN YOUR TRADING DIARY, AND AT ITS TIME|수령 일지의 수령 15분 전과 정시에 알림
+OFF: NO NOTICE AT ALL|끔: 알림 없음
+ALERT ME|알림 받기
+HOLOGRAM|홀로그램
+NOTHING IN THE RUN YET|런에 아직 아무것도 없습니다
+PICK A TRADE RUN, OR ACCEPT A HAULING CONTRACT IN THE GAME|트레이드 런을 고르거나 게임에서 운송 계약을 수락하세요
+TRADE RUN|트레이드 런
+FASTEST|가장 빠름
+AVOID PIRATES|해적 피하기
+DANGER REPORT ON THIS WAY|이 경로에 위험 신고 있음
+DANGER REPORTS ON THIS WAY|이 경로에 위험 신고 있음
+GOES THROUGH PYRO: NO LAW THERE|파이로 통과: 무법 지대
+DROP OUT EARLY AND JUMP AGAIN, OFF THE BUSY LINE: LOWER RISK, NEVER SAFE|일찍 퀀텀에서 나와 붐비는 항로를 벗어나 다시 점프: 위험은 줄지만 안전하지는 않음
+NO QUIETER WAY FOR THIS RUN|이 런에는 더 조용한 경로가 없습니다
+SHOW THE ROUTE ON THE MAP|지도에 경로 표시
+RUN DONE|런 완료
+CLEAR THE RUN|런 비우기
+DO THIS RUN|이 런 실행
+IN THE RUN: SEE THE RUN FOR EVERY STOP|런에 추가됨: 모든 정차지는 런에서 확인
+SORT BY|정렬
+LENGTH|길이
+FILTER|필터
+THE MAP COULD NOT SHOW THE RUN|지도에 런을 표시하지 못했습니다
+UNLOAD AND LOAD|하역 후 적재
+GAME TELEMETRY DEBUG INFO IS OFF. TURN IT ON IN THE GAME: OPTIONS › COMMS, FOIP, VR & HEAD TRACKING|GAME TELEMETRY DEBUG INFO가 꺼져 있습니다. 게임에서 켜 주세요: OPTIONS › COMMS, FOIP, VR & HEAD TRACKING
+NO SERVER NUMBERS FROM THE GAME. TURN ON GAME TELEMETRY DEBUG INFO: OPTIONS › COMMS, FOIP, VR & HEAD TRACKING|게임에서 서버 수치를 보내지 않습니다. GAME TELEMETRY DEBUG INFO를 켜 주세요: OPTIONS › COMMS, FOIP, VR & HEAD TRACKING
+SIGN IN WITH TWITCH OR DISCORD TO SEND A BEACON|비컨을 보내려면 Twitch 또는 Discord로 로그인
+SIGN IN WITH TWITCH OR DISCORD TO JOIN A GROUP|그룹에 참가하려면 Twitch 또는 Discord로 로그인
+SIGN IN TO ADD THEM, OR ASK FOR THEIR FRIEND CODE|추가하려면 로그인하거나 친구 코드를 물어보세요
+YOU CAN'T DO THAT: YOUR ACCOUNT WAS BANNED|할 수 없습니다: 계정이 차단되었습니다
+COMMODITIES|교역품
+TRADE RUNS|교역 경로
+COULDN'T GET PRICES|가격을 가져오지 못했습니다
+COULDN'T GET NEW PRICES: THESE ARE THE LAST ONES|새 가격을 가져오지 못했습니다: 마지막 가격입니다
+PRICES ARE ON YOUR PC ONLY|가격은 PC에서만 볼 수 있습니다
+WHAT EVERY SHOP PAYS, TODAY|오늘 각 상점의 가격
+PRICES REPORTED BY PLAYERS|플레이어가 보고한 가격
+REFRESH|새로 고침
+BOTH WAYS|매매 가능
+SELL ONLY|판매만
+BY NAME|이름순
+BY MARGIN|마진순
+NO PRICES REPORTED|보고된 가격 없음
+ALL COMMODITIES|모든 교역품
+BUY AT|구매처
+SELL AT|판매처
+WANTS|수요
+NOT ON THE MAP YET|아직 지도에 없습니다
+PLAYER OWNED|플레이어 소유
+OLD PRICE|오래된 가격
+BEST RUN|최고 경로
+PROFIT|수익
+NOTHING FOUND|찾을 수 없음
+QUICK PROFIT|빠른 수익
+ONE RUN|한 번 거래
+THREE IN A ROW|세 번 연속
+FROM WHERE I AM|내 위치에서
+THIS SYSTEM ONLY|이 성계만
+TO SPEND|쓸 금액
+SET YOUR CARGO SPACE FIRST|먼저 화물 공간을 설정하세요
+NOTHING PAYS WITH THESE CHOICES|이 조건으로는 수익이 없습니다
+WHERE YOU ARE ISN'T KNOWN YET: RUNS FROM ANYWHERE ARE SHOWN|현재 위치를 아직 모릅니다: 어디서든 가능한 경로를 표시합니다
+COSTS|비용
+AN HOUR|시간당
+ALL PRICES|모든 가격
+IN ALL|합계
+THE RUN|운송 경로
+HAULING CONTRACTS|운송 계약
+STOPS|곳
+WORKING OUT THE RUN|경로 계산 중
+THE MAP DATA DID NOT LOAD|지도 데이터를 불러오지 못했습니다
+CLOSE AND REOPEN THE APP|앱을 닫았다가 다시 여세요
+NO HAULING CONTRACTS|운송 계약 없음
+ACCEPT ONE IN THE GAME AND IT SHOWS HERE|게임에서 수락하면 여기에 표시됩니다
+DROP-OFF NOT ON THE MAP YET|하역 장소가 아직 지도에 없습니다
+PICKUP NOT ON THE MAP YET|수령 장소가 아직 지도에 없습니다
+NO WAY THERE FROM HERE|여기서 가는 길이 없습니다
+ALL DELIVERED|모두 배달 완료
+START OVER|처음부터 다시
+ONE RUN FOR ALL OF THEM, SAVING|한 번의 경로로 절약
+NOTHING TO ROUTE YET|아직 경로로 만들 것이 없습니다
+SEE HAULING CONTRACTS FOR WHY|이유는 운송 계약에서 확인하세요
+UNLOAD|하역
+YOU ARE HERE|현재 위치
+SHOW ON MAP|지도에서 보기
+A LOT OF CARGO: THIS IS A GOOD ORDER, MAYBE NOT THE VERY BEST|화물이 많아 좋은 순서이지만 최선은 아닐 수 있습니다
+WHERE YOU ARE ISN'T KNOWN YET: THE RUN STARTS AT ITS FIRST STOP|현재 위치를 아직 모릅니다: 경로는 첫 정차지에서 시작합니다
+TAP A CARGO WHEN IT'S LOADED, AND AGAIN WHEN IT'S DELIVERED|실었으면 화물을 누르고, 배달했으면 한 번 더 누르세요
+LEFT OUT|제외됨
+IN THE RUN|경로에 포함
+DELIVERED|배달 완료
+WAITING|대기 중
+TOO BIG FOR ONE TRIP|한 번에 싣기엔 너무 큽니다
+TRIPS|회 운행
+NOT SET: THE RUN WON'T CHECK IT FITS|미설정: 적재량에 맞는지 확인하지 않습니다
+SET BY YOU|직접 설정함
+USE MY SHIP'S|내 함선 값 사용
+FROM YOUR SHIP|내 함선에서
+LOOKING IT UP|찾는 중
+LOOK UP MY SHIP'S|내 함선 값 찾기
+FROM UEXCORP.SPACE, ONLY WHEN YOU PRESS THIS|uexcorp.space에서, 누를 때만 가져옵니다
+FULLEST|가장 찼을 때
+THE MAP COULD NOT OPEN|지도를 열 수 없습니다
+THAT SHIP ISN'T ON THE LIST: TYPE WHAT IT HOLDS|그 함선은 목록에 없습니다: 적재량을 입력하세요
+COULDN'T GET SHIP SIZES|함선 크기를 가져오지 못했습니다
+LANDING CAMERA|착륙 카메라
+STANDBY|대기 중
+COMES ON WITH THE LANDING GEAR|랜딩 기어를 내리면 켜집니다
+NO GROUND BELOW YET|아직 아래에 지면이 없습니다
+GOOD DESCENT|좋은 하강입니다
+EASE OFF|하강을 늦추세요
+SLOW DOWN|감속하세요
+HOLDING HEIGHT|고도 유지 중
+HEIGHT|높이
+DESCENT|하강
+TOUCHDOWN IN|접지까지
+GROUND SPEED|대지 속도
+TOO FAST OVER THE GROUND|지면 위에서 너무 빠릅니다
+SWITCHES ON|켜지는 때
+ALWAYS|항상
+AHEAD|전방
+STRAIGHT DOWN|바로 아래
+VIEW|보기
+ALLOW CONTROLS FOR THIS DEVICE FIRST: SETTINGS ON YOUR PC|먼저 이 기기의 조작을 허용하세요: PC의 설정
+THAT ONE CAN ONLY BE DONE ON YOUR PC|이 작업은 PC에서만 할 수 있습니다
+TOO QUICK. ONE AT A TIME|너무 빠릅니다. 하나씩 해 주세요
 PEOPLE ANSWERED|응답한 사람
 REINFORCED|증원 도착
 REFUELLED|급유 완료
@@ -592,6 +805,7 @@ NOT NOW|나중에
 TAP AGAIN|다시 터치
 COUPLED|커플드
 DECOUPLED|디커플드
+DECOUPLE|디커플
 ON, BUT ALL VOICES ARE OFF|켜져 있지만 모든 음성이 꺼져 있습니다
 SIX IS THE MOST - TAP A FILLED STAR TO FREE A PLACE|최대 6개입니다 - 채워진 별을 터치해 자리를 비우세요
 TAP A BUTTON TO ADD IT TO CONTROLS OR TAKE IT OFF|버튼을 터치해 조작에 추가하거나 제거하세요
@@ -628,6 +842,16 @@ NOT A BLUEPRINT LIST|설계도 목록이 아닙니다
 USE AN SCMDB OR SMART CITIZEN EXPORT|SCMDB 또는 SMART CITIZEN에서 내보낸 파일을 사용하세요
 THAT FILE COULD NOT BE READ|파일을 읽을 수 없습니다
 SHIELDS DOWN|실드 소진
+LOW BOOST|부스트 부족
+BOOST DEPLETED|부스트 소진
+SLIDE-OUT|슬라이드식
+LANDING CAMERA TAKEN OFF · EDIT LAYOUT PUTS IT BACK|착륙 카메라를 뺐습니다 · 레이아웃 편집에서 되돌릴 수 있습니다
+THE LANDING CAMERA IS BACK ON THE SIDE|착륙 카메라가 옆으로 돌아왔습니다
+CLEAR ALL|모두 지우기
+TAP AGAIN TO CLEAR|다시 탭하면 지워짐
+CLEAR EVERY ALERT|모든 알림 지우기
+REMOVES ALL YOUR SOUNDS AND LOADOUTS FROM THE APP. THE FILES ON YOUR PC STAY|앱에서 내 사운드와 세트를 모두 제거합니다. PC의 파일은 그대로입니다
+YOUR SOUNDS ARE CLEARED|사운드를 지웠습니다
 VOICE: {}|음성: {}
 ONLY FOR THE GAME, NEVER THE DEMO|게임에서만 작동하고 데모에서는 작동하지 않습니다
 PULL UP NEEDS THE RADAR TO SEE THE GROUND|기수 상승 경고는 레이더가 지면을 감지해야 합니다
@@ -1389,6 +1613,12 @@ CREATE A BEACON|신호 만들기
 AVAILABLE|받은 신호
 MINE|내 신호
 SEND TO|받는 사람
+DESTINATION|목적지
+EVERYONE WHO SEES YOUR BEACON SEES THIS|비컨을 보는 모두에게 표시됩니다
+SEND BEACON|비컨 보내기
+SEND WITHOUT A DESTINATION|목적지 없이 보내기
+NO PLACE BY THAT NAME ON THE MAP|지도에 그 이름의 장소가 없습니다
+PICK A PLACE FROM THE LIST, OR CLEAR THE BOX|목록에서 장소를 고르거나 입력란을 비우세요
 MY ORG|내 ORG
 MY SERVER|내 서버
 TAP AGAIN TO SEND|한 번 더 눌러 보내기
@@ -1424,6 +1654,13 @@ ON YOUR MARKERS|내 마커에 있음
 ADD TO MY MARKERS|내 마커에 추가
 EXACT SPOT NOT SHARED YET|정확한 위치 아직 없음
 LOCATION NOT SHARED YET|위치 아직 없음
+BEACON PARTY|신호 파티
+CALLED THE BEACON|신호를 보냄
+COMING TO YOU|당신에게 오는 중
+ON YOUR WAY|당신은 가는 중
+ON THEIR WAY|가는 중
+THEIR LOCATION|상대 위치
+NEEDS A RIDE|이동 수단 필요
 WITH YOU NOW|옆에 있음
 WITH THEM NOW|도착함
 JUMPING|점프 중
@@ -2037,4 +2274,436 @@ YOUR BIO IS GONE|소개를 지웠습니다
 KEEP IT CLEAN: ONE OF THOSE WORDS ISN'T ALLOWED|사용할 수 없는 단어가 있습니다
 CHANGE THE ICON|아이콘 변경
 Hauler by day, bounty hunter by night|낮에는 화물 조종사, 밤에는 현상금 사냥꾼
+# orgtr45: the org chart, goals, promotions and the Discord feed, and the words beside them (30 Dec)
+APPLICATIONS|가입 신청
+RANKS & PERMISSIONS|계급 및 권한
+DIPLOMACY|외교
+BANS|차단 목록
+ORG CHART|조직도
+SET GOALS|목표 설정
+SIGN OFF GOALS|목표 확인
+DISCORD FEED|DISCORD 피드
+ORG GOALS|조직 목표
+PROMOTIONS|진급
+LIST|목록
+LEADS THE ORG|조직 리더
+NOT ON THE CHART|조직도에 없음
+SEE IN CHART|조직도에서 보기
+SEE IN CHART ▸|조직도에서 보기 ▸
+REPORTS TO|상급자
+CHANGING THE CHART|조직도 변경 중
++ ADD A BRANCH|+ 부서 추가
+AUTO-ARRANGE|자동 정렬
+ONLY REPORT TO A HIGHER RANK|더 높은 계급에게만 소속
+{#} CHANGE NOT SAVED|저장 안 된 변경 {#}개
+{#} CHANGES NOT SAVED|저장 안 된 변경 {#}개
+DRAG SOMEONE ONTO WHO THEY REPORT TO|멤버를 상급자 위로 끌어다 놓으세요
+SAVE CHART|조직도 저장
+SAVING…|저장 중…
+TAP AGAIN TO DROP {#} CHANGE|다시 터치하면 변경 {#}개를 버립니다
+TAP AGAIN TO DROP {#} CHANGES|다시 터치하면 변경 {#}개를 버립니다
+◂ WHOLE CHART|◂ 전체 조직도
+{#} MEMBERS ·|멤버 {#}명 ·
+· THIS ONE MADE ITSELF FROM YOUR RANKS: CHANGE IT TO MAKE IT YOURS|· 계급에 따라 자동으로 만든 조직도입니다: 원하는 대로 바꾸세요
+THIS ONE MADE ITSELF FROM YOUR RANKS: CHANGE IT TO MAKE IT YOURS|계급에 따라 자동으로 만든 조직도입니다: 원하는 대로 바꾸세요
+· MADE FROM YOUR RANKS|· 계급으로 자동 생성
+MADE FROM YOUR RANKS|계급으로 자동 생성
+· {#} BRANCH|· 부서 {#}개
+· {#} BRANCHES|· 부서 {#}개
+{#} NOT ON THE CHART|조직도에 없음: {#}명
+CHANGE THE CHART|조직도 변경
+LEAD WANTED|책임자 필요
+{#} PERSON|{#}명
+{#} PEOPLE|{#}명
+NAME ME|이름을 지어 주세요
+UNDER|상위
+IN IT|구성원
+DIRECT REPORTS|직속 하급자
+· {#} IN ALL|· 총 {#}명
+NOBODY IN IT YET|아직 아무도 없음
+NOBODY REPORTS TO THEM|하급자 없음
+MOVE UNDER…|소속 옮기기…
+NOBODY OF A HIGHER RANK IS LEFT|더 높은 계급인 멤버가 없습니다
+TAKE OFF THE CHART|조직도에서 빼기
+PLAYER CARD|플레이어 카드
+YOUR ROLE ▸|내 역할 ▸
+IN THE LIST ▸|목록에서 보기 ▸
+THIS BRANCH|이 부서
+LOOKING FOR A LEAD|책임자를 찾는 중
+REMOVE THIS BRANCH|이 부서 삭제
+ITS PEOPLE MOVE UP TO WHO IT'S UNDER|소속 멤버는 한 단계 위로 옮겨집니다
+~{} PUT THEMSELVES FORWARD|책임자 지원: {}
+TAKE MY NAME BACK|지원 취소
+I'D LIKE TO LEAD IT|내가 맡고 싶어요
+BRANCH|부서
+DRAG SOMEONE HERE TO TAKE THEM OFF|여기로 끌어다 놓으면 조직도에서 빠집니다
+NOBODY MATCHES|일치하는 멤버 없음
+BRANCH NAME|부서 이름
+Find someone|멤버 찾기
+LET GO: OFF THE CHART|놓으면: 조직도에서 빠짐
+~LET GO: UNDER {}|놓으면: {} 아래로 이동
+GREEN: THEY CAN REPORT THERE|초록색: 이 아래로 옮길 수 있음
+ALREADY THERE|이미 여기에 있음
+~{} IS UNDER THEM|{}: 이 멤버의 아래에 있음
+~{} ISN'T A HIGHER RANK|{}: 더 높은 계급이 아님
+TAKEN BACK|취소했습니다
+YOUR LEADERS WILL SEE IT|리더들이 보게 됩니다
+CHART SAVED|조직도 저장됨
+EVERY BRANCH NEEDS A NAME|모든 부서에 이름이 필요합니다
+~{} WOULD BREAK THAT RULE - MOVE THEM FIRST|{}: 이 규칙에 어긋납니다 - 먼저 옮기세요
+SOMEONE ELSE CHANGED THE CHART - CANCEL TO SEE THEIRS|다른 사람이 조직도를 바꿨습니다 - 취소하면 바뀐 내용이 보입니다
+DAYS IN THE ORG|조직에서 보낸 일수
+OPS ATTENDED|참가한 작전
+OPS LED|이끈 작전
+BEACONS ANSWERED|응답한 신호
+CONTRACTS COMPLETED|완료한 계약
+Counts itself: since they joined|자동 집계: 가입한 날부터
+Counts itself: they said GOING and were in the op party|자동 집계: 참가로 답하고 작전 파티에 있었을 때
+Counts itself: an op they posted, with others in its party|자동 집계: 직접 올린 작전에 다른 멤버가 파티로 함께했을 때
+Counts itself: they really reached someone who called (not friends or org mates)|자동 집계: 신호를 보낸 사람에게 실제로 도착했을 때 (친구와 조직원은 제외)
+Counts itself: only for members who share it|자동 집계: 공유하는 멤버만
+Counts itself: since you joined|자동 집계: 내가 가입한 날부터
+Counts itself: say GOING and be in the op party|자동 집계: 참가로 답하고 작전 파티에 있으세요
+Counts itself: an op you post, with others in its party|자동 집계: 내가 올린 작전에 다른 멤버가 파티로 함께할 때
+Counts itself: really reach someone who called (not friends or org mates)|자동 집계: 신호를 보낸 사람에게 실제로 도착하세요 (친구와 조직원은 제외)
+Counts itself: once you share it, below the steps|자동 집계: 단계 아래에서 공유를 켜면 집계
+NOBODY, THEY TICK IT|없음, 본인이 체크
+WHO THEY REPORT TO|본인의 상급자
+ANY OFFICER|간부 누구나
+ONLY THE LEADER|리더만
+NOT NEEDED|필요 없음
+A NOTE OR LINK|메모 또는 링크
+POSTED IN DISCORD|DISCORD에 게시
+Read the org rules|조직 규칙 읽기
+Say hi in voice chat|음성 채팅에서 인사하기
+Fly with an officer|간부와 함께 비행하기
+Help a new member|새 멤버 돕기
+ANYTHING|무엇이든
+OPS|작전
+You write it, you count it.|직접 쓰고 직접 셉니다.
+Counts itself: ops that happened, two or more in the party.|자동 집계: 파티 두 명 이상으로 실제 진행된 작전.
+Counts itself.|자동 집계.
+Counts itself, from members who share it.|공유하는 멤버의 기록으로 자동 집계.
+OF {#}|/ {#}
+OF {#} OPS|/ 작전 {#}회
+OF {#} BEACONS|/ 신호 {#}회
+OF {#} CONTRACTS|/ 계약 {#}건
+NEW OP|새 작전
+OP CHANGED OR CANCELLED|작전 변경 또는 취소
+OP STARTING SOON|곧 시작하는 작전
+NEW ORG GOAL|새 조직 목표
+ORG GOAL REACHED|조직 목표 달성
+SOMEONE JOINED|멤버 가입
+SOMEONE PROMOTED|멤버 진급
+SOMEONE LEFT|멤버 탈퇴
+NEW APPLICATION|새 가입 신청
+MEMBER REMOVED|멤버 추방됨
+MEMBER BANNED|멤버 차단됨
+LEADERS ONLY|리더 전용
+NO END DATE|종료일 없음
+TIME'S UP|시간 종료
+ENDS SOON|곧 종료
+{#} HOURS LEFT|{#}시간 남음
+{#} DAYS LEFT|{#}일 남음
+THE LEADER|리더
+THE LEADER ⟳|리더 ⟳
+~{#} × {} OR HIGHER|{#} × {} 이상
+~{} OR HIGHER ⟳|{} 이상 ⟳
+~{} OR HIGHER|{} 이상
+WHOLE ORG|조직 전체
+✓ MARK IT DONE|✓ 완료로 표시
++1 I DID ONE|+1 하나 했어요
+NOT DONE AFTER ALL|아직 완료 아님
+CHANGE|변경
+✓ JUST POSTED|✓ 방금 게시함
+✓ DONE TOGETHER|✓ 함께 완료
+NOT DONE YET|아직 미완료
+~BY {} · THEY KEEP COUNT|작성: {} · 작성자가 집계
+~BY {} · ANYONE CAN ADD TO IT|작성: {} · 누구나 추가 가능
+~BY {} · COUNTS ITSELF|작성: {} · 자동 집계
+~BY {} · LAST: {}|작성: {} · 최근: {}
+CHANGE THIS GOAL|이 목표 변경
+WHO IS IT FOR?|누구를 위한 목표인가요?
+THE WHOLE ORG|조직 전체
+Branches you add on the org chart show here too.|조직도에 추가한 부서도 여기에 표시됩니다.
+WHAT KIND?|어떤 종류인가요?
+WHAT IS THE GOAL?|목표가 무엇인가요?
+NAME (OPTIONAL)|이름 (선택)
+HOW MANY?|얼마나?
+A NUMBER|숫자
+NO NUMBER, JUST DONE OR NOT|숫자 없이 완료 여부만
+WHO ADDS TO IT?|누가 추가하나요?
+ONLY WHO CAN SET GOALS|목표 설정 권한자만
+ANY MEMBER|모든 멤버
+UNTIL WHEN?|언제까지?
+AS IT IS|그대로
+1 WEEK|1주
+2 WEEKS|2주
+1 MONTH|1개월
+DAYS…|일수…
+DAYS|일
+MORE ABOUT IT|자세한 내용
+WHAT EVERYONE WILL SEE|모두에게 보이는 모습
+ONE MOMENT…|잠시만요…
+SAVE THE CHANGES|변경 내용 저장
+POST THIS GOAL|이 목표 게시
+e.g. Sell 20 boxes of quantanium|예: 퀀타늄 20상자 팔기
+Optional: how, where, or what everyone gets for it|선택: 방법, 장소, 모두가 받을 보상
+Your goal|내 목표
+~{#} ops|작전 {#}회
+~{#} beacons answered|응답한 신호 {#}회
+~{#} contracts completed|완료한 계약 {#}건
++ NEW ORG GOAL|+ 새 조직 목표
+GOALS YOU ALL WORK ON TOGETHER. EVERY MEMBER SEES THEM|모두 함께 이루는 목표입니다. 모든 멤버에게 보입니다
+WHAT YOUR ORG IS WORKING ON TOGETHER|조직이 함께 진행 중인 목표
+NO GOALS RIGHT NOW|지금은 목표가 없습니다
+POST ONE FOR THE WHOLE ORG OR FOR A BRANCH, AND WATCH IT FILL UP AS PEOPLE PLAY.|조직 전체나 부서의 목표를 게시하고, 모두가 플레이하며 채워지는 모습을 지켜보세요.
+WHEN YOUR LEADERS POST ONE, IT SHOWS HERE.|리더가 목표를 게시하면 여기에 표시됩니다.
+FINISHED LATELY|최근 완료
+YOU LEAD THE ORG, SO THERE IS NO NEXT RANK FOR YOU.|조직의 리더이므로 다음 계급이 없습니다.
+THE NEXT RANK UP IS THE LEADER'S OWN. THEY HAND IT OVER THEMSELVES.|다음 계급은 리더의 자리입니다. 리더가 직접 넘겨줍니다.
+NO GOALS FOR YOUR RANK YET. ADD THEM IN SET UP.|내 계급의 목표가 아직 없습니다. 구성에서 추가하세요.
+YOUR LEADERS HAVEN'T SET ANY GOALS FOR YOUR RANK.|리더가 내 계급의 목표를 아직 정하지 않았습니다.
+~✓ SIGNED OFF BY {}|✓ 확인: {}
+✓ DONE|✓ 완료
+~WAITING FOR {}|대기 중: {}
+TAKE BACK|취소
+ASK FOR SIGN-OFF|확인 요청
+Add one each time you do it|할 때마다 하나씩 추가하세요
+Tick it when you have|다 하면 체크하세요
+~Add one each time you do it, then {} signs it off|할 때마다 하나씩 추가, 그다음 확인: {}
+Who you report to signs it off|내 상급자가 확인
+The leader signs it off|리더가 확인
+An officer signs it off|간부가 확인
+~{} signs it off|확인: {}
+needs a note or link|메모나 링크 필요
+post your proof in Discord first|먼저 Discord에 증거를 올리세요
+What did you do? Add a link if you have one|무엇을 했나요? 링크가 있으면 추가하세요
+DO THE GOAL|목표 완료하기
+DO ALL {#} GOALS|목표 {#}개 모두 완료하기
+DO ANY {#} OF THE {#} GOALS|목표 중 아무거나 완료하기: {#} / {#}
+~{#} of {#} done|{#} / {#} 완료
+ASK FOR IT|진급 요청하기
+TAKE IT BACK|요청 취소
+~ASK TO BE {}|진급 요청: {}
+NOT YET|아직 안 됨
+THE LEADER SAYS YES|리더의 승인
+~{#} × {} OR HIGHER SAYS YES|승인: {#} × {} 이상
+~{#} × {} OR HIGHER SAY YES|승인: {#} × {} 이상
+They have been told. You get a message.|전달했습니다. 답이 오면 메시지로 알려드립니다.
+By itself, the moment the goals are done|목표를 완료하는 즉시 자동으로
+HOW YOU GET THERE|진급 방법
+YOU REPORT TO|내 상급자
+SIGN IT OFF|확인하기
+~WANTS TO BE {}|진급 희망: {}
+PROMOTE|진급시키기
+✓ YOU SAID YES|✓ 승인했습니다
+WAITING FOR SOMEONE ELSE|다른 사람을 기다리는 중
+~{#} of {#} goals done|목표 {#} / {#} 완료
+~step {#} of {#}: the leader|{#} / {#}단계: 리더
+~step {#} of {#}: {#} × {} or higher|{#} / {#}단계: {#} × {} 이상
+~yes from {}|승인: {}
+Their proof is posted in Discord|증거가 Discord에 게시됨
+WAITING FOR AN ANSWER|답변 대기 중
+ALL CLEAR|모두 처리됨
+NOBODY IS WAITING FOR YOU.|기다리는 사람이 없습니다.
+EVERYONE'S PROGRESS|모두의 진행 상황
+Find a member|멤버 찾기
+ALMOST THERE|거의 다 됨
+~READY FOR {}|진급 준비됨: {}
+NO GOALS FOR THIS RANK|이 계급에는 목표가 없음
+TICK IT OFF|체크하기
+~REPORTS TO {}|상급자: {}
+SHOW MORE|더 보기
+{#} LEFT|{#} 남음
+NOBODY BY THAT NAME BELOW YOUR RANK|내 계급 아래에 그런 이름의 멤버가 없습니다
+NOBODY HERE|아무도 없음
+COULD NOT GET THAT. TRY AGAIN|불러오지 못했습니다. 다시 시도하세요
+NO RANKS BELOW YOURS TO SET|설정할 수 있는 아래 계급이 없습니다
+GOALS LEAD FROM ONE RANK TO THE NEXT. THE LAST STEP, TO LEADER, IS ALWAYS HANDED OVER.|목표는 한 계급에서 다음 계급으로 이어집니다. 마지막 단계인 리더 자리는 항상 직접 넘겨줍니다.
+WHICH PROMOTION?|어느 진급인가요?
+● LIVE|● 적용 중
+{#} GOAL|목표 {#}개
+{#} GOALS|목표 {#}개
+○ NOTHING SET|○ 설정 없음
+FOR THE WHOLE ORG|조직 전체 설정
+SHOW A CARD WHEN PROMOTED|진급 시 카드 표시
+BUDDY FOR NEW MEMBERS|새 멤버 도우미
+Whoever a new member reports to gets one message to say hi.|새 멤버의 상급자에게 인사하라는 메시지가 한 번 전송됩니다.
+DONE OR NOT|완료 여부
+They tick it themselves|본인이 체크
+Who they report to signs it off|본인의 상급자가 확인
+Only the leader signs it off|리더만 확인
+Any officer signs it off|간부 누구나 확인
+with a note or link|메모나 링크 첨부
+proof posted in Discord|Discord에 증거 게시
+✓ SAVED|✓ 저장됨
+~EVERY {} SEES THIS NOW|이제 {} 계급 모두에게 보입니다
+TAP AGAIN TO REMOVE THEM ALL|다시 터치하면 모두 제거합니다
+~{} BECOMES {} WHEN THIS IS DONE, BY ITSELF.|{}에서 {}(으)로 진급: 이 목표를 완료하면 자동으로.
+~{} BECOMES {} WHEN THIS IS DONE AND THEY ASK.|{}에서 {}(으)로 진급: 이 목표를 완료하고 요청하면.
+~{} BECOMES {} WHEN THIS IS DONE AND {} SAYS YES.|{}에서 {}(으)로 진급: 이 목표를 완료하고 승인받으면. 승인: {}.
+~{} BECOMES {} WHEN THIS IS DONE AND {} SAY YES.|{}에서 {}(으)로 진급: 이 목표를 완료하고 승인받으면. 승인: {}.
+~{} BECOMES {} WHEN ALL {#} ARE DONE, BY ITSELF.|{}에서 {}(으)로 진급: 목표 {#}개를 모두 완료하면 자동으로.
+~{} BECOMES {} WHEN ALL {#} ARE DONE AND THEY ASK.|{}에서 {}(으)로 진급: 목표 {#}개를 모두 완료하고 요청하면.
+~{} BECOMES {} WHEN ALL {#} ARE DONE AND {} SAYS YES.|{}에서 {}(으)로 진급: 목표 {#}개를 모두 완료하고 승인받으면. 승인: {}.
+~{} BECOMES {} WHEN ALL {#} ARE DONE AND {} SAY YES.|{}에서 {}(으)로 진급: 목표 {#}개를 모두 완료하고 승인받으면. 승인: {}.
+~{} BECOMES {} WHEN ANY {#} OF {#} ARE DONE, BY ITSELF.|{}에서 {}(으)로 진급: 목표 {#} / {#}개를 완료하면 자동으로.
+~{} BECOMES {} WHEN ANY {#} OF {#} ARE DONE AND THEY ASK.|{}에서 {}(으)로 진급: 목표 {#} / {#}개를 완료하고 요청하면.
+~{} BECOMES {} WHEN ANY {#} OF {#} ARE DONE AND {} SAYS YES.|{}에서 {}(으)로 진급: 목표 {#} / {#}개를 완료하고 승인받으면. 승인: {}.
+~{} BECOMES {} WHEN ANY {#} OF {#} ARE DONE AND {} SAY YES.|{}에서 {}(으)로 진급: 목표 {#} / {#}개를 완료하고 승인받으면. 승인: {}.
+^{}, THEN {}|{}, 그다음 {}
+NOT SAVED YET|아직 저장 안 됨
+CHANGING|변경 중
+~{}S DON'T SEE THIS UNTIL YOU SAVE|저장하기 전에는 {} 계급에게 보이지 않습니다
+~WHAT DOES A {} DO TO BECOME {}?|{}에서 {}(으)로 진급하려면 무엇을 해야 하나요?
+WHO CHECKS IT?|누가 확인하나요?
+PROOF?|증거?
+JUST DONE OR NOT|완료 여부만
+ADD YOUR OWN|직접 추가
++ WRITE ONE|+ 직접 쓰기
+ADD ONE THE APP COUNTS|앱이 집계하는 목표 추가
+Nobody has to say yes. They move up the moment the goals are done.|승인이 필요 없습니다. 목표를 완료하는 즉시 진급합니다.
+FIRST|먼저
+THEN|그다음
+Nobody has to say yes: they ask, and they're up.|승인이 필요 없습니다: 요청하면 바로 진급합니다.
++ THEN SOMEONE ELSE|+ 그다음 다른 사람
++ SOMEONE SAYS YES|+ 누군가의 승인
+Tap a rank to change it. The leader's yes is always enough.|계급을 터치해 바꾸세요. 리더의 승인만 있으면 언제나 충분합니다.
+Nothing yet. Pick from below: the counted ones look after themselves, your own can be anything.|아직 없습니다. 아래에서 고르세요: 집계형 목표는 알아서 진행되고, 직접 쓰는 목표는 무엇이든 됩니다.
+HOW MANY OF THEM?|몇 개를 해야 하나요?
+ANY…|일부만…
+All of them.|전부.
+WHO SAYS YES?|누가 승인하나요?
+PEOPLE DO|사람이 승인
+NOBODY, BY ITSELF|없음, 자동으로
+What do they have to do?|무엇을 해야 하나요?
+MY PROMOTION|내 진급
+REVIEW|검토
+SET UP|구성
+IT'S ALL YOUR CHOICE. LEAVE A STEP EMPTY AND PROMOTING WORKS AS IT DOES NOW|모두 선택 사항입니다. 단계를 비워 두면 진급은 지금처럼 작동합니다
+SIGN THINGS OFF, AND SEE HOW ANYONE IS DOING|목표를 확인하고 모두의 진행 상황을 보세요
+ONLY YOU AND WHOEVER SIGNS OFF SEE THIS|나와 확인 담당자에게만 보입니다
+YOU'VE BEEN PROMOTED|진급했습니다
+LEADERS CHANNEL|리더 채널
+ORG CHANNEL|조직 채널
+FOR A CHANNEL ONLY YOUR OFFICERS CAN READ: WHO JOINED, LEFT, APPLIED, WAS REMOVED.|간부만 읽는 채널용: 가입, 탈퇴, 가입 신청, 추방 소식.
+FOR A CHANNEL EVERYONE READS: OPS AND GOOD NEWS.|모두가 읽는 채널용: 작전과 좋은 소식.
+● CONNECTED|● 연결됨
+○ NOT CONNECTED|○ 연결 안 됨
+● PAUSED: SEND A TEST POST|● 일시 중지됨: 테스트 게시물을 보내 보세요
+● STOPPED: DISCORD REFUSED THE LINK|● 중지됨: DISCORD가 링크를 거부했습니다
+Paste the webhook link from Discord|Discord의 webhook 링크를 붙여넣으세요
+REPLACE|교체
+CONNECT|연결
+SEND A TEST POST|테스트 게시물 보내기
+REPLACE LINK|링크 교체
+DISCONNECT|연결 해제
+HOW TO GET A LINK|링크 받는 방법
+IN DISCORD: THE CHANNEL'S SETTINGS › INTEGRATIONS › WEBHOOKS › NEW WEBHOOK › COPY URL. ANYONE WITH THAT LINK CAN POST THERE, SO PASTE IT ONLY HERE.|DISCORD에서: 채널 설정 › 연동 › 웹후크 › 새 웹후크 › 웹후크 URL 복사. 이 링크가 있으면 누구나 그 채널에 글을 올릴 수 있으니 여기에만 붙여넣으세요.
+WHAT GOES WHERE|어디에 무엇을 보낼까
+ONE WAY: THE APP TELLS DISCORD, NOTHING COMES BACK|단방향: 앱이 DISCORD로 보내기만 하고, 돌아오는 것은 없습니다
+LEADERS|리더
+HOW A POST LOOKS|게시물 미리보기
+IT NEVER PINGS ANYONE. A CHANGED OP CHANGES ITS OWN POST. AN APPLICATION SENDS THE NAME ONLY. TEN POSTS A MINUTE AT MOST. IF DISCORD REFUSES A LINK THE FEED STOPS AND TELLS YOU. A NEW LINK SHOWS IN ORG ACTIVITY, SO NOBODY CAN MOVE IT QUIETLY.|아무도 멘션하지 않습니다. 작전이 바뀌면 기존 게시물이 수정됩니다. 가입 신청은 이름만 전송됩니다. 게시물은 1분에 최대 10개입니다. DISCORD가 링크를 거부하면 피드가 멈추고 알려드립니다. 새 링크는 조직 활동에 표시되므로 아무도 몰래 바꿀 수 없습니다.
+NOT SAVED YET: IT WAITS FOR YOU IN SET UP|아직 저장 안 됨: 구성에 그대로 있습니다
+NOT SHARED ANY MORE|더 이상 공유하지 않습니다
+SHARING FROM NOW ON|지금부터 공유합니다
+ASKED - YOU'LL GET A MESSAGE|요청했습니다 - 메시지로 알려드립니다
+YOU'RE UP!|진급했습니다!
+SIGNED OFF|확인했습니다
+PROMOTED|진급시켰습니다
+YOUR YES IS IN|승인이 접수되었습니다
+THEY'VE BEEN TOLD: NOT YET|아직 안 된다고 전달했습니다
+WRITE WHAT THE GOAL IS FIRST|먼저 목표 내용을 쓰세요
+POSTED: EVERYONE SEES IT NOW|게시됨: 이제 모두에게 보입니다
+NOT SAVED YET: TAP AGAIN TO DROP YOUR CHANGES|아직 저장 안 됨: 다시 터치하면 변경 내용을 버립니다
+ONE OF YOUR GOALS HAS NO WORDS YET|내용이 비어 있는 목표가 있습니다
+SAVED: THEY SEE IT NOW|저장됨: 이제 멤버에게 보입니다
+NO GOALS FOR THAT STEP NOW|이제 이 단계에는 목표가 없습니다
+PASTE THE LINK FIRST|먼저 링크를 붙여넣으세요
+CONNECTED - SEND A TEST POST|연결됨 - 테스트 게시물을 보내 보세요
+DISCONNECTED|연결 해제됨
+SENT - LOOK IN DISCORD|보냈습니다 - DISCORD를 확인하세요
+THAT IS NOT A DISCORD WEBHOOK LINK|DISCORD WEBHOOK 링크가 아닙니다
+DISCORD DOES NOT KNOW THAT LINK|DISCORD에 없는 링크입니다
+DISCORD DID NOT ANSWER - TRY AGAIN|DISCORD가 응답하지 않습니다 - 다시 시도하세요
+ONE TEST A MINUTE|테스트는 1분에 한 번
+POP OUT ⧉|팝아웃 ⧉
++ ADD A RANK|+ 계급 추가
++ ADD ROLE|+ 역할 추가
++ INVITE A FRIEND|+ 친구 초대
+ACCEPT & INVITE|수락 및 초대
+REMOVE MEMBERS|멤버 추방
+BAN|차단
+PROMOTE & DEMOTE|진급 및 강등
+SET ROLES|역할 지정
+POST OPS|작전 게시
+EDIT ANY OP|모든 작전 편집
+ORG BEACON|조직 신호
+ORG LFG|조직 LFG
+ORG ACTIVITY|조직 활동
+JOIN ONE AS AN AFFILIATE|제휴 멤버로 가입
+AS YOUR MAIN ORG|주 조직으로
+RANK|계급
+RANK NAME|계급 이름
+ROLE|역할
+NO ROLE|역할 없음
+ROLE TYPES|역할 종류
+RIGHT NOW|지금
+JOINED|가입일
+FOUNDER|창립자
+MANAGE|관리
+SET ROLE…|역할 지정…
+MAKE LEADER|리더로 임명
+SAVE RANKS|계급 저장
+UNDO CHANGES|변경 취소
+RANKS SAVED|계급 저장됨
+EVERY RANK NEEDS A NAME|모든 계급에 이름이 필요합니다
+ALL {#}|전체 {#}
+ONLINE {#}|온라인 {#}
+{#} OPS|작전 {#}회
+~LAST SEEN {} AGO|마지막 접속: {} 전
+REMOVE FROM ORG|조직에서 추방
+BAN FROM ORG…|조직에서 차단…
+Search members|멤버 검색
+A new role, e.g. Torpedo tech|새 역할, 예: 어뢰 담당
+ADD YOUR ORG'S OWN ROLES - GIVE THEM WITH SET ROLE… ON A MEMBER|조직만의 역할을 추가하세요 - 멤버의 역할 지정…에서 부여합니다
+THE TOP RANK IS THE LEADER'S AND HOLDS EVERY RIGHT. NEW MEMBERS START AT THE BOTTOM ONE. A RANK YOU TAKE AWAY MOVES ITS PEOPLE TO THE BOTTOM.|최고 계급은 리더의 것이며 모든 권한을 가집니다. 새 멤버는 가장 낮은 계급에서 시작합니다. 계급을 없애면 그 계급의 멤버는 가장 낮은 계급으로 옮겨집니다.
+ONLY THE LEADER CHANGES RANKS AND RIGHTS. NOBODY CAN ACT ON SOMEONE OF THEIR OWN RANK OR HIGHER.|계급과 권한은 리더만 바꿀 수 있습니다. 자신과 같거나 더 높은 계급의 멤버에게는 아무 조치도 할 수 없습니다.
+NOTHING YOU CAN CHANGE - THEY ARE YOUR RANK OR HIGHER|변경할 수 없습니다 - 나와 같거나 더 높은 계급입니다
+TAP A NAME FOR THEIR CARD|이름을 터치하면 카드가 열립니다
+NOBODY TO SHOW|표시할 멤버 없음
+GOING|참가
+MAYBE|미정
+CAN'T MAKE IT|불참
+Counts itself. Friends and org mates don't count.|자동 집계. 친구와 조직원은 제외됩니다.
+~SHARE MY COMPLETED CONTRACTS WITH {}|내가 완료한 계약 공유: {}
+Only the total is sent, from when you turned it on. Whoever signs off promotions can see it. Turn it off any time.|켠 시점부터의 합계만 전송됩니다. 진급을 승인하는 사람이 볼 수 있습니다. 언제든 끌 수 있습니다.
+Off: contracts don't count for you until you turn it on. Only the total is sent, and whoever signs off promotions can see it.|꺼짐: 켜기 전에는 계약이 집계되지 않습니다. 합계만 전송되며, 진급을 승인하는 사람이 볼 수 있습니다.
+POSTED TO YOUR ORG'S DISCORD. NOBODY IN THE APP COULD TAKE IT|조직의 DISCORD에 게시했습니다. 앱에서 받을 수 있는 사람이 없었습니다
+SOMEONE SHARED A LOCATION|누군가 위치를 공유함
+YOUR DISCORD STAYS YOURS|DISCORD는 그대로 당신의 것입니다
+THIS LINK CAN ONLY POST TO THAT ONE CHANNEL. IT CAN'T READ MESSAGES, SEE MEMBERS OR CHANGE YOUR SERVER. IT'S STORED SCRAMBLED, NEVER SHOWN TO ANYONE, AND USED ONLY FOR WHAT YOU TICK. DELETE THE WEBHOOK IN DISCORD AND IT STOPS STRAIGHT AWAY.|이 링크는 그 채널 하나에 글을 올리는 것만 가능합니다. 메시지를 읽거나, 멤버를 보거나, 서버를 변경할 수 없습니다. 링크는 암호화되어 저장되고, 누구에게도 표시되지 않으며, 체크한 항목에만 사용됩니다. DISCORD에서 웹후크를 삭제하면 바로 중단됩니다.
+THE DISCORD FEED IS NOT SWITCHED ON YET|DISCORD 피드가 아직 켜져 있지 않습니다
+EVERY WEEK|매주
+EVERY MONTH|매월
+REPEATS EVERY WEEK|매주 반복
+REPEATS EVERY MONTH|매월 반복
+SAME DATE EACH MONTH|매월 같은 날짜
+SAVE JUST THIS ONE|이번만 저장
+SAVE THIS AND ALL LATER|이번과 이후 모두 저장
+CANCEL JUST THIS ONE|이번만 취소
+CANCEL THIS AND ALL LATER|이번과 이후 모두 취소
+SAME AS YOUR PC|PC와 동일하게
+ONE DASH ON BOTH SCREENS: WHAT YOU CHANGE ON ONE CHANGES ON THE OTHER · OFF: THIS DEVICE'S OWN DASH COMES BACK|두 화면에 하나의 대시: 한쪽에서 바꾸면 다른 쪽도 바뀝니다 · 끄기: 이 기기의 원래 대시로 돌아갑니다
+GO TO THE PAGE FOR WHAT YOU'RE DOING, ON THIS DEVICE ONLY · OFF: IT STAYS ON ITS TAB WHEN YOUR PC SWITCHES|지금 하는 일의 페이지로 이동, 이 기기에서만 · 끔: PC가 전환해도 탭 유지
+AUTO SWITCH OFF: THE DEVICE STAYS ON ITS TAB WHEN YOUR PC SWITCHES BY ITSELF.|자동 전환 꺼짐: PC가 스스로 전환해도 기기는 자기 탭에 머뭅니다.
+SAME TAB TOO|탭도 같게
+CHANGE TABS ON ONE AND THE OTHER FOLLOWS · OFF: EACH SCREEN KEEPS ITS OWN TAB|한쪽에서 탭을 바꾸면 다른 쪽도 따라갑니다 · 끄기: 화면마다 다른 탭
+CHANGED FROM ANOTHER DEVICE|다른 기기에서 변경됨
+PAGES YOU REARRANGED THERE TODAY · PUTS THEM BACK AS THEY WERE HERE|오늘 그 기기에서 재배치한 페이지 · 여기 있던 상태로 되돌립니다
+YOUR PAGE IS BACK AS IT WAS|페이지가 원래대로 돌아왔습니다
+IT CAN ALSO CHANGE YOUR TABS, PAGES AND LISTS HERE.|여기의 탭, 페이지, 목록도 바꿀 수 있습니다.
+IS YOUR CHAT SHOWING IN THE GAME? IT DOESN'T WORK IN 3RD PERSON|게임에 채팅창이 보이나요? 3인칭에서는 작동하지 않습니다
 `,FIRST={terms:"시작하기 전에",screen:"화면",sign:"로그인",alerts:"알림",lang:"언어",langAuto:"Windows 언어에 맞춰 선택했습니다. 설정 > 언어에서 언제든 바꿀 수 있습니다.",langNote:"설정 > 언어에서 언제든 바꿀 수 있습니다.",screenTitle:"어디에 표시할까요?",screenSub:"Windows에 배치된 화면 그대로입니다. 화면을 하나 고른 뒤 표시 방식을 선택하세요.",yourScreens:"내 화면",identify:"식별 · 화면별 번호 표시",suggestNote:"추천 순서: 2560 × 720의 32:9 화면(Xeneon Edge), 그다음 메인이 아닌 32:9 화면입니다. 32:9 화면이 없으면 플로팅 창을 추천합니다.",howOn:"화면 {n}에 표시하는 방식",fill:"화면 채우기",fillSub:"대시보드 전체를 화면 끝까지 채웁니다. 게임 옆에 둔 32:9 터치스크린에 가장 좋습니다. COCKPIT LOCK을 켜면 마우스가 들어오지 않습니다.",float:"플로팅 창",floatSub:"옮기고 크기를 조절하며 게임 위에 고정할 수 있는 창입니다. 화면이 하나뿐이거나 다른 용도로도 쓰는 화면에 가장 좋습니다.",mainWarn:"메인 화면입니다. 가득 채우면 게임이 가려지므로 플로팅 창이나 다른 화면을 선택하세요.",orientTitle:"가로 또는 세로",wide:"가로",upright:"세로",orientNote:"세로를 선택하면 앱 창이 세로로 길어집니다. 큰 화면의 옆쪽에 두거나 세로로 세운 화면을 채울 때 좋습니다. 설정 > 화면에서 언제든 바꿀 수 있습니다.",signTitle:"소셜 기능 로그인",signSub:"다른 기능은 로그인 없이도 모두 작동합니다: 도보, 비행, 지상, MFD, 키 설정.",friends:"친구",friendsSub:"누가 어디에 접속해 있는지 보고 친구를 추가하세요. 목록은 다른 PC에서도 그대로 유지됩니다.",party:"파티",partySub:"파티원의 체력, 함선, 실드를 확인합니다.",lfg:"파티 찾기",lfgSub:"함께할 파티를 찾거나 직접 모집하세요.",orgs:"조직",orgsSub:"ORG 탭에서 가입하거나 새로 만드세요.",signNote:"다른 사람에게는 게임에서 읽어 온 Star Citizen 이름이 표시되고, Twitch나 Discord는 작은 표시로만 나타납니다. 로그인은 브라우저에서 진행되므로 앱은 비밀번호를 볼 수 없습니다. 파티 서버에는 Twitch 또는 Discord 사용자 번호와 이름, 친구 코드, 친구 목록만 저장됩니다.",signWith:"로그인 방법",linkNote:"나중에 둘 다 사용하면 연동됩니다. 친구 목록도 하나, 조직도 하나입니다.",skip:"로그인 없이 사용",skipNote:"이 경우 친구는 이 PC에만 저장됩니다. 설정 > 소셜 및 계정에서 나중에 로그인하거나 소셜 기능을 끌 수 있습니다.",signedIn:"로그인됨 ✓",finishBrowser:"브라우저에서 완료하세요",opensBrowser:"브라우저가 열립니다",loading:"불러오는 중…",alertsTitle:"게임 위 알림",alertsSub:"초대, 친구 요청, 구조 신호가 게임 화면 상단에 표시되어 여기서 응답해야 할 때를 알 수 있습니다.",overGame:"게임 위 표시",on:"켜짐",off:"꺼짐",size:"크기",small:"작게",medium:"보통",large:"크게",test:"테스트 · 지금 게임에 표시",alertsNote:"알림은 클릭할 수 없으며 마우스나 키보드를 가로채지 않습니다. 게임이 Borderless 모드여야 합니다. 설정 > 게임 오버레이에서 언제든 바꿀 수 있습니다.",looks:"표시 예시",sample:"<b>KESTREL</b> 님이 파티에 초대했습니다 · Spooner 화면에서 응답하세요",offNote:"게임 위에 아무것도 표시하지 않습니다. 초대는 앱에 계속 표시됩니다.",accept:"동의합니다",acceptNext:"동의 · 다음",showHere:"여기에 표시",finish:"완료",next:"다음",back:"뒤로",stepOf:"{i}/{n}단계",changeScreen:"· 설정 > 화면 또는 트레이 아이콘에서 언제든 변경 가능",suggested:"추천",main:"메인",scrTitle:"화면 {n}: {w} x {h}",scrMain:", 메인 화면",toastSwitch:"전환 중 - 선택한 화면에서 앱이 다시 시작됩니다",toastWaitSign:"로그인을 마치면 앱이 전환됩니다",toastTest:"메인 화면 상단에 테스트 알림이 표시되고 있습니다",termsBody:["Spooner Systems는 팬이 만든 비공식 앱입니다. Cloud Imperium이나 Corsair와 제휴 관계가 없고 두 회사의 보증이나 지원도 받지 않으므로, CIG 고객지원에 이 앱에 대해 문의하지 말아 주세요. Star Citizen과 그 함선(모델 포함), 이름 및 기타 모든 게임 콘텐츠는 Cloud Imperium의 소유입니다.",'이 앱은 무료이며 절대 판매되지 않습니다. 있는 그대로 제공되는 베타 버전이므로 사용에 따른 위험은 본인이 부담하며, Star Citizen 자체 약관을 지키는 것도 본인의 책임입니다. 게임 설정과 키 설정은 해당 버튼을 누를 때만 변경하고, 키 입력은 Star Citizen이 맨 앞에 있는 상태에서 버튼을 터치할 때만 합니다. 게임 패치로 일부 기능이 작동하지 않을 수 있습니다. 데이터는 파티, 친구, 파티 찾기, 조직, 직접 보내기로 선택한 보고서, 업데이트 확인을 위해서만 전송합니다. "다른 기기에서 사용"을 켜면 본인의 네트워크에 추가한 기기에서도 대시보드를 볼 수 있고, 허용하면 버튼도 누를 수 있습니다.',"약관 전문과 PC에서 전송되는 정보의 정확한 내용은 앱 폴더의 LICENSE 파일에 있습니다. 이 파일은 영어로 되어 있으며 영어 약관이 적용됩니다. 이 안내는 설정 > 도움말 및 업데이트 > 정보에서 언제든 볼 수 있습니다."]};

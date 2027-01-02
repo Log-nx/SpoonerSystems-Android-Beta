@@ -48,7 +48,7 @@ flight data, contracts and your own vitals on a second screen or in a floating
 window, so you can hide the in-game HUD and still see everything. Tap its
 buttons to press your own keybinds in the game.
 
-**Beta 0.2 (0.2.8): one version for everyone. The app updates itself to it, whichever version you were on.**
+**Beta 0.2 (0.2.17): one version for everyone. The app updates itself to it, whichever version you were on.**
 
 Unofficial and fan-made: not affiliated with, endorsed or supported by Cloud
 Imperium or Corsair (please don't ask CIG support about it). Star Citizen(R),
@@ -163,12 +163,23 @@ The dash can also open in the browser of another device on the same home network
 Good to know:
 - Spooner Systems has to be running on your PC, and the presses go to the game there:
   Star Citizen must be the window in front for the ones that press a key.
-- It shows ON FOOT, FLIGHT, GROUND, MFD, MINING and BLUEPRINTS. SOCIAL, ORG, KEYBINDS and
-  Settings stay on the PC. With controls allowed, the ship and emote wheels,
-  the alert switches and your BLUEPRINTS list work from the device too. What you type in
-  MINING (refinery orders, notes) is kept on the device you typed it on.
+- It's one dash on two screens. The device shows what your PC shows: the same tab, layouts,
+  colours, language, favourites, map markers and lists. With **ALLOW CONTROLS** it works the
+  other way too: what you change on the device changes on your PC.
+- When your PC goes to another tab by itself (**AUTO SWITCH**), the device stays on the one it's on.
+  Want it to switch too? Turn on **AUTO SWITCH** for it: next to the device under **DEVICES** on your
+  PC, or in Settings > GENERAL on the device.
+- Want the device to show another tab than your PC? Switch **SAME TAB TOO** off (Settings >
+  GENERAL on the device). To give the device a dash of its own, switch **SAME AS YOUR PC** off.
+- Rearranged a page from the device? Your PC can put it back as it was for a day: Settings >
+  LAYOUT > **CHANGED FROM ANOTHER DEVICE**.
+- On the MAP, **LOCATION CHECK** and **MAKE A MARKER HERE** work from the device too, with **ALLOW
+  CONTROLS**: your PC asks the game where you are, and the answer shows on the device.
+- Text size, **LITE MODE** and **KEEP SCREEN ON** are each device's own. What belongs to the
+  PC itself is set there only: signing in, whether the app presses keys, the game overlay,
+  screens and windows.
 - Touch, or a mouse on a PC. Upright or sideways. On an older phone or tablet, tick **No 3D
-  ship or pilot** when you type the code.
+  ship or pilot** when you type the code, or switch **LITE MODE** on later.
 - Up to 8 devices. **REMOVE** shuts one out at once, and **OFF** shuts them all out.
 - Use it only on your own home network: the link isn't encrypted. It doesn't work away from
   home, and addresses out on the internet are refused. Don't open your router's ports for it.
@@ -507,7 +518,8 @@ Open the **Issues** tab on this page and choose **Bug report** or
 you can:
 
 - **Settings > HELP AND UPDATES > SEND REPORT** sends the app's logs, your settings, your game's
-  language and your game handle straight to Spooner Systems, into a private place only the developer
+  language, your game handle, your graphics card and its driver, how much memory your programs are using,
+  and whether the game or the graphics driver stopped around a crash, straight to Spooner Systems, into a private place only the developer
   can see (your Windows username is taken out first). After a crash the
   app also asks, once, whether to send one. Nothing is sent unless you choose to.
 - **SAVE CRASH REPORT** in the same place (or **Save a crash report** in the tray

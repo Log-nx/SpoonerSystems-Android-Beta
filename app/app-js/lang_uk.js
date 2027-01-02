@@ -425,6 +425,219 @@ GOOD IS HARD TO SEE ON YOUR PANELS|КОЛІР НОРМИ ПОГАНО ВИДНО
 WARNINGS LOOK LIKE YOUR COLOUR|ПОПЕРЕДЖЕННЯ СХОЖІ НА ТВІЙ КОЛІР
 DANGER LOOKS LIKE YOUR COLOUR|НЕБЕЗПЕКА СХОЖА НА ТВІЙ КОЛІР
 WARNINGS AND DANGER LOOK ALIKE|ПОПЕРЕДЖЕННЯ Й НЕБЕЗПЕКА СХОЖІ
+THE SCANNER'S GUESS. CHECK IT AGAINST THE PICTURE|ЗДОГАД СКАНЕРА. ЗВІР ІЗ ЗОБРАЖЕННЯМ
+ADD PICKUP|ДОДАТИ ЗАВАНТАЖЕННЯ
+SET DROP-OFF|ВКАЗАТИ ДОСТАВКУ
+COLLECT FROM|ЗАБРАТИ В
+DELIVER TO|ДОСТАВИТИ В
+THE GAME DOESN'T SAY WHERE TO COLLECT THIS: ADD IT FROM THE CONTRACT|ГРА НЕ ПОВІДОМЛЯЄ, ДЕ ЦЕ ЗАБРАТИ: ДОДАЙ МІСЦЕ З КОНТРАКТУ
+THE GAME ONLY GIVES THE SYSTEM: SET THE DROP-OFF FROM THE CONTRACT|ГРА ВКАЗУЄ ЛИШЕ СИСТЕМУ: ВКАЖИ ДОСТАВКУ З КОНТРАКТУ
+MANIFEST|МАНІФЕСТ
+COMMODITY|ТОВАР
+SPACE LEFT|ВІЛЬНО
+NOTHING ABOARD YET|НА БОРТУ ПОКИ НІЧОГО НЕМАЄ
+ADD WHAT YOU LOAD TO KEEP TRACK OF IT|ДОДАВАЙТЕ ТЕ, ЩО ВАНТАЖИТЕ, ЩОБ ВЕСТИ ОБЛІК
+OVER YOUR CARGO SPACE BY|ПЕРЕВИЩЕННЯ ВАНТАЖНОГО МІСЦЯ НА
+THE MANIFEST IS FULL|МАНІФЕСТ ЗАПОВНЕНИЙ
+RING|КІЛЬЦЕ
+A RING ENDS WHERE IT STARTS|КІЛЬЦЕ ЗАКІНЧУЄТЬСЯ ТАМ, ДЕ ПОЧИНАЄТЬСЯ
+NOTHING TO BUY WHERE YOU ARE: THE RING STARTS AT ITS FIRST STOP|ТУТ НІЧОГО КУПИТИ: КІЛЬЦЕ ПОЧИНАЄТЬСЯ З ПЕРШОЇ ЗУПИНКИ
+LEFT OUT: PUT IT BACK IN HAULING CONTRACTS|ВИЛУЧЕНО: ПОВЕРНІТЬ ЙОГО В КОНТРАКТАХ НА ПЕРЕВЕЗЕННЯ
+BY LAST UPDATED|ЗА ДАТОЮ ОНОВЛЕННЯ
+YOUR BROWSER MUST SHOW THIS CODE:|БРАУЗЕР МАЄ ПОКАЗАТИ ЦЕЙ КОД:
+SIGN OUT EVERYWHERE|ВИЙТИ ВСЮДИ
+TAP AGAIN TO SIGN OUT EVERYWHERE|НАТИСНІТЬ ЩЕ РАЗ, ЩОБ ВИЙТИ ВСЮДИ
+SIGNED OUT ON EVERY PC AND DEVICE|ВИ ВИЙШЛИ НА ВСІХ ПК І ПРИСТРОЯХ
+A TAB ON THE LEFT OF FLIGHT|ВКЛАДКА ЛІВОРУЧ НА FLIGHT
+A TAB ON THE LEFT OF THESE PAGES|ВКЛАДКА ЛІВОРУЧ НА ЦИХ СТОРІНКАХ
+SLIDES OUT ON THE PAGES YOU CHOOSE, NEVER OVER THE GAME|ВИЇЖДЖАЄ НА ВИБРАНИХ СТОРІНКАХ, НІКОЛИ ПОВЕРХ ГРИ
+THE LANDING CAMERA IS ON THE LEFT SIDE|ПОСАДКОВА КАМЕРА ЛІВОРУЧ
+TAP IT AND THE LANDING CAMERA SLIDES OUT|НАТИСНІТЬ, І ПОСАДКОВА КАМЕРА ВИСУНЕТЬСЯ
+COMES OUT WITH THE LANDING GEAR|ВИСУВАЄТЬСЯ РАЗОМ ІЗ ШАСІ
+OFF: ONLY WHEN YOU TAP ITS TAB|ВИМК: ЛИШЕ ПІСЛЯ НАТИСКАННЯ НА ВКЛАДКУ
+SLIDES OUT ON THE FLIGHT PAGE, NEVER OVER THE GAME|ВИСУВАЄТЬСЯ ПОВЕРХ СТОРІНКИ FLIGHT, НІКОЛИ ПОВЕРХ ГРИ
+CALIBRATING: SIT STILL|КАЛІБРУВАННЯ: НЕ РУХАЙТЕСЯ
+NOT CALIBRATED YET: LAND ONCE|ЩЕ НЕ ВІДКАЛІБРОВАНО: СЯДЬТЕ ОДИН РАЗ
+TRADING|ТОРГІВЛЯ
+MARKET|РИНОК
+LISTING|ОГОЛОШЕННЯ
+PICKUP DIARY|ЖУРНАЛ ОТРИМАННЯ
+PLAYER LISTINGS FROM UEX|ОГОЛОШЕННЯ ГРАВЦІВ З UEX
+FOR SALE|ПРОДАЖ
+WANTED|КУПЛЮ
+FOR RENT|ОРЕНДА
+SWAP|ОБМІН
+GET LISTINGS|ЗАВАНТАЖИТИ ОГОЛОШЕННЯ
+LISTINGS COME FROM UEXCORP.SPACE WHEN YOU PRESS THIS. PHOTOS ARE SHOWN, NEVER KEPT|ОГОЛОШЕННЯ ЗАВАНТАЖУЮТЬСЯ З UEXCORP.SPACE, КОЛИ ВИ НАТИСКАЄТЕ ЦЮ КНОПКУ. ФОТО ПОКАЗУЮТЬСЯ, АЛЕ НЕ ЗБЕРІГАЮТЬСЯ
+KIND|ТИП
+SYSTEM|СИСТЕМА
+ANY SYSTEM|БУДЬ-ЯКА СИСТЕМА
+CATEGORY|КАТЕГОРІЯ
+ALL CATEGORIES|УСІ КАТЕГОРІЇ
+CHEAPEST FIRST|СПОЧАТКУ ДЕШЕВІ
+NEWEST FIRST|СПОЧАТКУ НОВІ
+HIDE SOLD OUT|СХОВАТИ РОЗПРОДАНЕ
+NO LISTINGS MATCH|НЕМАЄ ВІДПОВІДНИХ ОГОЛОШЕНЬ
+PICK A LISTING|ВИБЕРІТЬ ОГОЛОШЕННЯ
+SELLER|ПРОДАВЕЦЬ
+BUYER|ПОКУПЕЦЬ
+PICKUP|МІСЦЕ ОТРИМАННЯ
+IN STOCK|В НАЯВНОСТІ
+LISTED|РОЗМІЩЕНО
+ENDS|ЗАКІНЧУЄТЬСЯ
+SOLD OUT|РОЗПРОДАНО
+PLOT COURSE|ПРОКЛАСТИ КУРС
+ADD TO PICKUP DIARY|ДОДАТИ В ЖУРНАЛ ОТРИМАННЯ
+IN THE DIARY|У ЖУРНАЛІ
+OPEN ON UEX|ВІДКРИТИ НА UEX
+TO MESSAGE THEM, OPEN THE LISTING ON UEX: MESSAGES GO THROUGH UEX, NOT THROUGH US|ЩОБ НАПИСАТИ, ВІДКРИЙТЕ ОГОЛОШЕННЯ НА UEX: ПОВІДОМЛЕННЯ ЙДУТЬ ЧЕРЕЗ UEX, НЕ ЧЕРЕЗ НАС
+NOTHING TO COLLECT YET|ПОКИ НІЧОГО ЗАБИРАТИ
+ADD A LISTING AND IT WAITS HERE|ДОДАЙТЕ ОГОЛОШЕННЯ, І ВОНО ЧЕКАТИМЕ ТУТ
+TO COLLECT|ЗАБРАТИ
+COLLECTED|ОТРИМАНО
+ONE RUN FOR ALL|ОДИН РЕЙС ЗА ВСІМ
+THE DIARY IS KEPT ON THIS PC ONLY|ЖУРНАЛ ЗБЕРІГАЄТЬСЯ ЛИШЕ НА ЦЬОМУ ПК
+PLACE NOT ON THE MAP|МІСЦЯ НЕМАЄ НА КАРТІ
+NO PLACE GIVEN|МІСЦЕ НЕ ВКАЗАНО
+COULDN'T REACH UEXCORP.SPACE|НЕ ВДАЛОСЯ ЗВ'ЯЗАТИСЯ З UEXCORP.SPACE
+LISTINGS ARE ON YOUR PC ONLY|ОГОЛОШЕННЯ ЗБЕРІГАЮТЬСЯ ЛИШЕ НА ВАШОМУ ПК
+NO PHOTO|НЕМАЄ ФОТО
+PICKUPS|МІСЦЯ ОТРИМАННЯ
+HOLD A TAB ON THE BAR TO MOVE IT|УТРИМУЙТЕ ВКЛАДКУ НА ПАНЕЛІ, ЩОБ ПЕРЕМІСТИТИ ЇЇ
+MESSAGE SELLER|НАПИСАТИ ПРОДАВЦЮ
+MESSAGE BUYER|НАПИСАТИ ПОКУПЦЮ
+MESSAGED|НАПИСАНО
+MESSAGES ARE SENT ON UEX'S WEBSITE WITH YOUR OWN UEX ACCOUNT: THIS OPENS THE LISTING THERE|ПОВІДОМЛЕННЯ НАДСИЛАЮТЬСЯ НА САЙТІ UEX З ВАШОГО ОБЛІКОВОГО ЗАПИСУ UEX: ЦЕ ВІДКРИЄ ТАМ ОГОЛОШЕННЯ
+PICKUP IN 15 MINUTES|ОТРИМАННЯ ЧЕРЕЗ 15 ХВИЛИН
+TIME TO PICK UP YOUR ITEM|ЧАС ЗАБРАТИ ВАШ ПРЕДМЕТ
+CHOOSE A SHIP|ВИБРАТИ КОРАБЕЛЬ
+PICKUP REMINDERS|НАГАДУВАННЯ ПРО ОТРИМАННЯ
+A NOTICE 15 MINUTES BEFORE A PICKUP IN YOUR TRADING DIARY, AND AT ITS TIME|СПОВІЩЕННЯ ЗА 15 ХВИЛИН ДО ОТРИМАННЯ З ВАШОГО ЩОДЕННИКА ТА В ПРИЗНАЧЕНИЙ ЧАС
+OFF: NO NOTICE AT ALL|ВИМК: ЖОДНИХ СПОВІЩЕНЬ
+ALERT ME|НАГАДАТИ
+HOLOGRAM|ГОЛОГРАМА
+NOTHING IN THE RUN YET|У РЕЙСІ ПОКИ НІЧОГО НЕМАЄ
+PICK A TRADE RUN, OR ACCEPT A HAULING CONTRACT IN THE GAME|ОБЕРИ ТОРГОВИЙ РЕЙС АБО ПРИЙМИ У ГРІ КОНТРАКТ НА ПЕРЕВЕЗЕННЯ
+TRADE RUN|ТОРГОВИЙ РЕЙС
+FASTEST|НАЙШВИДШИЙ
+AVOID PIRATES|УНИКАТИ ПІРАТІВ
+DANGER REPORT ON THIS WAY|ПОВІДОМЛЕННЯ ПРО НЕБЕЗПЕКУ НА ЦЬОМУ ШЛЯХУ
+DANGER REPORTS ON THIS WAY|ПОВІДОМЛЕННЯ ПРО НЕБЕЗПЕКУ НА ЦЬОМУ ШЛЯХУ
+GOES THROUGH PYRO: NO LAW THERE|ЙДЕ ЧЕРЕЗ ПАЙРО: ТАМ НЕМАЄ ЗАКОНУ
+DROP OUT EARLY AND JUMP AGAIN, OFF THE BUSY LINE: LOWER RISK, NEVER SAFE|ВИЙДИ З КВАНТА РАНІШЕ І СТРИБНИ ЗНОВУ, ОСТОРОНЬ ВІД ЖВАВОЇ ЛІНІЇ: РИЗИК МЕНШИЙ, АЛЕ НЕ БЕЗПЕЧНО
+NO QUIETER WAY FOR THIS RUN|ДЛЯ ЦЬОГО РЕЙСУ НЕМАЄ СПОКІЙНІШОГО ШЛЯХУ
+SHOW THE ROUTE ON THE MAP|ПОКАЗАТИ МАРШРУТ НА КАРТІ
+RUN DONE|РЕЙС ВИКОНАНО
+CLEAR THE RUN|ОЧИСТИТИ РЕЙС
+DO THIS RUN|ЛЕТІТИ ЦИМ РЕЙСОМ
+IN THE RUN: SEE THE RUN FOR EVERY STOP|У РЕЙСІ: УСІ ЗУПИНКИ ДИВИСЬ У РЕЙСІ
+SORT BY|СОРТУВАННЯ
+LENGTH|ДОВЖИНА
+FILTER|ФІЛЬТР
+THE MAP COULD NOT SHOW THE RUN|КАРТА НЕ ЗМОГЛА ПОКАЗАТИ РЕЙС
+UNLOAD AND LOAD|РОЗВАНТАЖИТИ І ЗАВАНТАЖИТИ
+GAME TELEMETRY DEBUG INFO IS OFF. TURN IT ON IN THE GAME: OPTIONS › COMMS, FOIP, VR & HEAD TRACKING|GAME TELEMETRY DEBUG INFO ВИМКНЕНО. УВІМКНИ У ГРІ: OPTIONS › COMMS, FOIP, VR & HEAD TRACKING
+NO SERVER NUMBERS FROM THE GAME. TURN ON GAME TELEMETRY DEBUG INFO: OPTIONS › COMMS, FOIP, VR & HEAD TRACKING|ГРА НЕ НАДСИЛАЄ ДАНІ СЕРВЕРА. УВІМКНИ GAME TELEMETRY DEBUG INFO: OPTIONS › COMMS, FOIP, VR & HEAD TRACKING
+SIGN IN WITH TWITCH OR DISCORD TO SEND A BEACON|УВІЙДИ ЧЕРЕЗ TWITCH АБО DISCORD, ЩОБ НАДІСЛАТИ МАЯК
+SIGN IN WITH TWITCH OR DISCORD TO JOIN A GROUP|УВІЙДИ ЧЕРЕЗ TWITCH АБО DISCORD, ЩОБ ПРИЄДНАТИСЯ ДО ГРУПИ
+SIGN IN TO ADD THEM, OR ASK FOR THEIR FRIEND CODE|УВІЙДИ, ЩОБ ДОДАТИ, АБО ПОПРОСИ КОД ДРУГА
+YOU CAN'T DO THAT: YOUR ACCOUNT WAS BANNED|НЕ МОЖНА: ТВІЙ АКАУНТ ЗАБЛОКОВАНО
+COMMODITIES|ТОВАРИ
+TRADE RUNS|ТОРГОВІ РЕЙСИ
+COULDN'T GET PRICES|НЕ ВДАЛОСЯ ОТРИМАТИ ЦІНИ
+COULDN'T GET NEW PRICES: THESE ARE THE LAST ONES|НОВИХ ЦІН НЕМАЄ: ЦЕ ОСТАННІ
+PRICES ARE ON YOUR PC ONLY|ЦІНИ ДОСТУПНІ ЛИШЕ НА ВАШОМУ ПК
+WHAT EVERY SHOP PAYS, TODAY|СКІЛЬКИ СЬОГОДНІ ПЛАТИТЬ КОЖЕН МАГАЗИН
+PRICES REPORTED BY PLAYERS|ЦІНИ, ПОВІДОМЛЕНІ ГРАВЦЯМИ
+REFRESH|ОНОВИТИ
+BOTH WAYS|КУПІВЛЯ І ПРОДАЖ
+SELL ONLY|ЛИШЕ ПРОДАЖ
+BY NAME|ЗА НАЗВОЮ
+BY MARGIN|ЗА МАРЖЕЮ
+NO PRICES REPORTED|ЦІН НЕ ПОВІДОМЛЯЛИ
+ALL COMMODITIES|УСІ ТОВАРИ
+BUY AT|КУПИТИ В
+SELL AT|ПРОДАТИ В
+WANTS|ПОПИТ
+NOT ON THE MAP YET|ЩЕ НЕМАЄ НА КАРТІ
+PLAYER OWNED|НАЛЕЖИТЬ ГРАВЦЮ
+OLD PRICE|СТАРА ЦІНА
+BEST RUN|НАЙКРАЩИЙ РЕЙС
+PROFIT|ПРИБУТОК
+NOTHING FOUND|НІЧОГО НЕ ЗНАЙДЕНО
+QUICK PROFIT|ШВИДКИЙ ПРИБУТОК
+ONE RUN|ОДИН РЕЙС
+THREE IN A ROW|ТРИ ПОСПІЛЬ
+FROM WHERE I AM|ЗВІДТИ, ДЕ Я
+THIS SYSTEM ONLY|ЛИШЕ ЦЯ СИСТЕМА
+TO SPEND|БЮДЖЕТ
+SET YOUR CARGO SPACE FIRST|СПОЧАТКУ ЗАДАЙТЕ ВАНТАЖНИЙ ОБСЯГ
+NOTHING PAYS WITH THESE CHOICES|ЗА ЦЬОГО ВИБОРУ НІЩО НЕ ОКУПАЄТЬСЯ
+WHERE YOU ARE ISN'T KNOWN YET: RUNS FROM ANYWHERE ARE SHOWN|ВАШЕ МІСЦЕ ЩЕ НЕВІДОМЕ: ПОКАЗАНО РЕЙСИ ЗВІДУСІЛЬ
+COSTS|ВИТРАТИ
+AN HOUR|ЗА ГОДИНУ
+ALL PRICES|УСІ ЦІНИ
+IN ALL|РАЗОМ
+THE RUN|РЕЙС
+HAULING CONTRACTS|КОНТРАКТИ НА ПЕРЕВЕЗЕННЯ
+STOPS|ЗУПИНКИ
+WORKING OUT THE RUN|РОЗРАХУНОК РЕЙСУ
+THE MAP DATA DID NOT LOAD|ДАНІ КАРТИ НЕ ЗАВАНТАЖИЛИСЯ
+CLOSE AND REOPEN THE APP|ЗАКРИЙТЕ Й ЗНОВУ ВІДКРИЙТЕ ЗАСТОСУНОК
+NO HAULING CONTRACTS|НЕМАЄ КОНТРАКТІВ НА ПЕРЕВЕЗЕННЯ
+ACCEPT ONE IN THE GAME AND IT SHOWS HERE|ПРИЙМІТЬ КОНТРАКТ У ГРІ, І ВІН З'ЯВИТЬСЯ ТУТ
+DROP-OFF NOT ON THE MAP YET|МІСЦЯ ВИВАНТАЖЕННЯ ЩЕ НЕМАЄ НА КАРТІ
+PICKUP NOT ON THE MAP YET|МІСЦЯ ЗАВАНТАЖЕННЯ ЩЕ НЕМАЄ НА КАРТІ
+NO WAY THERE FROM HERE|ЗВІДСИ ТУДИ НЕМАЄ ШЛЯХУ
+ALL DELIVERED|УСЕ ДОСТАВЛЕНО
+START OVER|ПОЧАТИ ЗНОВУ
+ONE RUN FOR ALL OF THEM, SAVING|ОДИН РЕЙС НА ВСЕ, ЕКОНОМІЯ
+NOTHING TO ROUTE YET|ПОКИ НЕМАЄ ЧОГО ПЛАНУВАТИ
+SEE HAULING CONTRACTS FOR WHY|ПРИЧИНА — У КОНТРАКТАХ НА ПЕРЕВЕЗЕННЯ
+UNLOAD|ВИВАНТАЖИТИ
+YOU ARE HERE|ВИ ТУТ
+SHOW ON MAP|ПОКАЗАТИ НА КАРТІ
+A LOT OF CARGO: THIS IS A GOOD ORDER, MAYBE NOT THE VERY BEST|БАГАТО ВАНТАЖУ: ЦЕ ДОБРИЙ ПОРЯДОК, АЛЕ, МОЖЛИВО, НЕ НАЙКРАЩИЙ
+WHERE YOU ARE ISN'T KNOWN YET: THE RUN STARTS AT ITS FIRST STOP|ВАШЕ МІСЦЕ ЩЕ НЕВІДОМЕ: РЕЙС ПОЧИНАЄТЬСЯ З ПЕРШОЇ ЗУПИНКИ
+TAP A CARGO WHEN IT'S LOADED, AND AGAIN WHEN IT'S DELIVERED|ТОРКНІТЬСЯ ВАНТАЖУ, КОЛИ ЙОГО ЗАВАНТАЖЕНО, І ЩЕ РАЗ, КОЛИ ДОСТАВЛЕНО
+LEFT OUT|ВИЛУЧЕНО
+IN THE RUN|У РЕЙСІ
+DELIVERED|ДОСТАВЛЕНО
+WAITING|ОЧІКУЄ
+TOO BIG FOR ONE TRIP|ЗАБАГАТО ДЛЯ ОДНІЄЇ ХОДКИ
+TRIPS|ХОДКИ
+NOT SET: THE RUN WON'T CHECK IT FITS|НЕ ЗАДАНО: РЕЙС НЕ ПЕРЕВІРЯЄ, ЧИ ВМІСТИТЬСЯ ВАНТАЖ
+SET BY YOU|ЗАДАНО ВАМИ
+USE MY SHIP'S|УЗЯТИ З МОГО КОРАБЛЯ
+FROM YOUR SHIP|З ВАШОГО КОРАБЛЯ
+LOOKING IT UP|ТРИВАЄ ПОШУК
+LOOK UP MY SHIP'S|ЗНАЙТИ ДЛЯ МОГО КОРАБЛЯ
+FROM UEXCORP.SPACE, ONLY WHEN YOU PRESS THIS|З UEXCORP.SPACE, ЛИШЕ КОЛИ ВИ НАТИСКАЄТЕ ТУТ
+FULLEST|НАЙБІЛЬШЕ В ТРЮМІ
+THE MAP COULD NOT OPEN|НЕ ВДАЛОСЯ ВІДКРИТИ КАРТУ
+THAT SHIP ISN'T ON THE LIST: TYPE WHAT IT HOLDS|ЦЬОГО КОРАБЛЯ НЕМАЄ У СПИСКУ: ВВЕДІТЬ ЙОГО МІСТКІСТЬ
+COULDN'T GET SHIP SIZES|НЕ ВДАЛОСЯ ОТРИМАТИ РОЗМІРИ КОРАБЛІВ
+LANDING CAMERA|ПОСАДКОВА КАМЕРА
+STANDBY|ОЧІКУВАННЯ
+COMES ON WITH THE LANDING GEAR|ВМИКАЄТЬСЯ З ВИПУСКОМ ШАСІ
+NO GROUND BELOW YET|ПІД ВАМИ ЩЕ НЕМАЄ ЗЕМЛІ
+GOOD DESCENT|ДОБРЕ ЗНИЖЕННЯ
+EASE OFF|ЗНИЖУЙТЕСЯ ПОВІЛЬНІШЕ
+SLOW DOWN|ГАЛЬМУЙТЕ
+HOLDING HEIGHT|ВИСОТА УТРИМУЄТЬСЯ
+HEIGHT|ВИСОТА
+DESCENT|ЗНИЖЕННЯ
+TOUCHDOWN IN|ТОРКАННЯ ЧЕРЕЗ
+GROUND SPEED|ШВИДКІСТЬ НАД ЗЕМЛЕЮ
+TOO FAST OVER THE GROUND|ЗАНАДТО ШВИДКО НАД ЗЕМЛЕЮ
+SWITCHES ON|ВМИКАЄТЬСЯ
+ALWAYS|ЗАВЖДИ
+AHEAD|ВПЕРЕД
+STRAIGHT DOWN|ПРЯМО ВНИЗ
+VIEW|ВИГЛЯД
+ALLOW CONTROLS FOR THIS DEVICE FIRST: SETTINGS ON YOUR PC|СПОЧАТКУ ДОЗВОЛЬТЕ КЕРУВАННЯ ДЛЯ ЦЬОГО ПРИСТРОЮ: НАЛАШТУВАННЯ НА ВАШОМУ ПК
+THAT ONE CAN ONLY BE DONE ON YOUR PC|ЦЕ МОЖНА ЗРОБИТИ ЛИШЕ НА ВАШОМУ ПК
+TOO QUICK. ONE AT A TIME|ЗАНАДТО ШВИДКО. ПО ОДНОМУ
 PEOPLE ANSWERED|ВІДГУКНУЛИСЯ
 REINFORCED|ПІДКРІПЛЕННЯ ПРИБУЛО
 REFUELLED|ЗАПРАВЛЕНО
@@ -592,6 +805,7 @@ NOT NOW|НЕ ЗАРАЗ
 TAP AGAIN|ЩЕ РАЗ
 COUPLED|ЗВ'ЯЗАНИЙ
 DECOUPLED|НЕЗВ'ЯЗАНИЙ
+DECOUPLE|РОЗВ’ЯЗАТИ
 ON, BUT ALL VOICES ARE OFF|УВІМК., АЛЕ ВСІ ГОЛОСИ ВИМКНЕНО
 SIX IS THE MOST - TAP A FILLED STAR TO FREE A PLACE|МАКСИМУМ ШІСТЬ - ТОРКНИСЯ ЗАПОВНЕНОЇ ЗІРКИ, ЩОБ ЗВІЛЬНИТИ МІСЦЕ
 TAP A BUTTON TO ADD IT TO CONTROLS OR TAKE IT OFF|ТОРКНИСЯ КНОПКИ, ЩОБ ДОДАТИ ЇЇ ДО КЕРУВАННЯ АБО ПРИБРАТИ
@@ -628,6 +842,16 @@ NOT A BLUEPRINT LIST|ЦЕ НЕ СПИСОК КРЕСЛЕНЬ
 USE AN SCMDB OR SMART CITIZEN EXPORT|ВІЗЬМИ ЕКСПОРТ ІЗ SCMDB АБО SMART CITIZEN
 THAT FILE COULD NOT BE READ|НЕ ВДАЛОСЯ ПРОЧИТАТИ ЦЕЙ ФАЙЛ
 SHIELDS DOWN|ЩИТИ ЗБИТО
+LOW BOOST|МАЛО ПРИСКОРЕННЯ
+BOOST DEPLETED|ПРИСКОРЕННЯ ВИЧЕРПАНО
+SLIDE-OUT|ВИСУВНА
+LANDING CAMERA TAKEN OFF · EDIT LAYOUT PUTS IT BACK|ПОСАДКОВУ КАМЕРУ ПРИБРАНО · ПОВЕРНУТИ: ЗМІНИТИ МАКЕТ
+THE LANDING CAMERA IS BACK ON THE SIDE|ПОСАДКОВА КАМЕРА ЗНОВУ ЗБОКУ
+CLEAR ALL|ОЧИСТИТИ ВСЕ
+TAP AGAIN TO CLEAR|НАТИСНІТЬ ЩЕ РАЗ, ЩОБ ОЧИСТИТИ
+CLEAR EVERY ALERT|ОЧИСТИТИ ВСІ СПОВІЩЕННЯ
+REMOVES ALL YOUR SOUNDS AND LOADOUTS FROM THE APP. THE FILES ON YOUR PC STAY|ВИДАЛЯЄ З ПРОГРАМИ ВСІ ВАШІ ЗВУКИ Й НАБОРИ. ФАЙЛИ НА ПК ЗАЛИШАТЬСЯ
+YOUR SOUNDS ARE CLEARED|ВАШІ ЗВУКИ ВИДАЛЕНО
 VOICE: {}|ГОЛОС: {}
 ONLY FOR THE GAME, NEVER THE DEMO|ЛИШЕ ДЛЯ ГРИ, НІКОЛИ ДЛЯ ДЕМО
 PULL UP NEEDS THE RADAR TO SEE THE GROUND|ДЛЯ «ТЯГНИ ВГОРУ» РАДАР МАЄ БАЧИТИ ЗЕМЛЮ
@@ -1389,6 +1613,12 @@ CREATE A BEACON|СТВОРИТИ СИГНАЛ
 AVAILABLE|ДОСТУПНІ
 MINE|МОЇ
 SEND TO|КОМУ
+DESTINATION|ПУНКТ ПРИЗНАЧЕННЯ
+EVERYONE WHO SEES YOUR BEACON SEES THIS|ЦЕ ПОБАЧАТЬ УСІ, ХТО БАЧИТЬ ВАШ МАЯК
+SEND BEACON|НАДІСЛАТИ МАЯК
+SEND WITHOUT A DESTINATION|НАДІСЛАТИ БЕЗ ПУНКТУ ПРИЗНАЧЕННЯ
+NO PLACE BY THAT NAME ON THE MAP|НА КАРТІ НЕМАЄ МІСЦЯ З ТАКОЮ НАЗВОЮ
+PICK A PLACE FROM THE LIST, OR CLEAR THE BOX|ВИБЕРІТЬ МІСЦЕ ЗІ СПИСКУ АБО ОЧИСТІТЬ ПОЛЕ
 MY ORG|МОЯ ОРГ
 MY SERVER|МІЙ СЕРВЕР
 TAP AGAIN TO SEND|НАТИСНИ ЩЕ РАЗ
@@ -1424,6 +1654,13 @@ ON YOUR MARKERS|У ТВОЇХ МІТКАХ
 ADD TO MY MARKERS|ДОДАТИ ДО МІТОК
 EXACT SPOT NOT SHARED YET|ТОЧНЕ МІСЦЕ ЩЕ НЕ НАДІСЛАНО
 LOCATION NOT SHARED YET|МІСЦЕ ЩЕ НЕ НАДІСЛАНО
+BEACON PARTY|ГРУПА СИГНАЛУ
+CALLED THE BEACON|ВІДПРАВНИК СИГНАЛУ
+COMING TO YOU|ЛЕТИТЬ ДО ТЕБЕ
+ON YOUR WAY|ТИ В ДОРОЗІ
+ON THEIR WAY|У ДОРОЗІ
+THEIR LOCATION|ЇХНЄ МІСЦЕ
+NEEDS A RIDE|ПОТРІБЕН ТРАНСПОРТ
 WITH YOU NOW|ВЖЕ ПОРУЧ ІЗ ТОБОЮ
 WITH THEM NOW|ВЖЕ НА МІСЦІ
 JUMPING|У СТРИБКУ
@@ -2037,4 +2274,436 @@ YOUR BIO IS GONE|ВАШЕ БІО ВИДАЛЕНО
 KEEP IT CLEAN: ONE OF THOSE WORDS ISN'T ALLOWED|БЕЗ ЛАЙКИ: ОДНЕ З ЦИХ СЛІВ ЗАБОРОНЕНЕ
 CHANGE THE ICON|ЗМІНИТИ ЗНАЧОК
 Hauler by day, bounty hunter by night|Вдень вантажний пілот, вночі мисливець за головами
+# orgtr45: the org chart, goals, promotions and the Discord feed, and the words beside them (30 Dec)
+APPLICATIONS|ЗАЯВКИ
+RANKS & PERMISSIONS|РАНГИ Й ПРАВА
+DIPLOMACY|ДИПЛОМАТІЯ
+BANS|БАНИ
+ORG CHART|СТРУКТУРА ОРГИ
+SET GOALS|СТАВИТИ ЦІЛІ
+SIGN OFF GOALS|ПІДТВЕРДЖУВАТИ ЦІЛІ
+DISCORD FEED|СТРІЧКА DISCORD
+ORG GOALS|ЦІЛІ ОРГИ
+PROMOTIONS|ПІДВИЩЕННЯ
+LIST|СПИСОК
+LEADS THE ORG|ЛІДЕР ОРГИ
+NOT ON THE CHART|НЕ В СТРУКТУРІ
+SEE IN CHART|ПОКАЗАТИ В СТРУКТУРІ
+SEE IN CHART ▸|ПОКАЗАТИ В СТРУКТУРІ ▸
+REPORTS TO|КЕРІВНИК
+CHANGING THE CHART|ЗМІНА СТРУКТУРИ
++ ADD A BRANCH|+ ДОДАТИ ВІДДІЛ
+AUTO-ARRANGE|АВТОРОЗСТАНОВКА
+ONLY REPORT TO A HIGHER RANK|ПІДПОРЯДКУВАННЯ ЛИШЕ ВИЩОМУ РАНГУ
+{#} CHANGE NOT SAVED|НЕ ЗБЕРЕЖЕНО ЗМІН: {#}
+{#} CHANGES NOT SAVED|НЕ ЗБЕРЕЖЕНО ЗМІН: {#}
+DRAG SOMEONE ONTO WHO THEY REPORT TO|ПЕРЕТЯГНИ УЧАСНИКА НА ЙОГО КЕРІВНИКА
+SAVE CHART|ЗБЕРЕГТИ СТРУКТУРУ
+SAVING…|ЗБЕРЕЖЕННЯ…
+TAP AGAIN TO DROP {#} CHANGE|НАТИСНИ ЩЕ РАЗ, ЩОБ СКИНУТИ ЗМІНИ: {#}
+TAP AGAIN TO DROP {#} CHANGES|НАТИСНИ ЩЕ РАЗ, ЩОБ СКИНУТИ ЗМІНИ: {#}
+◂ WHOLE CHART|◂ УСЯ СТРУКТУРА
+{#} MEMBERS ·|УЧАСНИКІВ: {#} ·
+· THIS ONE MADE ITSELF FROM YOUR RANKS: CHANGE IT TO MAKE IT YOURS|· СТВОРЕНО АВТОМАТИЧНО ЗА ВАШИМИ РАНГАМИ: ЗМІНИ ЇЇ ПІД СЕБЕ
+THIS ONE MADE ITSELF FROM YOUR RANKS: CHANGE IT TO MAKE IT YOURS|СТВОРЕНО АВТОМАТИЧНО ЗА ВАШИМИ РАНГАМИ: ЗМІНИ ЇЇ ПІД СЕБЕ
+· MADE FROM YOUR RANKS|· СТВОРЕНО ЗА ВАШИМИ РАНГАМИ
+MADE FROM YOUR RANKS|СТВОРЕНО ЗА ВАШИМИ РАНГАМИ
+· {#} BRANCH|· ВІДДІЛІВ: {#}
+· {#} BRANCHES|· ВІДДІЛІВ: {#}
+{#} NOT ON THE CHART|НЕ В СТРУКТУРІ: {#}
+CHANGE THE CHART|ЗМІНИТИ СТРУКТУРУ
+LEAD WANTED|ПОТРІБЕН КЕРІВНИК
+{#} PERSON|ЛЮДЕЙ: {#}
+{#} PEOPLE|ЛЮДЕЙ: {#}
+NAME ME|НАЗВИ МЕНЕ
+UNDER|КОМУ ПІДПОРЯДКОВАНО
+IN IT|СКЛАД
+DIRECT REPORTS|ПРЯМІ ПІДЛЕГЛІ
+· {#} IN ALL|· УСЬОГО: {#}
+NOBODY IN IT YET|ТУТ ЩЕ НІКОГО
+NOBODY REPORTS TO THEM|ПІДЛЕГЛИХ НЕМАЄ
+MOVE UNDER…|ПІДПОРЯДКУВАТИ…
+NOBODY OF A HIGHER RANK IS LEFT|НІКОГО З ВИЩИМ РАНГОМ НЕ ЛИШИЛОСЯ
+TAKE OFF THE CHART|ПРИБРАТИ ЗІ СТРУКТУРИ
+PLAYER CARD|КАРТКА ГРАВЦЯ
+YOUR ROLE ▸|ТВОЯ РОЛЬ ▸
+IN THE LIST ▸|У СПИСКУ ▸
+THIS BRANCH|ЦЕЙ ВІДДІЛ
+LOOKING FOR A LEAD|ШУКАЄ КЕРІВНИКА
+REMOVE THIS BRANCH|ВИДАЛИТИ ЦЕЙ ВІДДІЛ
+ITS PEOPLE MOVE UP TO WHO IT'S UNDER|ЙОГО ЛЮДИ ПЕРЕЙДУТЬ НА РІВЕНЬ ВИЩЕ
+~{} PUT THEMSELVES FORWARD|Є ОХОЧІ: {}
+TAKE MY NAME BACK|ЗНЯТИ СВОЮ КАНДИДАТУРУ
+I'D LIKE TO LEAD IT|ХОЧУ КЕРУВАТИ
+BRANCH|ВІДДІЛ
+DRAG SOMEONE HERE TO TAKE THEM OFF|ПЕРЕТЯГНИ СЮДИ, ЩОБ ПРИБРАТИ ЗІ СТРУКТУРИ
+NOBODY MATCHES|НІКОГО НЕ ЗНАЙДЕНО
+BRANCH NAME|НАЗВА ВІДДІЛУ
+Find someone|Знайти учасника
+LET GO: OFF THE CHART|ВІДПУСТИ: ПРИБРАТИ ЗІ СТРУКТУРИ
+~LET GO: UNDER {}|ВІДПУСТИ - КЕРІВНИК: {}
+GREEN: THEY CAN REPORT THERE|ЗЕЛЕНИЙ: СЮДИ МОЖНА
+ALREADY THERE|УЖЕ ТУТ
+~{} IS UNDER THEM|{} НИЖЧЕ У СТРУКТУРІ
+~{} ISN'T A HIGHER RANK|{}: РАНГ НЕ ВИЩИЙ
+TAKEN BACK|ВІДКЛИКАНО
+YOUR LEADERS WILL SEE IT|ТВОЇ ЛІДЕРИ ЦЕ ПОБАЧАТЬ
+CHART SAVED|СТРУКТУРУ ЗБЕРЕЖЕНО
+EVERY BRANCH NEEDS A NAME|КОЖЕН ВІДДІЛ ПОТРЕБУЄ НАЗВИ
+~{} WOULD BREAK THAT RULE - MOVE THEM FIRST|{} ПОРУШИТЬ ЦЕ ПРАВИЛО - СПЕРШУ ЗМІНИ КЕРІВНИКА
+SOMEONE ELSE CHANGED THE CHART - CANCEL TO SEE THEIRS|ХТОСЬ УЖЕ ЗМІНИВ СТРУКТУРУ - НАТИСНИ СКАСУВАТИ, ЩОБ ПОБАЧИТИ
+DAYS IN THE ORG|ДНІВ В ОРЗІ
+OPS ATTENDED|ОПЕРАЦІЙ ВІДВІДАНО
+OPS LED|ОПЕРАЦІЙ ПРОВЕДЕНО
+BEACONS ANSWERED|СИГНАЛІВ ПРИЙНЯТО
+CONTRACTS COMPLETED|КОНТРАКТІВ ВИКОНАНО
+Counts itself: since they joined|Рахується само: від дня вступу
+Counts itself: they said GOING and were in the op party|Рахується само: відповідь «ЙДУ» та участь у групі операції
+Counts itself: an op they posted, with others in its party|Рахується само: створена учасником операція, де в групі є інші
+Counts itself: they really reached someone who called (not friends or org mates)|Рахується само: учасник справді дістався того, хто кликав (друзі й учасники орги не рахуються)
+Counts itself: only for members who share it|Рахується само: лише для тих, хто цим ділиться
+Counts itself: since you joined|Рахується само: від дня твого вступу
+Counts itself: say GOING and be in the op party|Рахується само: відповідай «ЙДУ» і будь у групі операції
+Counts itself: an op you post, with others in its party|Рахується само: створена тобою операція, де в групі є інші
+Counts itself: really reach someone who called (not friends or org mates)|Рахується само: справді дістанься того, хто кликав (друзі й учасники орги не рахуються)
+Counts itself: once you share it, below the steps|Рахується само: коли поділишся, нижче під кроками
+NOBODY, THEY TICK IT|НІХТО, ПОЗНАЧАЮТЬ САМІ
+WHO THEY REPORT TO|ЇХНІЙ КЕРІВНИК
+ANY OFFICER|БУДЬ-ЯКИЙ ОФІЦЕР
+ONLY THE LEADER|ЛИШЕ ЛІДЕР
+NOT NEEDED|НЕ ПОТРІБНО
+A NOTE OR LINK|НОТАТКА АБО ПОСИЛАННЯ
+POSTED IN DISCORD|ДОПИС У DISCORD
+Read the org rules|Прочитати правила орги
+Say hi in voice chat|Привітатися в голосовому чаті
+Fly with an officer|Політати з офіцером
+Help a new member|Допомогти новачкові
+ANYTHING|БУДЬ-ЩО
+OPS|ОПЕРАЦІЇ
+You write it, you count it.|Ти пишеш, ти й рахуєш.
+Counts itself: ops that happened, two or more in the party.|Рахується само: операції, що відбулися, у групі двоє або більше.
+Counts itself.|Рахується само.
+Counts itself, from members who share it.|Рахується само, за тими, хто цим ділиться.
+OF {#}|З {#}
+OF {#} OPS|З {#} (ОПЕРАЦІЇ)
+OF {#} BEACONS|З {#} (СИГНАЛИ)
+OF {#} CONTRACTS|З {#} (КОНТРАКТИ)
+NEW OP|НОВА ОПЕРАЦІЯ
+OP CHANGED OR CANCELLED|ОПЕРАЦІЮ ЗМІНЕНО АБО СКАСОВАНО
+OP STARTING SOON|СКОРО ПОЧАТОК ОПЕРАЦІЇ
+NEW ORG GOAL|НОВА ЦІЛЬ ОРГИ
+ORG GOAL REACHED|ЦІЛЬ ОРГИ ДОСЯГНУТО
+SOMEONE JOINED|ХТОСЬ ВСТУПИВ
+SOMEONE PROMOTED|КОГОСЬ ПІДВИЩЕНО
+SOMEONE LEFT|ХТОСЬ ВИЙШОВ
+NEW APPLICATION|НОВА ЗАЯВКА
+MEMBER REMOVED|УЧАСНИКА ВИКЛЮЧЕНО
+MEMBER BANNED|УЧАСНИКА ЗАБАНЕНО
+LEADERS ONLY|ЛИШЕ ЛІДЕРИ
+NO END DATE|БЕЗ ТЕРМІНУ
+TIME'S UP|ЧАС ВИЙШОВ
+ENDS SOON|СКОРО КІНЕЦЬ
+{#} HOURS LEFT|ЛИШИЛОСЯ ГОДИН: {#}
+{#} DAYS LEFT|ЛИШИЛОСЯ ДНІВ: {#}
+THE LEADER|ЛІДЕР
+THE LEADER ⟳|ЛІДЕР ⟳
+~{#} × {} OR HIGHER|{#} × {} АБО ВИЩЕ
+~{} OR HIGHER ⟳|{} АБО ВИЩЕ ⟳
+~{} OR HIGHER|{} АБО ВИЩЕ
+WHOLE ORG|УСЯ ОРГА
+✓ MARK IT DONE|✓ ПОЗНАЧИТИ ГОТОВИМ
++1 I DID ONE|+1 ЗРОБЛЕНО
+NOT DONE AFTER ALL|УСЕ Ж НЕ ГОТОВО
+CHANGE|ЗМІНИТИ
+✓ JUST POSTED|✓ ОПУБЛІКОВАНО
+✓ DONE TOGETHER|✓ ЗРОБЛЕНО РАЗОМ
+NOT DONE YET|ЩЕ НЕ ГОТОВО
+~BY {} · THEY KEEP COUNT|АВТОР: {} · РАХУНОК ВЕДЕ АВТОР
+~BY {} · ANYONE CAN ADD TO IT|АВТОР: {} · ДОДАВАТИ МОЖЕ БУДЬ-ХТО
+~BY {} · COUNTS ITSELF|АВТОР: {} · РАХУЄТЬСЯ САМО
+~BY {} · LAST: {}|АВТОР: {} · ОСТАННІЙ ВНЕСОК: {}
+CHANGE THIS GOAL|ЗМІНИТИ ЦЮ ЦІЛЬ
+WHO IS IT FOR?|ДЛЯ КОГО?
+THE WHOLE ORG|УСЯ ОРГА
+Branches you add on the org chart show here too.|Відділи, додані в структурі орги, теж з'являться тут.
+WHAT KIND?|ЯКОГО ТИПУ?
+WHAT IS THE GOAL?|ЯКА ЦІЛЬ?
+NAME (OPTIONAL)|НАЗВА (НЕОБОВ'ЯЗКОВО)
+HOW MANY?|СКІЛЬКИ?
+A NUMBER|ЧИСЛО
+NO NUMBER, JUST DONE OR NOT|БЕЗ ЧИСЛА, ПРОСТО ГОТОВО ЧИ НІ
+WHO ADDS TO IT?|ХТО ДОДАЄ?
+ONLY WHO CAN SET GOALS|ЛИШЕ ТІ, ХТО СТАВИТЬ ЦІЛІ
+ANY MEMBER|БУДЬ-ЯКИЙ УЧАСНИК
+UNTIL WHEN?|ДО ЯКОГО ТЕРМІНУ?
+AS IT IS|ЯК Є
+1 WEEK|1 ТИЖДЕНЬ
+2 WEEKS|2 ТИЖНІ
+1 MONTH|1 МІСЯЦЬ
+DAYS…|ДНІ…
+DAYS|ДНІ
+MORE ABOUT IT|ДОКЛАДНІШЕ
+WHAT EVERYONE WILL SEE|ЩО ПОБАЧАТЬ УСІ
+ONE MOMENT…|ХВИЛИНКУ…
+SAVE THE CHANGES|ЗБЕРЕГТИ ЗМІНИ
+POST THIS GOAL|ОПУБЛІКУВАТИ ЦІЛЬ
+e.g. Sell 20 boxes of quantanium|напр. Продати 20 ящиків квантаніуму
+Optional: how, where, or what everyone gets for it|Необов'язково: як, де або що всі за це отримають
+Your goal|Твоя ціль
+~{#} ops|операцій: {#}
+~{#} beacons answered|сигналів прийнято: {#}
+~{#} contracts completed|контрактів виконано: {#}
++ NEW ORG GOAL|+ НОВА ЦІЛЬ ОРГИ
+GOALS YOU ALL WORK ON TOGETHER. EVERY MEMBER SEES THEM|ЦІЛІ, НАД ЯКИМИ ВИ ПРАЦЮЄТЕ РАЗОМ. ЇХ БАЧИТЬ КОЖЕН УЧАСНИК
+WHAT YOUR ORG IS WORKING ON TOGETHER|НАД ЧИМ ВАША ОРГА ПРАЦЮЄ РАЗОМ
+NO GOALS RIGHT NOW|ЗАРАЗ ЦІЛЕЙ НЕМАЄ
+POST ONE FOR THE WHOLE ORG OR FOR A BRANCH, AND WATCH IT FILL UP AS PEOPLE PLAY.|ПОСТАВ ЦІЛЬ ДЛЯ ВСІЄЇ ОРГИ АБО ВІДДІЛУ Й ДИВИСЯ, ЯК ВОНА ЗАПОВНЮЄТЬСЯ, ПОКИ ВСІ ГРАЮТЬ.
+WHEN YOUR LEADERS POST ONE, IT SHOWS HERE.|КОЛИ ЛІДЕРИ ПОСТАВЛЯТЬ ЦІЛЬ, ВОНА З'ЯВИТЬСЯ ТУТ.
+FINISHED LATELY|НЕЩОДАВНО ЗАВЕРШЕНІ
+YOU LEAD THE ORG, SO THERE IS NO NEXT RANK FOR YOU.|ТИ ЛІДЕР ОРГИ, ТОМУ НАСТУПНОГО РАНГУ ДЛЯ ТЕБЕ НЕМАЄ.
+THE NEXT RANK UP IS THE LEADER'S OWN. THEY HAND IT OVER THEMSELVES.|НАСТУПНИЙ РАНГ НАЛЕЖИТЬ ЛІДЕРУ. ЛІДЕР ПЕРЕДАЄ ЙОГО ОСОБИСТО.
+NO GOALS FOR YOUR RANK YET. ADD THEM IN SET UP.|ДЛЯ ТВОГО РАНГУ ЦІЛЕЙ ЩЕ НЕМАЄ. ДОДАЙ ЇХ У РОЗДІЛІ «НАЛАШТУВАТИ».
+YOUR LEADERS HAVEN'T SET ANY GOALS FOR YOUR RANK.|ТВОЇ ЛІДЕРИ НЕ ПОСТАВИЛИ ЦІЛЕЙ ДЛЯ ТВОГО РАНГУ.
+~✓ SIGNED OFF BY {}|✓ ПІДТВЕРДЖЕНО: {}
+✓ DONE|✓ ГОТОВО
+~WAITING FOR {}|ОЧІКУЄТЬСЯ: {}
+TAKE BACK|ВІДКЛИКАТИ
+ASK FOR SIGN-OFF|НА ПІДТВЕРДЖЕННЯ
+Add one each time you do it|Додавай по одному щоразу
+Tick it when you have|Познач, коли зробиш
+~Add one each time you do it, then {} signs it off|Додавай по одному щоразу, потім підтверджує: {}
+Who you report to signs it off|Підтверджує твій керівник
+The leader signs it off|Підтверджує лідер
+An officer signs it off|Підтверджує офіцер
+~{} signs it off|Підтверджує: {}
+needs a note or link|потрібна нотатка або посилання
+post your proof in Discord first|спершу опублікуй доказ у Discord
+What did you do? Add a link if you have one|Що зроблено? Додай посилання, якщо є
+DO THE GOAL|ВИКОНАЙ ЦІЛЬ
+DO ALL {#} GOALS|ВИКОНАЙ УСІ ЦІЛІ ({#})
+DO ANY {#} OF THE {#} GOALS|ВИКОНАЙ БУДЬ-ЯКІ ЦІЛІ: {#} З {#}
+~{#} of {#} done|{#} з {#} готово
+ASK FOR IT|ПОПРОСИ ПРО ПІДВИЩЕННЯ
+TAKE IT BACK|ВІДКЛИКАТИ
+~ASK TO BE {}|ПОПРОСИТИ РАНГ {}
+NOT YET|ПОКИ НІ
+THE LEADER SAYS YES|ЛІДЕР СХВАЛЮЄ
+~{#} × {} OR HIGHER SAYS YES|СХВАЛЮЄ: {#} × {} АБО ВИЩЕ
+~{#} × {} OR HIGHER SAY YES|СХВАЛЮЮТЬ: {#} × {} АБО ВИЩЕ
+They have been told. You get a message.|Їм повідомлено. Тобі надійде повідомлення.
+By itself, the moment the goals are done|Само, щойно цілі виконано
+HOW YOU GET THERE|ЯК ЦЬОГО ДОСЯГТИ
+YOU REPORT TO|ТВІЙ КЕРІВНИК
+SIGN IT OFF|ПІДТВЕРДИТИ
+~WANTS TO BE {}|ПРОСИТЬ РАНГ {}
+PROMOTE|ПІДВИЩИТИ
+✓ YOU SAID YES|✓ ТИ ЗА
+WAITING FOR SOMEONE ELSE|ЧЕКАЄМО НА КОГОСЬ ЩЕ
+~{#} of {#} goals done|{#} з {#} цілей готово
+~step {#} of {#}: the leader|крок {#} з {#}: лідер
+~step {#} of {#}: {#} × {} or higher|крок {#} з {#}: {#} × {} або вище
+~yes from {}|схвалення від: {}
+Their proof is posted in Discord|Доказ опубліковано в Discord
+WAITING FOR AN ANSWER|ЧЕКАЮТЬ НА ВІДПОВІДЬ
+ALL CLEAR|УСЕ РОЗГЛЯНУТО
+NOBODY IS WAITING FOR YOU.|НІХТО НА ТЕБЕ НЕ ЧЕКАЄ.
+EVERYONE'S PROGRESS|ПРОГРЕС УСІХ
+Find a member|Знайти учасника
+ALMOST THERE|МАЙЖЕ БІЛЯ ЦІЛІ
+~READY FOR {}|МОЖНА ДАТИ РАНГ {}
+NO GOALS FOR THIS RANK|ДЛЯ ЦЬОГО РАНГУ НЕМАЄ ЦІЛЕЙ
+TICK IT OFF|ПОЗНАЧИТИ
+~REPORTS TO {}|КЕРІВНИК: {}
+SHOW MORE|ПОКАЗАТИ ЩЕ
+{#} LEFT|ЛИШИЛОСЯ: {#}
+NOBODY BY THAT NAME BELOW YOUR RANK|З ТАКИМ ІМЕНЕМ НИЖЧЕ ТВОГО РАНГУ НІКОГО
+NOBODY HERE|ТУТ НІКОГО
+COULD NOT GET THAT. TRY AGAIN|НЕ ВДАЛОСЯ ОТРИМАТИ ДАНІ. СПРОБУЙ ЩЕ РАЗ
+NO RANKS BELOW YOURS TO SET|НИЖЧЕ ТВОГО РАНГУ НЕМАЄ РАНГІВ ДЛЯ НАЛАШТУВАННЯ
+GOALS LEAD FROM ONE RANK TO THE NEXT. THE LAST STEP, TO LEADER, IS ALWAYS HANDED OVER.|ЦІЛІ ВЕДУТЬ ВІД РАНГУ ДО РАНГУ. ОСТАННІЙ КРОК, ДО ЛІДЕРА, ЗАВЖДИ ПЕРЕДАЄТЬСЯ ОСОБИСТО.
+WHICH PROMOTION?|ЯКЕ ПІДВИЩЕННЯ?
+● LIVE|● АКТИВНО
+{#} GOAL|ЦІЛЕЙ: {#}
+{#} GOALS|ЦІЛЕЙ: {#}
+○ NOTHING SET|○ НЕ НАЛАШТОВАНО
+FOR THE WHOLE ORG|ДЛЯ ВСІЄЇ ОРГИ
+SHOW A CARD WHEN PROMOTED|ПОКАЗУВАТИ КАРТКУ ПРИ ПІДВИЩЕННІ
+BUDDY FOR NEW MEMBERS|НАСТАВНИК ДЛЯ НОВАЧКІВ
+Whoever a new member reports to gets one message to say hi.|Керівник новачка отримає одне повідомлення, щоб привітатися.
+DONE OR NOT|ГОТОВО ЧИ НІ
+They tick it themselves|Позначають самі
+Who they report to signs it off|Підтверджує їхній керівник
+Only the leader signs it off|Підтверджує лише лідер
+Any officer signs it off|Підтверджує будь-який офіцер
+with a note or link|з нотаткою або посиланням
+proof posted in Discord|доказ у Discord
+✓ SAVED|✓ ЗБЕРЕЖЕНО
+~EVERY {} SEES THIS NOW|РАНГ «{}» ТЕПЕР ЦЕ БАЧИТЬ
+TAP AGAIN TO REMOVE THEM ALL|НАТИСНИ ЩЕ РАЗ, ЩОБ ПРИБРАТИ ВСІ
+~{} BECOMES {} WHEN THIS IS DONE, BY ITSELF.|РАНГ «{}» ПІДВИЩУЄТЬСЯ ДО «{}», КОЛИ ЦЕ ВИКОНАНО, АВТОМАТИЧНО.
+~{} BECOMES {} WHEN THIS IS DONE AND THEY ASK.|РАНГ «{}» ПІДВИЩУЄТЬСЯ ДО «{}», КОЛИ ЦЕ ВИКОНАНО Й УЧАСНИК ПОПРОСИТЬ.
+~{} BECOMES {} WHEN THIS IS DONE AND {} SAYS YES.|РАНГ «{}» ПІДВИЩУЄТЬСЯ ДО «{}», КОЛИ ЦЕ ВИКОНАНО Й СХВАЛИТЬ: {}.
+~{} BECOMES {} WHEN THIS IS DONE AND {} SAY YES.|РАНГ «{}» ПІДВИЩУЄТЬСЯ ДО «{}», КОЛИ ЦЕ ВИКОНАНО Й СХВАЛЯТЬ: {}.
+~{} BECOMES {} WHEN ALL {#} ARE DONE, BY ITSELF.|РАНГ «{}» ПІДВИЩУЄТЬСЯ ДО «{}», КОЛИ ВСІ ЦІЛІ ({#}) ВИКОНАНО, АВТОМАТИЧНО.
+~{} BECOMES {} WHEN ALL {#} ARE DONE AND THEY ASK.|РАНГ «{}» ПІДВИЩУЄТЬСЯ ДО «{}», КОЛИ ВСІ ЦІЛІ ({#}) ВИКОНАНО Й УЧАСНИК ПОПРОСИТЬ.
+~{} BECOMES {} WHEN ALL {#} ARE DONE AND {} SAYS YES.|РАНГ «{}» ПІДВИЩУЄТЬСЯ ДО «{}», КОЛИ ВСІ ЦІЛІ ({#}) ВИКОНАНО Й СХВАЛИТЬ: {}.
+~{} BECOMES {} WHEN ALL {#} ARE DONE AND {} SAY YES.|РАНГ «{}» ПІДВИЩУЄТЬСЯ ДО «{}», КОЛИ ВСІ ЦІЛІ ({#}) ВИКОНАНО Й СХВАЛЯТЬ: {}.
+~{} BECOMES {} WHEN ANY {#} OF {#} ARE DONE, BY ITSELF.|РАНГ «{}» ПІДВИЩУЄТЬСЯ ДО «{}», КОЛИ ВИКОНАНО БУДЬ-ЯКІ {#} З {#}, АВТОМАТИЧНО.
+~{} BECOMES {} WHEN ANY {#} OF {#} ARE DONE AND THEY ASK.|РАНГ «{}» ПІДВИЩУЄТЬСЯ ДО «{}», КОЛИ ВИКОНАНО БУДЬ-ЯКІ {#} З {#} Й УЧАСНИК ПОПРОСИТЬ.
+~{} BECOMES {} WHEN ANY {#} OF {#} ARE DONE AND {} SAYS YES.|РАНГ «{}» ПІДВИЩУЄТЬСЯ ДО «{}», КОЛИ ВИКОНАНО БУДЬ-ЯКІ {#} З {#} І СХВАЛИТЬ: {}.
+~{} BECOMES {} WHEN ANY {#} OF {#} ARE DONE AND {} SAY YES.|РАНГ «{}» ПІДВИЩУЄТЬСЯ ДО «{}», КОЛИ ВИКОНАНО БУДЬ-ЯКІ {#} З {#} І СХВАЛЯТЬ: {}.
+^{}, THEN {}|{}, ПОТІМ {}
+NOT SAVED YET|ЩЕ НЕ ЗБЕРЕЖЕНО
+CHANGING|ЗМІНА
+~{}S DON'T SEE THIS UNTIL YOU SAVE|РАНГ «{}» НЕ ПОБАЧИТЬ ЦЬОГО, ДОКИ НЕ ЗБЕРЕЖЕШ
+~WHAT DOES A {} DO TO BECOME {}?|ЩО ПОТРІБНО РАНГУ «{}», ЩОБ ОТРИМАТИ РАНГ «{}»?
+WHO CHECKS IT?|ХТО ПЕРЕВІРЯЄ?
+PROOF?|ДОКАЗ?
+JUST DONE OR NOT|ПРОСТО ГОТОВО ЧИ НІ
+ADD YOUR OWN|ДОДАЙ СВОЮ
++ WRITE ONE|+ НАПИСАТИ СВОЮ
+ADD ONE THE APP COUNTS|ДОДАЙ ТУ, ЩО РАХУЄ ЗАСТОСУНОК
+Nobody has to say yes. They move up the moment the goals are done.|Схвалення не потрібне. Ранг підвищується одразу, щойно цілі виконано.
+FIRST|СПЕРШУ
+THEN|ПОТІМ
+Nobody has to say yes: they ask, and they're up.|Схвалення не потрібне: досить попросити, і ранг підвищено.
++ THEN SOMEONE ELSE|+ ПОТІМ ХТОСЬ ЩЕ
++ SOMEONE SAYS YES|+ ХТОСЬ СХВАЛЮЄ
+Tap a rank to change it. The leader's yes is always enough.|Натисни на ранг, щоб змінити. Схвалення лідера завжди достатньо.
+Nothing yet. Pick from below: the counted ones look after themselves, your own can be anything.|Поки нічого. Обери нижче: лічильні цілі рахуються самі, а своя може бути будь-якою.
+HOW MANY OF THEM?|СКІЛЬКИ З НИХ?
+ANY…|БУДЬ-ЯКІ…
+All of them.|Усі.
+WHO SAYS YES?|ХТО СХВАЛЮЄ?
+PEOPLE DO|ЛЮДИ
+NOBODY, BY ITSELF|НІХТО, АВТОМАТИЧНО
+What do they have to do?|Що треба зробити?
+MY PROMOTION|МОЄ ПІДВИЩЕННЯ
+REVIEW|ПЕРЕВІРКА
+SET UP|НАЛАШТУВАТИ
+IT'S ALL YOUR CHOICE. LEAVE A STEP EMPTY AND PROMOTING WORKS AS IT DOES NOW|УСЕ НА ТВІЙ ВИБІР. ЗАЛИШ КРОК ПОРОЖНІМ, І ПІДВИЩЕННЯ ПРАЦЮЄ ЯК ЗАРАЗ
+SIGN THINGS OFF, AND SEE HOW ANYONE IS DOING|ПІДТВЕРДЖУЙ ЦІЛІ Й ДИВИСЯ, ЯК У КОГО СПРАВИ
+ONLY YOU AND WHOEVER SIGNS OFF SEE THIS|ЦЕ БАЧИШ ЛИШЕ ТИ І ТІ, ХТО ПІДТВЕРДЖУЄ
+YOU'VE BEEN PROMOTED|ТЕБЕ ПІДВИЩЕНО
+LEADERS CHANNEL|КАНАЛ ЛІДЕРІВ
+ORG CHANNEL|КАНАЛ ОРГИ
+FOR A CHANNEL ONLY YOUR OFFICERS CAN READ: WHO JOINED, LEFT, APPLIED, WAS REMOVED.|ДЛЯ КАНАЛУ, ЯКИЙ ЧИТАЮТЬ ЛИШЕ ОФІЦЕРИ: ХТО ВСТУПИВ, ВИЙШОВ, ПОДАВ ЗАЯВКУ, КОГО ВИКЛЮЧЕНО.
+FOR A CHANNEL EVERYONE READS: OPS AND GOOD NEWS.|ДЛЯ КАНАЛУ, ЯКИЙ ЧИТАЮТЬ УСІ: ОПЕРАЦІЇ ТА ДОБРІ НОВИНИ.
+● CONNECTED|● ПІДКЛЮЧЕНО
+○ NOT CONNECTED|○ НЕ ПІДКЛЮЧЕНО
+● PAUSED: SEND A TEST POST|● НА ПАУЗІ: НАДІШЛИ ТЕСТ
+● STOPPED: DISCORD REFUSED THE LINK|● ЗУПИНЕНО: DISCORD ВІДХИЛИВ ПОСИЛАННЯ
+Paste the webhook link from Discord|Встав посилання webhook із Discord
+REPLACE|ЗАМІНИТИ
+CONNECT|ПІДКЛЮЧИТИ
+SEND A TEST POST|НАДІСЛАТИ ТЕСТ
+REPLACE LINK|ЗАМІНИТИ ПОСИЛАННЯ
+DISCONNECT|ВІДКЛЮЧИТИ
+HOW TO GET A LINK|ЯК ОТРИМАТИ ПОСИЛАННЯ
+IN DISCORD: THE CHANNEL'S SETTINGS › INTEGRATIONS › WEBHOOKS › NEW WEBHOOK › COPY URL. ANYONE WITH THAT LINK CAN POST THERE, SO PASTE IT ONLY HERE.|У DISCORD: НАЛАШТУВАННЯ КАНАЛУ › ІНТЕГРАЦІЇ › ВЕБХУКИ › НОВИЙ ВЕБХУК › КОПІЮВАТИ URL ВЕБХУКА. ЗА ЦИМ ПОСИЛАННЯМ ПИСАТИ ТУДИ МОЖЕ БУДЬ-ХТО, ТОМУ ВСТАВЛЯЙ ЙОГО ЛИШЕ СЮДИ.
+WHAT GOES WHERE|ЩО КУДИ ЙДЕ
+ONE WAY: THE APP TELLS DISCORD, NOTHING COMES BACK|В ОДИН БІК: ЗАСТОСУНОК ПИШЕ В DISCORD, НАЗАД НІЧОГО НЕ НАДХОДИТЬ
+LEADERS|ЛІДЕРИ
+HOW A POST LOOKS|ЯК ВИГЛЯДАЄ ДОПИС
+IT NEVER PINGS ANYONE. A CHANGED OP CHANGES ITS OWN POST. AN APPLICATION SENDS THE NAME ONLY. TEN POSTS A MINUTE AT MOST. IF DISCORD REFUSES A LINK THE FEED STOPS AND TELLS YOU. A NEW LINK SHOWS IN ORG ACTIVITY, SO NOBODY CAN MOVE IT QUIETLY.|ВІН НІКОГО НЕ ПІНГУЄ. ЯКЩО ОПЕРАЦІЯ ЗМІНИЛАСЯ, ЗМІНЮЄТЬСЯ ЇЇ Ж ДОПИС. ІЗ ЗАЯВКИ НАДСИЛАЄТЬСЯ ЛИШЕ ІМ'Я. НЕ БІЛЬШЕ ДЕСЯТИ ДОПИСІВ НА ХВИЛИНУ. ЯКЩО DISCORD ВІДХИЛИТЬ ПОСИЛАННЯ, СТРІЧКА ЗУПИНИТЬСЯ Й ПОВІДОМИТЬ ТЕБЕ. НОВЕ ПОСИЛАННЯ ВИДНО В АКТИВНОСТІ ОРГИ, ТОЖ НІХТО НЕ ЗМІНИТЬ ЙОГО ПОТАЙКИ.
+NOT SAVED YET: IT WAITS FOR YOU IN SET UP|ЩЕ НЕ ЗБЕРЕЖЕНО: ЧЕКАЄ НА ТЕБЕ В РОЗДІЛІ «НАЛАШТУВАТИ»
+NOT SHARED ANY MORE|БІЛЬШЕ НЕ НАДСИЛАЄТЬСЯ
+SHARING FROM NOW ON|ВІДТЕПЕР НАДСИЛАЄТЬСЯ
+ASKED - YOU'LL GET A MESSAGE|ЗАПИТ НАДІСЛАНО - ТОБІ НАДІЙДЕ ПОВІДОМЛЕННЯ
+YOU'RE UP!|НОВИЙ РАНГ ТВІЙ!
+SIGNED OFF|ПІДТВЕРДЖЕНО
+PROMOTED|ПІДВИЩЕНО
+YOUR YES IS IN|ТВОЄ СХВАЛЕННЯ ПРИЙНЯТО
+THEY'VE BEEN TOLD: NOT YET|УЧАСНИКА ПОВІДОМЛЕНО: ПОКИ НІ
+WRITE WHAT THE GOAL IS FIRST|СПЕРШУ НАПИШИ, У ЧОМУ ЦІЛЬ
+POSTED: EVERYONE SEES IT NOW|ОПУБЛІКОВАНО: ТЕПЕР ЦЕ БАЧАТЬ УСІ
+NOT SAVED YET: TAP AGAIN TO DROP YOUR CHANGES|ЩЕ НЕ ЗБЕРЕЖЕНО: НАТИСНИ ЩЕ РАЗ, ЩОБ СКИНУТИ ЗМІНИ
+ONE OF YOUR GOALS HAS NO WORDS YET|ОДНА З ТВОЇХ ЦІЛЕЙ ЩЕ БЕЗ ТЕКСТУ
+SAVED: THEY SEE IT NOW|ЗБЕРЕЖЕНО: ТЕПЕР ЦЕ ВИДНО
+NO GOALS FOR THAT STEP NOW|ДЛЯ ЦЬОГО КРОКУ БІЛЬШЕ НЕМАЄ ЦІЛЕЙ
+PASTE THE LINK FIRST|СПЕРШУ ВСТАВ ПОСИЛАННЯ
+CONNECTED - SEND A TEST POST|ПІДКЛЮЧЕНО - НАДІШЛИ ТЕСТ
+DISCONNECTED|ВІДКЛЮЧЕНО
+SENT - LOOK IN DISCORD|НАДІСЛАНО - ПЕРЕВІР DISCORD
+THAT IS NOT A DISCORD WEBHOOK LINK|ЦЕ НЕ ПОСИЛАННЯ WEBHOOK ІЗ DISCORD
+DISCORD DOES NOT KNOW THAT LINK|DISCORD НЕ ЗНАЄ ЦЬОГО ПОСИЛАННЯ
+DISCORD DID NOT ANSWER - TRY AGAIN|DISCORD НЕ ВІДПОВІВ - СПРОБУЙ ЩЕ РАЗ
+ONE TEST A MINUTE|ОДИН ТЕСТ НА ХВИЛИНУ
+POP OUT ⧉|У ВІКНО ⧉
++ ADD A RANK|+ ДОДАТИ РАНГ
++ ADD ROLE|+ ДОДАТИ РОЛЬ
++ INVITE A FRIEND|+ ЗАПРОСИТИ ДРУГА
+ACCEPT & INVITE|ПРИЙМАТИ Й ЗАПРОШУВАТИ
+REMOVE MEMBERS|ВИКЛЮЧАТИ УЧАСНИКІВ
+BAN|БАНИТИ
+PROMOTE & DEMOTE|ПІДВИЩУВАТИ Й ЗНИЖУВАТИ
+SET ROLES|ПРИЗНАЧАТИ РОЛІ
+POST OPS|СТВОРЮВАТИ ОПЕРАЦІЇ
+EDIT ANY OP|ЗМІНЮВАТИ БУДЬ-ЯКУ ОПЕРАЦІЮ
+ORG BEACON|СИГНАЛ ОРГИ
+ORG LFG|LFG ОРГИ
+ORG ACTIVITY|АКТИВНІСТЬ ОРГИ
+JOIN ONE AS AN AFFILIATE|ВСТУПИТИ ЯК АФІЛІАТ
+AS YOUR MAIN ORG|ЯК ОСНОВНА ОРГА
+RANK|РАНГ
+RANK NAME|НАЗВА РАНГУ
+ROLE|РОЛЬ
+NO ROLE|БЕЗ РОЛІ
+ROLE TYPES|ТИПИ РОЛЕЙ
+RIGHT NOW|ЗАРАЗ
+JOINED|В ОРЗІ З
+FOUNDER|ЗАСНОВНИК
+MANAGE|КЕРУВАННЯ
+SET ROLE…|ПРИЗНАЧИТИ РОЛЬ…
+MAKE LEADER|ЗРОБИТИ ЛІДЕРОМ
+SAVE RANKS|ЗБЕРЕГТИ РАНГИ
+UNDO CHANGES|СКАСУВАТИ ЗМІНИ
+RANKS SAVED|РАНГИ ЗБЕРЕЖЕНО
+EVERY RANK NEEDS A NAME|КОЖЕН РАНГ ПОТРЕБУЄ НАЗВИ
+ALL {#}|УСІ {#}
+ONLINE {#}|У МЕРЕЖІ {#}
+{#} OPS|ОПЕРАЦІЙ: {#}
+~LAST SEEN {} AGO|У МЕРЕЖІ: {} ТОМУ
+REMOVE FROM ORG|ВИКЛЮЧИТИ З ОРГИ
+BAN FROM ORG…|ЗАБАНИТИ В ОРЗІ…
+Search members|Пошук учасників
+A new role, e.g. Torpedo tech|Нова роль, напр. Торпедист
+ADD YOUR ORG'S OWN ROLES - GIVE THEM WITH SET ROLE… ON A MEMBER|ДОДАЙ ВЛАСНІ РОЛІ ОРГИ - НАДАВАЙ ЇХ ЧЕРЕЗ «ПРИЗНАЧИТИ РОЛЬ…» В УЧАСНИКА
+THE TOP RANK IS THE LEADER'S AND HOLDS EVERY RIGHT. NEW MEMBERS START AT THE BOTTOM ONE. A RANK YOU TAKE AWAY MOVES ITS PEOPLE TO THE BOTTOM.|НАЙВИЩИЙ РАНГ НАЛЕЖИТЬ ЛІДЕРУ Й ДАЄ ВСІ ПРАВА. НОВАЧКИ ПОЧИНАЮТЬ ІЗ НАЙНИЖЧОГО. ЯКЩО ПРИБРАТИ РАНГ, ЙОГО УЧАСНИКИ ПЕРЕЙДУТЬ У НАЙНИЖЧИЙ.
+ONLY THE LEADER CHANGES RANKS AND RIGHTS. NOBODY CAN ACT ON SOMEONE OF THEIR OWN RANK OR HIGHER.|РАНГИ Й ПРАВА ЗМІНЮЄ ЛИШЕ ЛІДЕР. НІХТО НЕ МОЖЕ ДІЯТИ ПРОТИ РІВНИХ АБО СТАРШИХ ЗА РАНГОМ.
+NOTHING YOU CAN CHANGE - THEY ARE YOUR RANK OR HIGHER|ТУТ ТИ НІЧОГО НЕ ЗМІНИШ - РАНГ НЕ НИЖЧИЙ ЗА ТВІЙ
+TAP A NAME FOR THEIR CARD|НАТИСНИ НА ІМ'Я, ЩОБ ВІДКРИТИ КАРТКУ
+NOBODY TO SHOW|НІКОГО ПОКАЗУВАТИ
+GOING|ЙДУ
+MAYBE|МОЖЛИВО
+CAN'T MAKE IT|НЕ ЗМОЖУ
+Counts itself. Friends and org mates don't count.|Рахується само. Друзі й учасники орги не рахуються.
+~SHARE MY COMPLETED CONTRACTS WITH {}|ДІЛИТИСЯ ВИКОНАНИМИ КОНТРАКТАМИ З ОРГОЮ {}
+Only the total is sent, from when you turned it on. Whoever signs off promotions can see it. Turn it off any time.|Надсилається лише підсумкове число, від моменту ввімкнення. Його бачать ті, хто схвалює підвищення. Вимкнути можна будь-коли.
+Off: contracts don't count for you until you turn it on. Only the total is sent, and whoever signs off promotions can see it.|Вимкнено: контракти не зараховуються тобі, доки не ввімкнеш. Надсилається лише підсумкове число, його бачать ті, хто схвалює підвищення.
+POSTED TO YOUR ORG'S DISCORD. NOBODY IN THE APP COULD TAKE IT|ОПУБЛІКОВАНО В DISCORD ВАШОЇ ОРГИ. У ЗАСТОСУНКУ НІХТО НЕ МІГ ЙОГО ПРИЙНЯТИ
+SOMEONE SHARED A LOCATION|ХТОСЬ ПОДІЛИВСЯ МІСЦЕМ
+YOUR DISCORD STAYS YOURS|ТВІЙ DISCORD ЗАЛИШАЄТЬСЯ ТВОЇМ
+THIS LINK CAN ONLY POST TO THAT ONE CHANNEL. IT CAN'T READ MESSAGES, SEE MEMBERS OR CHANGE YOUR SERVER. IT'S STORED SCRAMBLED, NEVER SHOWN TO ANYONE, AND USED ONLY FOR WHAT YOU TICK. DELETE THE WEBHOOK IN DISCORD AND IT STOPS STRAIGHT AWAY.|ЦЕ ПОСИЛАННЯ МОЖЕ ЛИШЕ ПИСАТИ В ЦЕЙ ОДИН КАНАЛ. ВОНО НЕ МОЖЕ ЧИТАТИ ПОВІДОМЛЕННЯ, БАЧИТИ УЧАСНИКІВ ЧИ ЗМІНЮВАТИ ТВІЙ СЕРВЕР. ВОНО ЗБЕРІГАЄТЬСЯ ЗАШИФРОВАНИМ, НІКОМУ НЕ ПОКАЗУЄТЬСЯ І ВИКОРИСТОВУЄТЬСЯ ЛИШЕ ДЛЯ ТОГО, ЩО ТИ ПОЗНАЧИШ. ВИДАЛИ ВЕБХУК У DISCORD, І ВСЕ ОДРАЗУ ПРИПИНИТЬСЯ.
+THE DISCORD FEED IS NOT SWITCHED ON YET|СТРІЧКУ DISCORD ЩЕ НЕ ВВІМКНЕНО
+EVERY WEEK|ЩОТИЖНЯ
+EVERY MONTH|ЩОМІСЯЦЯ
+REPEATS EVERY WEEK|ПОВТОРЮЄТЬСЯ ЩОТИЖНЯ
+REPEATS EVERY MONTH|ПОВТОРЮЄТЬСЯ ЩОМІСЯЦЯ
+SAME DATE EACH MONTH|ТЕ САМЕ ЧИСЛО ЩОМІСЯЦЯ
+SAVE JUST THIS ONE|ЗБЕРЕГТИ ЛИШЕ ЦЮ
+SAVE THIS AND ALL LATER|ЗБЕРЕГТИ ЦЮ ТА ВСІ НАСТУПНІ
+CANCEL JUST THIS ONE|СКАСУВАТИ ЛИШЕ ЦЮ
+CANCEL THIS AND ALL LATER|СКАСУВАТИ ЦЮ ТА ВСІ НАСТУПНІ
+SAME AS YOUR PC|ЯК НА ВАШОМУ ПК
+ONE DASH ON BOTH SCREENS: WHAT YOU CHANGE ON ONE CHANGES ON THE OTHER · OFF: THIS DEVICE'S OWN DASH COMES BACK|ОДНА ПАНЕЛЬ НА ДВОХ ЕКРАНАХ: ЩО ЗМІНЮЄШ НА ОДНОМУ, ЗМІНЮЄТЬСЯ НА ІНШОМУ · ВИМК.: ПОВЕРНЕТЬСЯ ВЛАСНА ПАНЕЛЬ ЦЬОГО ПРИСТРОЮ
+GO TO THE PAGE FOR WHAT YOU'RE DOING, ON THIS DEVICE ONLY · OFF: IT STAYS ON ITS TAB WHEN YOUR PC SWITCHES|ПЕРЕХІД НА СТОРІНКУ ТОГО, ЩО ТИ РОБИШ, ЛИШЕ НА ЦЬОМУ ПРИСТРОЇ · ВИМК: ЛИШАЄТЬСЯ НА СВОЇЙ ВКЛАДЦІ, КОЛИ ПК ПЕРЕМИКАЄТЬСЯ
+AUTO SWITCH OFF: THE DEVICE STAYS ON ITS TAB WHEN YOUR PC SWITCHES BY ITSELF.|АВТОПЕРЕМИКАННЯ ВИМК.: ПРИСТРІЙ ЛИШАЄТЬСЯ НА СВОЇЙ ВКЛАДЦІ, КОЛИ ПК ПЕРЕМИКАЄТЬСЯ САМ.
+SAME TAB TOO|І ТА САМА ВКЛАДКА
+CHANGE TABS ON ONE AND THE OTHER FOLLOWS · OFF: EACH SCREEN KEEPS ITS OWN TAB|ЗМІНИ ВКЛАДКУ НА ОДНОМУ, І ІНШИЙ ПІДЕ СЛІДОМ · ВИМК.: КОЖЕН ЕКРАН МАЄ СВОЮ ВКЛАДКУ
+CHANGED FROM ANOTHER DEVICE|ЗМІНЕНО З ІНШОГО ПРИСТРОЮ
+PAGES YOU REARRANGED THERE TODAY · PUTS THEM BACK AS THEY WERE HERE|СТОРІНКИ, ПЕРЕСТАВЛЕНІ ТАМ СЬОГОДНІ · ПОВЕРНЕ ЇХ ТАК, ЯК БУЛО ТУТ
+YOUR PAGE IS BACK AS IT WAS|СТОРІНКА ЗНОВУ ЯК БУЛА
+IT CAN ALSO CHANGE YOUR TABS, PAGES AND LISTS HERE.|ВІН ТАКОЖ МОЖЕ ЗМІНЮВАТИ ТУТ ТВОЇ ВКЛАДКИ, СТОРІНКИ ТА СПИСКИ.
+IS YOUR CHAT SHOWING IN THE GAME? IT DOESN'T WORK IN 3RD PERSON|ЧАТ ВИДНО У ГРІ? ВІД 3-Ї ОСОБИ ЦЕ НЕ ПРАЦЮЄ
 `,FIRST={terms:"ПЕРШ НІЖ ПОЧАТИ",screen:"ЕКРАН",sign:"УВІЙТИ",alerts:"СПОВІЩЕННЯ",lang:"МОВА",langAuto:"Вибрано за мовою твоєї Windows. Змінити можна будь-коли: Налаштування > МОВА.",langNote:"Змінити можна будь-коли: Налаштування > МОВА.",screenTitle:"ДЕ ЙОГО ПОКАЗУВАТИ?",screenSub:"Твої екрани так, як їх розташовано у Windows. Вибери один, а потім — як показувати на ньому.",yourScreens:"ТВОЇ ЕКРАНИ",identify:"ВИЗНАЧИТИ · ПОКАЗАТИ НОМЕРИ",suggestNote:"Радимо: екран 32:9 з роздільністю 2560 × 720 (Xeneon Edge), далі екран 32:9, який не є головним. Якщо екрана 32:9 немає — рухоме вікно.",howOn:"ЯК ПОКАЗУВАТИ НА ЕКРАНІ {n}",fill:"НА ВЕСЬ ЕКРАН",fillSub:"Увесь дашборд, від краю до краю. Найкраще на сенсорному екрані 32:9 поруч із грою. ЗАМОК КОКПІТА не пускає на нього мишу.",float:"РУХОМЕ ВІКНО",floatSub:"Вікно, яке можна пересувати, змінювати його розмір і закріпити поверх гри. Найкраще, якщо екран один або ти використовуєш його й для іншого.",mainWarn:"Це твій головний екран. На весь екран застосунок закриє гру: вибери РУХОМЕ ВІКНО або інший екран.",orientTitle:"ГОРИЗОНТАЛЬНО ЧИ ВЕРТИКАЛЬНО",wide:"ГОРИЗОНТАЛЬНО",upright:"ВЕРТИКАЛЬНО",orientNote:"Вертикально робить вікно застосунку високим: збоку великого екрана або на весь екран, поставлений боком. Змінити можна будь-коли: Налаштування > ЕКРАН.",signTitle:"УВІЙДИ, ЩОБ МАТИ СПІЛЬНОТУ",signSub:"Усе інше працює і без цього: ПІШКИ, ПОЛІТ, ТЕХНІКА, MFD і КЛАВІШІ.",friends:"ДРУЗІ",friendsSub:"Дивись, хто онлайн і де, та додавай людей. Твій список перейде з тобою на інший ПК.",party:"ГРУПА",partySub:"Здоров'я, кораблі та щити твого екіпажу.",lfg:"ПОШУК ГРУПИ",lfgSub:"Знайди екіпаж або оголоси власну групу.",orgs:"ОРГИ",orgsSub:"Вступи в орг або створи свій на вкладці ORG.",signNote:"Інші бачать твоє ім'я зі Star Citizen, зчитане з гри; Twitch або Discord показано лише маленькою позначкою. Вхід відкривається у твоєму браузері, тож застосунок ніколи не бачить твого пароля. Сервер груп зберігає лише номер та ім'я користувача Twitch або Discord, твій код друга і твій список друзів.",signWith:"УВІЙТИ ЧЕРЕЗ",linkNote:"Увійдеш пізніше через обидва — їх буде пов'язано: один список друзів, один орг.",skip:"КОРИСТУВАТИСЯ БЕЗ ВХОДУ",skipNote:"Тоді твої друзі лишаться на цьому ПК. У Налаштування > СПІЛЬНОТА Й АКАУНТ можна увійти пізніше або вимкнути спільноту.",signedIn:"ВХІД ВИКОНАНО ✓",finishBrowser:"ЗАВЕРШИ В БРАУЗЕРІ",opensBrowser:"ВІДКРИЄ ТВІЙ БРАУЗЕР",loading:"ЗАВАНТАЖЕННЯ…",alertsTitle:"СПОВІЩЕННЯ ПОВЕРХ ГРИ",alertsSub:"Запрошення, запити в друзі та сигнали SOS з'являються вгорі екрана гри, щоб було видно, що треба відповісти тут.",overGame:"ПОВЕРХ ГРИ",on:"УВІМК.",off:"ВИМК.",size:"РОЗМІР",small:"МАЛИЙ",medium:"СЕРЕДНІЙ",large:"ВЕЛИКИЙ",test:"ТЕСТ · ПОКАЗАТИ ОДНЕ В ГРІ ЗАРАЗ",alertsNote:"Клікнути по них не можна, і вони ніколи не забирають мишу чи клавіатуру. Гра має бути в режимі Borderless. Змінити можна будь-коли: Налаштування > ІГРОВИЙ ОВЕРЛЕЙ.",looks:"ЯК ЦЕ ВИГЛЯДАЄ",sample:"<b>KESTREL</b> запрошує тебе в групу · відповідай на екрані Spooner",offNote:"Поверх гри нічого. Запрошення й далі видно в застосунку.",accept:"ПРИЙМАЮ",acceptNext:"ПРИЙМАЮ · ДАЛІ",showHere:"ПОКАЗАТИ ТУТ",finish:"ГОТОВО",next:"ДАЛІ",back:"НАЗАД",stepOf:"КРОК {i} З {n}",changeScreen:"· ЗМІНИТИ МОЖНА БУДЬ-КОЛИ: НАЛАШТУВАННЯ > ЕКРАН АБО ЗНАЧОК У ТРЕЇ",suggested:"РАДИМО",main:"ГОЛОВНИЙ",scrTitle:"Екран {n}: {w} x {h}",scrMain:", твій головний екран",toastSwitch:"ПЕРЕМИКАННЯ - ЗАСТОСУНОК ПЕРЕЗАПУСТИТЬСЯ НА ВИБРАНОМУ ЕКРАНІ",toastWaitSign:"ЗАСТОСУНОК ПЕРЕМКНЕТЬСЯ, ЩОЙНО ТИ ЗАВЕРШИШ ВХІД",toastTest:"ТЕСТОВЕ СПОВІЩЕННЯ ПОКАЗАНО ВГОРІ ТВОГО ГОЛОВНОГО ЕКРАНА",termsBody:["Spooner Systems — неофіційний фанатський застосунок: він не пов'язаний із Cloud Imperium чи Corsair, не схвалений і не підтримуваний ними, тож, будь ласка, не звертайся щодо нього до підтримки CIG. Star Citizen, його кораблі (зокрема моделі), назви та весь інший вміст гри належать Cloud Imperium.","Він безкоштовний, ніколи не продається, надається «як є» і перебуває в беті: ти користуєшся ним на власний ризик, а дотримання умов самого Star Citizen — твоя відповідальність. Він змінює налаштування гри та призначення клавіш, лише коли ти натискаєш відповідні кнопки, і натискає клавіші, лише коли ти торкаєшся кнопки, а Star Citizen на передньому плані. Після патча гри щось може перестати працювати. Він надсилає дані лише для груп, друзів, пошуку групи, оргів, звітів, які ти вирішиш надіслати, та перевірки оновлень. Якщо ти увімкнеш НА ІНШОМУ ПРИСТРОЇ, пристрої, які ти додаси у власній мережі, теж зможуть показувати панель і натискати її кнопки, коли ти це дозволиш.","Повні умови й точний перелік того, що залишає твій ПК, — у файлі LICENSE в папці застосунку. Він англійською, і чинними є саме англійські умови. Ця примітка лишається в Налаштування > ДОПОМОГА Й ОНОВЛЕННЯ > ПРО ЗАСТОСУНОК."]};
